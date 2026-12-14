@@ -596,7 +596,7 @@
     "query": "फ्रिज ठंडा नहीं कर रहा",
     "device": "refrigerator",
     "device_ok": true,
-    "article": null,
+    "article": "refrigerator:not-cooling",
     "article_ok": null,
     "no_plan_ok": true,
     "wrong_group": false,
@@ -604,8 +604,8 @@
     "translated_by": "lexicon",
     "lang_ok": true,
     "gate_ok": true,
-    "title": null,
-    "first_step": null
+    "title": "ठंडक की समस्या",
+    "first_step": "डिस्प्ले पैनल देखें।"
    },
    {
     "query": "phone bahut garam ho jaata hai",

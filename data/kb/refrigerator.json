@@ -1,0 +1,134 @@
+{
+ "group": "refrigerator",
+ "_note": "Written by the FixFlow team in our own words from public Samsung support guidance (see each 'source'). Button names, codes and part locations vary by model; the articles tell the user to check the manual where it matters.",
+ "articles": [
+  {
+   "id": "not-cooling",
+   "title": "Fridge or freezer is not cold enough",
+   "source": "samsung.com/us/support/troubleshoot/TSG10003479; samsung.com/us/support/answer/ANS10006925 (Cooling Off mode); samsung.com/us/support/troubleshoot/TSG10007337 (OF OF code)",
+   "content": "## Check for Cooling Off mode\nLook at the display panel. If it shows OF OF, O FF or scrolling bars, the fridge is in Cooling Off mode and will not cool. Press and hold the button combination given in your manual for about 3 seconds until you hear a chime. Wait at least 5 minutes for the compressor to start.\n## Check the temperature setting\nSet the fridge to 3 degrees Celsius and the freezer to minus 18 degrees Celsius. Wait 24 hours for the temperature to settle.\n## Let the air flow\nMove food away from the air vents inside the fridge and freezer. Do not overfill the shelves. Leave a gap of at least 5 cm between the back of the fridge and the wall.\n## Keep the doors closed\nMake sure the doors close fully and the door seals are clean. Avoid opening the doors often while the fridge cools down.\n## Restart the fridge\nUnplug the fridge or turn off its circuit breaker for 2 minutes. Plug it back in and wait 24 hours.\n## Contact customer support\nIf the fridge is still not cold after 24 hours, contact customer support to arrange a repair.",
+   "phrasings": [
+    "fridge isn't cold",
+    "freezer not freezing",
+    "food in the fridge is going off",
+    "fridge feels warm inside",
+    "fridge light is on but it doesn't cool",
+    "freezer is warm and things are thawing",
+    "refrigerator stopped cooling",
+    "display shows OF and it isn't cooling"
+   ]
+  },
+  {
+   "id": "too-cold",
+   "title": "Fridge is too cold and food freezes",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Check the temperature setting\nCheck the fridge temperature on the display panel. Set the fridge to 3 degrees Celsius if it is set lower.\n## Turn off Power Cool\nTurn off Power Cool or Power Freeze if the icon is lit on the display panel. These modes cool the fridge harder for a few hours.\n## Move food away from the vents\nMove food that freezes away from the cold air vents at the back of the fridge. Keep fruit and vegetables in the crisper drawers.\n## Contact customer support\nIf food still freezes after 24 hours, contact customer support.",
+   "phrasings": [
+    "fridge is too cold",
+    "food freezes in the fridge",
+    "drinks turn to ice in the fridge",
+    "lettuce gets frozen",
+    "eggs are freezing in the refrigerator",
+    "everything in the fridge section is frozen",
+    "fridge freezes my vegetables",
+    "the fridge works like a freezer"
+   ]
+  },
+  {
+   "id": "noise",
+   "title": "Fridge makes unusual noises",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Know the normal sounds\nClicking, gurgling, hissing and a low hum are normal sounds of a working fridge. The fridge can be louder for a day after it is installed.\n## Level the fridge\nMake sure the fridge stands level and does not touch the wall or the cabinets. Adjust the front feet until the fridge does not rock.\n## Remove loose objects\nRemove objects from the top of the fridge. Check that bottles and dishes inside are not rattling against the shelves.\n## Turn off the ice maker\nTurn off the ice maker if the fridge has no water supply connected. An ice maker without water can make a buzzing sound.\n## Contact customer support\nIf the fridge makes a loud grinding or knocking noise, contact customer support.",
+   "phrasings": [
+    "fridge is very noisy",
+    "refrigerator makes a buzzing sound",
+    "fridge keeps clicking",
+    "loud humming from the fridge",
+    "rattling noise from the refrigerator",
+    "fridge makes a knocking sound",
+    "strange gurgling from the fridge",
+    "the freezer is making a loud noise"
+   ]
+  },
+  {
+   "id": "leaking",
+   "title": "Fridge is leaking water",
+   "source": "samsung.com/us/support/troubleshoot/TSG10003766; samsung.com/uk/support/home-appliances/what-should-i-do-if-i-suspect-my-samsung-fridge-freezer-is-leaking-water",
+   "content": "## Check the water supply line\nIf the fridge has a water dispenser or ice maker, check the water line at the back for loose fittings or damage.\n## Check the defrost drain\nLook for ice or food at the bottom of the fridge or freezer where water drains away. A blocked drain makes water collect under the crisper drawers. Do not pour hot water into the drain.\n## Level the fridge\nMake sure the fridge stands level so that the doors close fully.\n## Check the water filter\nMake sure the water filter is pushed in fully and locked.\n## Contact customer support\nIf water keeps collecting, contact customer support to clear the drain.",
+   "phrasings": [
+    "fridge is leaking water",
+    "water under the vegetable drawers",
+    "puddle in front of the fridge",
+    "water dripping inside the refrigerator",
+    "water on the floor by the fridge",
+    "the freezer leaks water",
+    "water collects at the bottom of the fridge",
+    "fridge water dispenser is leaking"
+   ]
+  },
+  {
+   "id": "ice-maker",
+   "title": "Fridge ice maker is not making ice",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Turn on the ice maker\nCheck that the ice maker is turned on. On many models the ice maker has its own on and off button or switch.\n## Check the water supply\nMake sure the water supply valve behind the fridge is open. Check that the water line is not kinked.\n## Check the water filter\nReplace the water filter if it is older than 6 months. A blocked filter slows the water flow.\n## Check the freezer temperature\nSet the freezer to minus 18 degrees Celsius. The ice maker needs a cold freezer.\n## Reseat the ice bucket\nTake out the ice bucket and break up any lumps of ice. Push the bucket back in until it locks.\n## Contact customer support\nIf there is still no ice after 24 hours, contact customer support.",
+   "phrasings": [
+    "no ice from the ice maker",
+    "ice maker stopped working",
+    "the dispenser gives no ice",
+    "fridge doesn't make ice anymore",
+    "ice bucket stays empty",
+    "ice cubes are tiny or hollow",
+    "ice maker not filling with water",
+    "ice is stuck in the dispenser"
+   ]
+  },
+  {
+   "id": "frost",
+   "title": "Freezer has frost or ice build-up",
+   "source": "samsung.com/ph/support/home-appliances/why-does-my-refrigerator-have-frost-or-a-leak",
+   "content": "## Keep the door closed\nMake sure the freezer door closes fully. Check that no food stops the door from closing.\n## Clean the door seal\nClean the door seal with warm water and a soft cloth. Check that the seal is not torn.\n## Let hot food cool down\nLet hot food cool down before you put it in the freezer. Cover food and liquids.\n## Defrost the freezer\nRemove the food and turn off the fridge. Let the ice melt and dry the freezer. Turn the fridge back on.\n## Contact customer support\nIf ice builds up again quickly, contact customer support.",
+   "phrasings": [
+    "ice building up in the freezer",
+    "freezer full of frost",
+    "thick ice on the freezer walls",
+    "frost on the frozen food",
+    "the freezer drawer is frozen shut with ice",
+    "snow inside the freezer",
+    "ice forming at the back of the fridge",
+    "freezer keeps icing up"
+   ]
+  },
+  {
+   "id": "door",
+   "title": "Fridge door alarm beeps or door does not close",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Close the door fully\nThe door alarm beeps when a door stays open for about 2 minutes. Close the door fully.\n## Check what blocks the door\nMove food, shelves or drawers that stop the door from closing. Check that the door bins are seated correctly.\n## Clean the door seal\nClean the door seal with warm water and a soft cloth. Check that the seal is not torn.\n## Level the fridge\nRaise the front feet a little so that the doors swing closed by themselves.\n## Contact customer support\nIf the alarm beeps with the door closed, contact customer support.",
+   "phrasings": [
+    "fridge keeps beeping",
+    "fridge door won't shut",
+    "door alarm goes off",
+    "refrigerator door doesn't seal",
+    "fridge door pops open",
+    "fridge beeps even when the door is closed",
+    "freezer door doesn't close properly",
+    "door gap on the fridge"
+   ]
+  },
+  {
+   "id": "smell",
+   "title": "Fridge has a bad smell inside",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Remove spoiled food\nThrow away food that is old or spoiled. Wipe up any spills.\n## Clean the inside\nUnplug the fridge. Clean the shelves, drawers and walls with warm water and mild soap. Dry them with a soft cloth.\n## Store food covered\nKeep strong-smelling food in closed containers.\n## Clean the drip tray\nCheck the drip tray at the bottom of the fridge and clean it if it is dirty.",
+   "phrasings": [
+    "fridge smells bad",
+    "bad odour in the refrigerator",
+    "the fridge stinks",
+    "freezer smells musty",
+    "the ice tastes and smells strange",
+    "smell of rotten food in the fridge",
+    "refrigerator has a bad smell",
+    "mouldy smell in the fridge"
+   ]
+  }
+ ]
+}

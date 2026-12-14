@@ -1,0 +1,393 @@
+{
+ "_readme": "D7: fridge, dishwasher and microwave complaints, written on 14 Dec 2026 BEFORE the three knowledge packs (only the article ids were chosen first, to label the cases). 'dev' may be used to tune; 'heldout' is never tuned on: report it as is. 'articles' = acceptable article ids; [] = no article covers it (the best match must not be used without asking). 'lang' marks Hindi (hi) and Hinglish items. Same author as the packs.",
+ "dev": [
+  {
+   "query": "my fridge isn't keeping things cold",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:not-cooling"
+   ]
+  },
+  {
+   "query": "the freezer is running but the ice cream is melting",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:not-cooling"
+   ]
+  },
+  {
+   "query": "the fridge display shows OF and nothing is cold",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:not-cooling"
+   ]
+  },
+  {
+   "query": "vegetables are freezing solid in the fridge section",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:too-cold"
+   ]
+  },
+  {
+   "query": "my refrigerator makes a loud clicking and buzzing noise",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:noise"
+   ]
+  },
+  {
+   "query": "there's water pooling under the crisper drawers in my fridge",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:leaking"
+   ]
+  },
+  {
+   "query": "the ice maker in my fridge stopped making ice",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:ice-maker"
+   ]
+  },
+  {
+   "query": "thick ice is building up on the back wall of the freezer",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:frost"
+   ]
+  },
+  {
+   "query": "the fridge door alarm keeps beeping",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:door"
+   ]
+  },
+  {
+   "query": "my fridge smells awful even after throwing out old food",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:smell"
+   ]
+  },
+  {
+   "query": "dishwasher leaves food stuck on the plates",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-cleaning"
+   ]
+  },
+  {
+   "query": "glasses come out of the dishwasher cloudy with white spots",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-cleaning"
+   ]
+  },
+  {
+   "query": "plastic containers are still wet when the dishwasher finishes",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-drying"
+   ]
+  },
+  {
+   "query": "there's dirty water sitting at the bottom of my dishwasher",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-draining"
+   ]
+  },
+  {
+   "query": "dishwasher shows 4C and doesn't fill",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-filling"
+   ]
+  },
+  {
+   "query": "water is leaking from the front of the dishwasher onto the floor",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:leaking"
+   ]
+  },
+  {
+   "query": "the dishwasher won't start when I press start",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:wont-start"
+   ]
+  },
+  {
+   "query": "my dishwasher stinks",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:smell"
+   ]
+  },
+  {
+   "query": "the microwave runs but the food stays cold",
+   "device": "microwave",
+   "articles": [
+    "microwave:not-heating"
+   ]
+  },
+  {
+   "query": "frozen food comes out of the microwave hot on the edges and icy in the middle",
+   "device": "microwave",
+   "articles": [
+    "microwave:uneven-heating"
+   ]
+  },
+  {
+   "query": "the glass plate in my microwave doesn't rotate",
+   "device": "microwave",
+   "articles": [
+    "microwave:turntable"
+   ]
+  },
+  {
+   "query": "I saw sparks inside the microwave",
+   "device": "microwave",
+   "articles": [
+    "microwave:sparks"
+   ]
+  },
+  {
+   "query": "the microwave buttons beep but it won't start",
+   "device": "microwave",
+   "articles": [
+    "microwave:wont-start"
+   ]
+  },
+  {
+   "query": "fridge mein se paani tapak raha hai",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:leaking"
+   ],
+   "lang": "hinglish"
+  },
+  {
+   "query": "डिशवॉशर में बर्तन साफ़ नहीं होते",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-cleaning"
+   ],
+   "lang": "hi"
+  },
+  {
+   "query": "microwave khana garam nahi kar raha",
+   "device": "microwave",
+   "articles": [
+    "microwave:not-heating"
+   ],
+   "lang": "hinglish"
+  },
+  {
+   "query": "how do I change the water filter in my fridge",
+   "device": "refrigerator",
+   "articles": []
+  },
+  {
+   "query": "my microwave's clock shows the wrong time",
+   "device": "microwave",
+   "articles": []
+  },
+  {
+   "query": "the dishwasher's cutlery basket is broken",
+   "device": "dishwasher",
+   "articles": []
+  }
+ ],
+ "heldout": [
+  {
+   "query": "nothing in my refrigerator is cold anymore but the light works",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:not-cooling"
+   ]
+  },
+  {
+   "query": "frozen peas have gone soft in the freezer",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:not-cooling"
+   ]
+  },
+  {
+   "query": "milk and eggs in the fridge keep turning to ice",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:too-cold"
+   ]
+  },
+  {
+   "query": "there's a gurgling and rattling sound from my fridge at night",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:noise"
+   ]
+  },
+  {
+   "query": "a puddle forms in front of my refrigerator every morning",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:leaking"
+   ]
+  },
+  {
+   "query": "no ice is coming out of the dispenser",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:ice-maker"
+   ]
+  },
+  {
+   "query": "frost is covering everything in my freezer",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:frost"
+   ]
+  },
+  {
+   "query": "the refrigerator door won't close properly",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:door"
+   ]
+  },
+  {
+   "query": "a bad odour comes out when I open the fridge",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:smell"
+   ]
+  },
+  {
+   "query": "there's grease and bits of food left on the dishes after the wash",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-cleaning"
+   ]
+  },
+  {
+   "query": "the dishes are dripping wet at the end of the dishwasher cycle",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-drying"
+   ]
+  },
+  {
+   "query": "my dishwasher won't drain the water out",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-draining"
+   ]
+  },
+  {
+   "query": "no water goes into the dishwasher when it starts",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-filling"
+   ]
+  },
+  {
+   "query": "there is a puddle under my dishwasher after every load",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:leaking"
+   ]
+  },
+  {
+   "query": "the dishwasher has no power and the lights are off",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:wont-start"
+   ]
+  },
+  {
+   "query": "a nasty smell comes from inside the dishwasher",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:smell"
+   ]
+  },
+  {
+   "query": "the microwave turns on and the light comes on but it doesn't heat",
+   "device": "microwave",
+   "articles": [
+    "microwave:not-heating"
+   ]
+  },
+  {
+   "query": "leftovers are boiling at one end and cold at the other in my microwave",
+   "device": "microwave",
+   "articles": [
+    "microwave:uneven-heating"
+   ]
+  },
+  {
+   "query": "the microwave turntable is stuck",
+   "device": "microwave",
+   "articles": [
+    "microwave:turntable"
+   ]
+  },
+  {
+   "query": "there's a crackling and flashing inside the microwave when it runs",
+   "device": "microwave",
+   "articles": [
+    "microwave:sparks"
+   ]
+  },
+  {
+   "query": "my microwave won't start, the display just shows L",
+   "device": "microwave",
+   "articles": [
+    "microwave:wont-start"
+   ]
+  },
+  {
+   "query": "फ्रिज में बर्फ़ बहुत जम जाती है",
+   "device": "refrigerator",
+   "articles": [
+    "refrigerator:frost"
+   ],
+   "lang": "hi"
+  },
+  {
+   "query": "dishwasher se paani bahar nahi nikal raha",
+   "device": "dishwasher",
+   "articles": [
+    "dishwasher:not-draining"
+   ],
+   "lang": "hinglish"
+  },
+  {
+   "query": "माइक्रोवेव में चिंगारी निकल रही है",
+   "device": "microwave",
+   "articles": [
+    "microwave:sparks"
+   ],
+   "lang": "hi"
+  },
+  {
+   "query": "can my fridge be connected to wifi",
+   "device": "refrigerator",
+   "articles": []
+  },
+  {
+   "query": "which detergent is best for my dishwasher",
+   "device": "dishwasher",
+   "articles": []
+  },
+  {
+   "query": "the microwave door handle came off",
+   "device": "microwave",
+   "articles": []
+  }
+ ]
+}

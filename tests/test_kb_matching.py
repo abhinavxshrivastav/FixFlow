@@ -39,3 +39,17 @@ def test_d6_dev_set():
     import run_kb_eval as ev
     s = ev.run(ev.sets()["D6 dev"])["summary_pct"]
     assert s["top1"] >= 90 and s["wrong_auto"] == 0, s
+
+
+def test_d7_appliance_dev_set():
+    """Fridge, dishwasher and microwave packs (D7 held-out is never used here or tuned on)."""
+    import run_kb_eval as ev
+    s = ev.run(ev.sets()["D7 dev"])["summary_pct"]
+    assert s["device_ok"] == 100 and s["top1"] >= 90, s
+
+
+def test_appliance_complaints_get_appliance_symptoms_not_phone_ones():
+    from app.enrich_rules import symptoms_of
+    assert symptoms_of("Fridge or freezer is not cold enough", "refrigerator")[0][0] == "not_cooling"   # not the phone "freezing"
+    assert symptoms_of("food is freezing in the fridge", "refrigerator")[0][0] == "too_cold"
+    assert symptoms_of("my phone keeps freezing")[0][0] == "slow"                                   # phones unchanged

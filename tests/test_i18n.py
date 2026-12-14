@@ -105,6 +105,9 @@ def test_every_offline_answer_string_has_stored_hindi():
         take(json.loads(e))
     missing = sorted(t for t in texts if i18n.stored_translation(t) is None)
     assert missing == []
+    # a goal's topic ("Frost", "Ice Maker") is translated too, not left in English inside the Hindi goal
+    half = sorted(t for t in texts if t.startswith("Follow these steps") and re.search(r"[A-Za-z]", i18n.stored_translation(t)))
+    assert half == []
 
 
 def test_stored_hindi_has_no_urls_and_keeps_menu_names():

@@ -29,7 +29,7 @@ def test_every_symptom_title_meets_the_contract():
 
 
 def test_packs_are_well_formed():
-    assert {p.stem for p in PACKS} >= {"tv", "washer"}
+    assert {p.stem for p in PACKS} >= {"tv", "washer", "refrigerator", "dishwasher", "microwave"}
     ids = set()
     for stem, group, a in _pack_articles():
         assert group in devices.registry().groups

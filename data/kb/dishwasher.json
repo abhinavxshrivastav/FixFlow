@@ -1,0 +1,118 @@
+{
+ "group": "dishwasher",
+ "_note": "Written by the FixFlow team in our own words from public Samsung support guidance (see each 'source'). Codes and part locations vary by model; the articles tell the user to check the manual where it matters.",
+ "articles": [
+  {
+   "id": "not-cleaning",
+   "title": "Dishwasher leaves dishes dirty",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Clean the filter\nRemove the bottom rack. Turn the filter counterclockwise and lift it out. Rinse the filter under running water. Put the filter back and turn it clockwise until it locks.\n## Clean the spray arms\nCheck that the spray arms turn freely. Remove food stuck in the spray arm holes with a toothpick.\n## Load the dishes correctly\nScrape large food off the dishes. Do not overload the racks. Make sure no tall item blocks the spray arms.\n## Use the right detergent\nUse dishwasher detergent only. Fill the rinse aid dispenser to stop white spots on glasses.\n## Choose a stronger cycle\nUse a heavy or intensive cycle for very dirty dishes.",
+   "phrasings": [
+    "dishes still dirty after washing",
+    "food left on the plates",
+    "white residue on glasses",
+    "dishwasher doesn't clean well",
+    "cups come out with spots",
+    "pots are still greasy after the dishwasher",
+    "dishes come out gritty",
+    "cloudy film on the glasses"
+   ]
+  },
+  {
+   "id": "not-drying",
+   "title": "Dishwasher leaves dishes wet",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Fill the rinse aid\nFill the rinse aid dispenser so that water runs off the dishes.\n## Choose a drying option\nChoose a cycle with extra drying if your dishwasher has one.\n## Load the dishes correctly\nPlace cups and bowls upside down at an angle so that water runs off. Plastic items stay wetter than glass and china.\n## Open the door after the cycle\nOpen the door a little when the cycle ends and let the dishes stand for 15 minutes.",
+   "phrasings": [
+    "dishes are wet at the end",
+    "dishwasher doesn't dry",
+    "water on top of the cups",
+    "plates still damp after the cycle",
+    "plastic stays wet in the dishwasher",
+    "drying not working on the dishwasher",
+    "dishes drip when I unload",
+    "the dishwasher leaves everything damp"
+   ]
+  },
+  {
+   "id": "not-draining",
+   "title": "Dishwasher does not drain (error 5C or 5E)",
+   "source": "samsung.com/ae/support/home-appliances/information-code-for-my-samsung-dishwasher-5c5e-4c4elcle; samsung.com/uk/support/home-appliances/displayed-information-codes-on-my-dishwasher",
+   "content": "## Clean the filter\nRemove the bottom rack. Turn the filter counterclockwise and lift it out. Rinse the filter under running water. Remove glass or food from the drain area. Put the filter back and turn it clockwise until it locks.\n## Check the drain hose\nMake sure the drain hose is not kinked, squashed or blocked.\n## Check the sink drain\nIf the drain hose connects to the sink drain or a waste disposer, make sure that drain is clear.\n## Restart the dishwasher\nTurn off the dishwasher and turn it back on. Run a rinse cycle to check that the water drains.\n## Contact customer support\nIf water still stays in the dishwasher, contact customer support.",
+   "phrasings": [
+    "dishwasher won't drain",
+    "water left at the bottom of the dishwasher",
+    "dishwasher shows 5C",
+    "standing water in the dishwasher",
+    "dishwasher not emptying",
+    "dirty water stays in the tub",
+    "dishwasher 5E error",
+    "the drain doesn't work on my dishwasher"
+   ]
+  },
+  {
+   "id": "not-filling",
+   "title": "Dishwasher does not fill with water (error 4C or 4E)",
+   "source": "samsung.com/ae/support/home-appliances/information-code-for-my-samsung-dishwasher-5c5e-4c4elcle; samsung.com/uk/support/home-appliances/displayed-information-codes-on-my-dishwasher",
+   "content": "## Open the water supply\nCheck that the water supply valve under the sink is fully open. Check that the house water supply is not off.\n## Check the inlet hose\nMake sure the water inlet hose is not kinked, frozen or blocked.\n## Restart the dishwasher\nTurn off the dishwasher and turn it back on. Start a cycle and listen for water coming in.\n## Contact customer support\nIf the dishwasher still does not fill, contact customer support.",
+   "phrasings": [
+    "no water in the dishwasher",
+    "dishwasher won't fill",
+    "dishwasher shows 4C",
+    "the tub stays dry",
+    "water doesn't come into the dishwasher",
+    "dishwasher 4E error",
+    "dishwasher hums but no water",
+    "dishwasher stops because there is no water"
+   ]
+  },
+  {
+   "id": "leaking",
+   "title": "Dishwasher is leaking (error LC or LE)",
+   "source": "samsung.com/ae/support/home-appliances/how-to-fix-le-or-lc-error-codes-on-your-dishwasher; samsung.com/ae/support/home-appliances/information-code-for-my-samsung-dishwasher-5c5e-4c4elcle",
+   "content": "## Switch off the dishwasher\nIf the display shows LC or LE, turn off the water supply and the circuit breaker for the dishwasher.\n## Check the hoses\nCheck that the water inlet hose and the drain hose are tight and not damaged.\n## Check the door seal\nClean the door seal and check that it is not torn.\n## Use the right amount of detergent\nUse dishwasher detergent only. Too much detergent or rinse aid makes foam that can leak out.\n## Contact customer support\nIf the dishwasher still leaks or shows LC, contact customer support.",
+   "phrasings": [
+    "dishwasher is leaking",
+    "water on the floor under the dishwasher",
+    "dishwasher shows LC",
+    "foam coming out of the dishwasher",
+    "dishwasher leaks from the door",
+    "puddle in front of the dishwasher",
+    "dishwasher LE error",
+    "water drips from the bottom of the dishwasher"
+   ]
+  },
+  {
+   "id": "wont-start",
+   "title": "Dishwasher does not start",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Close the door fully\nPush the door until it clicks shut. The dishwasher does not start with the door open.\n## Turn off Child Lock\nCheck for the Child Lock icon on the control panel. Press and hold the button combination given in your manual to turn it off.\n## Check Delay Start\nMake sure Delay Start is not set. Cancel the delay if the display shows a countdown.\n## Check the power\nCheck that the dishwasher is plugged in and the circuit breaker is on.\n## Contact customer support\nIf the dishwasher still does not start, contact customer support.",
+   "phrasings": [
+    "dishwasher won't start",
+    "nothing happens when I press start on the dishwasher",
+    "dishwasher is dead",
+    "dishwasher buttons don't work",
+    "dishwasher has no lights",
+    "dishwasher won't turn on",
+    "the dishwasher beeps but doesn't run",
+    "dishwasher control panel locked"
+   ]
+  },
+  {
+   "id": "smell",
+   "title": "Dishwasher has a bad smell",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Clean the filter\nRemove the bottom rack. Turn the filter counterclockwise and lift it out. Rinse the filter under running water. Put the filter back and turn it clockwise until it locks.\n## Clean the door seal\nWipe the door seal and the bottom of the door with a damp cloth.\n## Run a cleaning cycle\nRun an empty cycle at the highest temperature with a dishwasher cleaner.\n## Leave the door open\nLeave the door a little open between washes so that the inside can dry.",
+   "phrasings": [
+    "dishwasher smells bad",
+    "bad odour from the dishwasher",
+    "the dishwasher stinks",
+    "dishes smell after washing",
+    "rotten smell in the dishwasher",
+    "musty smell in the dishwasher",
+    "dishwasher smells like eggs",
+    "dishwasher has a sewage smell"
+   ]
+  }
+ ]
+}

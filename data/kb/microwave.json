@@ -1,0 +1,86 @@
+{
+ "group": "microwave",
+ "_note": "Written by the FixFlow team in our own words from public Samsung support guidance (see each 'source'). Button names and menu numbers vary by model; the articles tell the user to check the manual where it matters.",
+ "articles": [
+  {
+   "id": "not-heating",
+   "title": "Microwave runs but does not heat",
+   "source": "samsung.com/us/support/troubleshoot/TSG10007304; samsung.com/us/support/troubleshooting/TSG01001963",
+   "content": "## Check for demo mode\nSet a cooking time and start the microwave. If the timer counts down much faster than usual, the microwave is in demo mode and does not heat. Turn off demo mode as described in your manual.\n## Close the door fully\nMake sure the door closes fully and nothing is caught in it.\n## Check the Kitchen Timer\nMake sure you started a cooking program and not the Kitchen Timer.\n## Leave space around the microwave\nLeave space around the microwave so that the air vents are not blocked.\n## Contact customer support\nIf the microwave still does not heat, contact customer support.",
+   "phrasings": [
+    "microwave doesn't heat",
+    "food stays cold in the microwave",
+    "the microwave runs but nothing gets hot",
+    "microwave stopped heating",
+    "water doesn't get warm in the microwave",
+    "microwave timer runs fast but no heat",
+    "microwave turns but does not cook",
+    "microwave heats very weakly"
+   ]
+  },
+  {
+   "id": "uneven-heating",
+   "title": "Microwave heats food unevenly",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance",
+   "content": "## Stir the food halfway\nStir the food or turn it over halfway through the cooking time.\n## Spread the food out\nSpread the food in an even layer. Put thicker parts at the edge of the plate.\n## Cover the food\nCover the food with a microwave-safe lid to keep the heat in.\n## Let the food stand\nLet the food stand for 2 minutes after heating so that the heat spreads.\n## Use the defrost program\nUse the defrost program for frozen food before you heat it.",
+   "phrasings": [
+    "food is cold in the middle",
+    "microwave heats unevenly",
+    "edges are hot but the centre is frozen",
+    "hot spots in my food",
+    "reheated food is cold inside",
+    "frozen meal still icy in the middle",
+    "some parts burn and others stay cold",
+    "uneven heating"
+   ]
+  },
+  {
+   "id": "turntable",
+   "title": "Microwave turntable does not turn",
+   "source": "Samsung microwave user manuals (MS23T5018A, MC11K7035, troubleshooting tables, read on downloadcenter.samsung.com)",
+   "content": "## Seat the turntable correctly\nTake out the glass turntable and the roller ring. Place the roller ring in the middle of the cavity. Put the turntable on the coupler so that it sits flat.\n## Clean the roller ring\nClean the roller ring and the floor of the cavity with a damp cloth. Food under the ring can stop it from turning.\n## Check the turntable setting\nOn models with a turntable on and off button, check that the turntable is turned on.\n## Contact customer support\nIf the turntable still does not turn, contact customer support.",
+   "phrasings": [
+    "turntable won't spin",
+    "the plate doesn't rotate",
+    "microwave turntable stuck",
+    "glass tray not turning",
+    "turntable makes a grinding noise",
+    "microwave plate stopped turning",
+    "the turntable wobbles",
+    "rotating plate doesn't move"
+   ]
+  },
+  {
+   "id": "sparks",
+   "title": "Microwave makes sparks inside",
+   "source": "Samsung microwave user manuals (MS23T5018A, MC11K7035, troubleshooting tables, read on downloadcenter.samsung.com)",
+   "content": "## Stop the microwave\nStop the microwave at once and open the door.\n## Remove metal\nRemove metal containers, foil, twist ties and dishes with a metal rim. Use only microwave-safe dishes.\n## Clean the inside\nClean food and grease from the walls and the ceiling of the cavity with a damp cloth.\n## Contact customer support\nIf sparks appear with no metal inside, stop using the microwave and contact customer support.",
+   "phrasings": [
+    "sparks in the microwave",
+    "microwave is sparking",
+    "flashes of light inside the microwave",
+    "arcing in the microwave",
+    "crackling sound and sparks",
+    "fire inside the microwave",
+    "blue sparks when heating",
+    "the microwave makes popping flashes"
+   ]
+  },
+  {
+   "id": "wont-start",
+   "title": "Microwave does not start",
+   "source": "samsung.com/us/support/troubleshoot/TSG10007191 (control panel does not respond); Samsung microwave user manuals (child lock)",
+   "content": "## Close the door fully\nOpen the door and close it again firmly. The microwave does not start with the door open.\n## Turn off Child Lock\nCheck for the lock icon on the display. Press and hold the button given in your manual for 3 seconds to turn off Child Lock.\n## Restart the microwave\nUnplug the microwave for 1 minute. Plug it back in and set the clock.\n## Contact customer support\nIf the microwave still does not start, contact customer support.",
+   "phrasings": [
+    "microwave won't start",
+    "microwave buttons don't respond",
+    "nothing happens when I press start on the microwave",
+    "microwave display is blank",
+    "microwave is dead",
+    "microwave beeps but won't run",
+    "microwave locked",
+    "microwave won't turn on"
+   ]
+  }
+ ]
+}

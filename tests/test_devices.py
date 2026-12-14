@@ -156,7 +156,9 @@ def test_api_device_field_and_devices_endpoint(client):
 
 
 def test_knowledge_base_only_returns_articles_of_the_device_group(client):
-    assert kb.search("my fridge is not cooling and the freezer is warm") == []
+    assert kb.search("my oven won't heat up") == []                       # no oven pack yet
+    fridge = kb.search("my fridge is not cooling and the freezer is warm")
+    assert fridge and all(r["group"] == "refrigerator" for r in fridge)
     phone = kb.search("the screen doesn't rotate when I turn my phone sideways")
     assert phone and all(r["group"] == "mobile" for r in phone)
     body = client.get("/v1/kb/search", params={"q": "my washing machine won't drain"}).json()

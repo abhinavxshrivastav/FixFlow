@@ -35,10 +35,12 @@ def sets() -> dict:
     d6 = json.loads((ds / "d6_free_wording.json").read_text(encoding="utf-8"))
     d4 = json.loads((ds / "d4_devices.json").read_text(encoding="utf-8"))
     d5 = json.loads((ds / "d5_hindi.json").read_text(encoding="utf-8"))
+    d7 = json.loads((ds / "d7_appliances.json").read_text(encoding="utf-8"))
     one = lambda cases: [{"query": c["query"], "articles": [c["article"]] if c.get("article") else []} for c in cases]  # noqa: E731
     return {"D6 dev": d6["dev"], "D6 heldout": d6["heldout"],
             "D4 dev+heldout": one(d4["dev"] + d4["heldout"]), "D4c heldout": [c for c in one(d4["heldout_c"]) if c["articles"]],
-            "D5 dev": one(d5["dev"]), "D5 heldout": one(d5["heldout"])}
+            "D5 dev": one(d5["dev"]), "D5 heldout": one(d5["heldout"]),
+            "D7 dev": d7["dev"], "D7 heldout": d7["heldout"]}
 
 
 def run(cases: list[dict]) -> dict:
@@ -47,16 +49,18 @@ def run(cases: list[dict]) -> dict:
         q = c["query"]
         lang = i18n.detect_lang(q)
         q_en = i18n.understand(q, lang)[0] if lang != "en" else q
-        res = kb.search(q_en, k=3, group=devices.detect(q_en).group)
+        dev = devices.detect(q_en)
+        res = kb.search(q_en, k=3, group=dev.group)
         ids = [r["id"] for r in res]
         top = res[0] if res else None
         ok1 = bool(top) and top["id"] in c["articles"]
         rows.append({"query": q, "expected": c["articles"], "got": ids, "score": top["score"] if top else None,
+                     "device_ok": dev.id == c["device"] if c.get("device") else None,
                      "top1": ok1 if c["articles"] else None, "top3": bool(set(ids) & set(c["articles"])) if c["articles"] else None,
                      "auto_ok": (ok1 and _auto(top)) if c["articles"] else None,
                      "wrong_auto": bool(top) and _auto(top) and not ok1})
     pct = lambda k: round(100 * sum(r[k] for r in rows if r[k] is not None) / max(1, sum(r[k] is not None for r in rows)), 1)  # noqa: E731
-    return {"n": len(rows), "summary_pct": {k: pct(k) for k in ("top1", "top3", "auto_ok", "wrong_auto")}, "rows": rows}
+    return {"n": len(rows), "summary_pct": {k: pct(k) for k in ("top1", "top3", "auto_ok", "wrong_auto", "device_ok")}, "rows": rows}
 
 
 def main() -> None:
@@ -69,7 +73,7 @@ def main() -> None:
         r = out[name] = run(cases)
         s = r["summary_pct"]
         print(f"{name:16} N={r['n']:3}  top1 {s['top1']:5}%  top3 {s['top3']:5}%  auto-used & right {s['auto_ok']:5}%  "
-              f"WRONG article auto-used {s['wrong_auto']:5}%")
+              f"WRONG article auto-used {s['wrong_auto']:5}%" + (f"  device {s['device_ok']}%" if r["rows"][0]["device_ok"] is not None else ""))
         if not args.quiet and "heldout" not in name.split()[-1]:
             for row in r["rows"]:
                 if row["top1"] is False or row["wrong_auto"] or row["auto_ok"] is False:

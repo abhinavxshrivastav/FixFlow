@@ -95,6 +95,14 @@
    "battery drains very fast"
   ],
   [
+   "(?:garam|garm|गरम|गर्म) {NEG} (?:kar|ho|कर|हो)\\S*",
+   "does not heat"
+  ],
+  [
+   "(?:saaf|saf|साफ) {NEG} (?:kar|ho|कर|हो)\\S*",
+   "are not clean"
+  ],
+  [
    "(?:garam|garm|garmi|गरम|गर्म) (?:ho|हो)",
    "gets hot"
   ],
@@ -513,6 +521,12 @@
   ],
   "message": [
    "मैसेज"
+  ],
+  "dishes": [
+   "बर्तन",
+   "बर्तनों",
+   "bartan",
+   "bartano"
   ]
  },
  "function_words": {

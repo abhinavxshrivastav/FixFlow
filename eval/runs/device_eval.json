@@ -758,35 +758,54 @@
    {
     "query": "ice cream is soft and the freezer feels warm",
     "device_ok": true,
-    "article": null,
+    "article": "refrigerator:not-cooling",
     "wrong_group": false,
     "article_ok": null,
     "plan": null,
     "gate_ok": null,
     "actions_ok": null,
-    "actions": []
+    "actions": [
+     "Check for Cooling Off Mode",
+     "Check the Temperature Setting",
+     "Let the Air Flow",
+     "Keep the Doors Closed",
+     "Contact Customer Support",
+     "Power Cycle Your Fridge"
+    ]
    },
    {
     "query": "dishes come out dirty and still wet",
     "device_ok": true,
-    "article": null,
+    "article": "dishwasher:not-cleaning",
     "wrong_group": false,
     "article_ok": null,
     "plan": null,
     "gate_ok": null,
     "actions_ok": null,
-    "actions": []
+    "actions": [
+     "Clean the Filter",
+     "Clean the Spray Arms",
+     "Load the Dishes Correctly",
+     "Use the Right Detergent",
+     "Choose a Stronger Cycle"
+    ]
    },
    {
     "query": "food is still cold in the middle after heating",
     "device_ok": true,
-    "article": null,
+    "article": "microwave:uneven-heating",
     "wrong_group": false,
     "article_ok": null,
     "plan": null,
     "gate_ok": null,
     "actions_ok": null,
-    "actions": []
+    "actions": [
+     "Stir the Food Halfway",
+     "Spread the Food Out",
+     "Cover the Food",
+     "Let the Food Stand",
+     "Use the Defrost Program"
+    ]
    },
    {
     "query": "my screen cracked when I dropped it",

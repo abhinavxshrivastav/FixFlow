@@ -95,14 +95,20 @@ def sections(content: str) -> list[Section]:
     return [s for s in secs if s.sentences]
 
 
-def to_imperative(sentence: str) -> str | None:
+# kitchen-appliance verbs, used in remote mode only: some phone texts start a sentence with "Let" ("Let the device cool
+# down"), and phone answers stay exactly as they were
+APPLIANCE_VERBS = {"stir", "spread", "cover", "let", "stop", "throw", "scrape", "raise", "reseat", "cancel", "store"}
+
+
+def to_imperative(sentence: str, remote: bool = False) -> str | None:
+    verbs = IMPERATIVE_VERBS | APPLIANCE_VERBS if remote else IMPERATIVE_VERBS
     s = LEAD_INS.sub("", sentence.strip()).strip()
     s = LEAD_INS.sub("", s).strip()
     if not s:
         return None
     s = re.sub(r"(?i)\bplease\b,?\s*", "", s).strip()                # "After charging, please disconnect" -> "After charging, disconnect"
     first = s.split()[0].lower().strip(",")
-    if first in IMPERATIVE_VERBS:
+    if first in verbs:
         return ensure_period(s[0].upper() + s[1:])
     # "If X, do Y" / "For devices with ..., do Y" -> keep only when the main clause is imperative,
     # rebuilt from the cleaned main clause ("If no damage, let's try to force a restart" -> "If no damage, force a restart")
@@ -110,7 +116,7 @@ def to_imperative(sentence: str) -> str | None:
     if m:
         main = LEAD_INS.sub("", m.group("main")).strip()
         main = LEAD_INS.sub("", main).strip()
-        if main and main.split()[0].lower() in IMPERATIVE_VERBS:
+        if main and main.split()[0].lower() in verbs:
             rebuilt = s[: m.start("main")] + main[0].lower() + main[1:]
             return ensure_period(rebuilt[0].upper() + rebuilt[1:])
     return None
@@ -268,7 +274,7 @@ def extract(content: str, remote: bool = False) -> tuple[list[IRAction], list[Se
                 current = IRAction("critical" if crit_kind else "settings", heading, ["Navigate to and open Settings."], [cite], [], "view", crit_kind)
                 actions.append(current)
                 continue
-            step = to_imperative(sent)
+            step = to_imperative(sent, remote)
             if current is not None and step and UI_STEP_RE.match(step):
                 item = _tap_item(step)
                 sw = SWITCH_RE.search(step)
