@@ -6,6 +6,7 @@ its 8-10 variations), accepted only if
   * cosine >= CACHE_MIN_SIM,
   * the symptom guard agrees (a query naming a symptom can't hit an entry about another symptom),
   * the SIIS hash matches when a reference text is supplied,
+  * the device group matches (a washer complaint never reuses a phone plan),
   * the entry's trust tier is validated/auto (provisional plans are never reused for paraphrases).
 No LLM is involved, so hits cost $0 and stay far below the 300 ms budget.
 """
@@ -17,7 +18,7 @@ import time
 
 import numpy as np
 
-from . import config, embed
+from . import config, devices, embed
 from .enrich_rules import symptoms_of
 from .text import normalize
 
@@ -44,11 +45,17 @@ class SemanticCache:
                    envelope TEXT, tier TEXT, created REAL);
                CREATE TABLE IF NOT EXISTS keys(entry_id INTEGER, text TEXT, vec BLOB);"""
         )
+        # caches written before device support hold phone/tablet plans only
+        cols = {r[1] for r in self.db.execute("PRAGMA table_info(entries)")}
+        if "device_group" not in cols:
+            self.db.execute(f"ALTER TABLE entries ADD COLUMN device_group TEXT NOT NULL DEFAULT '{devices.MOBILE}'")
+            self.db.commit()
         self._load()
 
     def _load(self) -> None:
-        rows = self.db.execute("SELECT id, norm_query, siis_hash, symptoms, envelope, tier FROM entries").fetchall()
-        self.entries = {r[0]: {"norm": r[1], "siis": r[2], "symptoms": set(json.loads(r[3])), "envelope": json.loads(r[4]), "tier": r[5]} for r in rows}
+        rows = self.db.execute("SELECT id, norm_query, siis_hash, symptoms, envelope, tier, device_group FROM entries").fetchall()
+        self.entries = {r[0]: {"norm": r[1], "siis": r[2], "symptoms": set(json.loads(r[3])), "envelope": json.loads(r[4]), "tier": r[5],
+                               "group": r[6]} for r in rows}
         self.exact = {}
         for eid, e in self.entries.items():
             self.exact.setdefault(e["norm"], []).append(eid)
@@ -67,21 +74,23 @@ class SemanticCache:
     def _siis_ok(self, entry: dict, s_hash: str | None) -> bool:
         return s_hash is None or entry["siis"] == s_hash
 
-    def lookup(self, query: str, s_hash: str | None, rerank_query: str | None = None) -> tuple[dict | None, str, float]:
-        """Returns (envelope, how, similarity); how is 'exact', 'semantic' or 'miss'.
+    def lookup(self, query: str, s_hash: str | None, rerank_query: str | None = None,
+               group: str = devices.MOBILE) -> tuple[dict | None, str, float]:
+        """Returns (envelope, how, similarity); how is 'exact', 'semantic' or 'miss'. Only plans of the same
+        device group are candidates.
 
         rerank_query (L2): candidates are found with the normalised complaint, but among entries that pass
         the guards the one whose stored wording is closest to what the user actually typed wins."""
         nk = norm_key(query)
         for eid in self.exact.get(nk, []):
             e = self.entries[eid]
-            if self._siis_ok(e, s_hash):
+            if self._siis_ok(e, s_hash) and e["group"] == group:
                 return e["envelope"], "exact", 1.0
         if not len(self.key_ids):
             return None, "miss", 0.0
         qv = embed.embed_one(normalize(query))
         sims = self.key_vecs @ qv
-        found = [s[0] for s in symptoms_of(query)]
+        found = [s[0] for s in symptoms_of(query, group)]
         q_symptoms, primary = set(found), (found[0] if found else None)
         passing: list = []                    # (primary symptom shared, similarity, entry, entry id)
         seen: set = set()
@@ -94,7 +103,7 @@ class SemanticCache:
                 continue
             seen.add(eid)
             e = self.entries[eid]
-            if e["tier"] not in REUSABLE_TIERS or not self._siis_ok(e, s_hash):
+            if e["tier"] not in REUSABLE_TIERS or not self._siis_ok(e, s_hash) or e["group"] != group:
                 continue
             if q_symptoms:
                 if e["symptoms"] and not (q_symptoms & e["symptoms"]):
@@ -114,13 +123,14 @@ class SemanticCache:
             return best[2]["envelope"], "semantic", best[1]
         return None, "miss", float(sims.max()) if len(sims) else 0.0
 
-    def store(self, query: str, s_hash: str | None, envelope: dict, keys: list[str], symptoms: list[str], tier: str = "auto") -> None:
+    def store(self, query: str, s_hash: str | None, envelope: dict, keys: list[str], symptoms: list[str], tier: str = "auto",
+              group: str = devices.MOBILE) -> None:
         texts = list(dict.fromkeys(normalize(k) for k in [query, *keys] if k))
         vecs = embed.embed(texts)
         with self._lock:
             cur = self.db.execute(
-                "INSERT INTO entries(norm_query, siis_hash, symptoms, envelope, tier, created) VALUES (?,?,?,?,?,?)",
-                (norm_key(query), s_hash, json.dumps(sorted(set(symptoms))), json.dumps(envelope), tier, time.time()),
+                "INSERT INTO entries(norm_query, siis_hash, symptoms, envelope, tier, created, device_group) VALUES (?,?,?,?,?,?,?)",
+                (norm_key(query), s_hash, json.dumps(sorted(set(symptoms))), json.dumps(envelope), tier, time.time(), group),
             )
             eid = cur.lastrowid
             self.db.executemany("INSERT INTO keys(entry_id, text, vec) VALUES (?,?,?)",

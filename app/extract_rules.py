@@ -17,6 +17,9 @@ IMPERATIVE_VERBS = {
     "reinsert", "examine", "look", "avoid", "keep", "move", "place", "drag", "release", "wait", "boot", "run",
     "perform", "schedule", "take", "bring", "replace", "lower", "reduce", "close", "force", "download", "sign",
     "log", "verify", "confirm", "choose", "slide", "attach", "detach", "change",
+    # appliance care (none of these start a sentence in the phone articles, so phone parsing is unchanged)
+    "rinse", "empty", "level", "load", "descale", "drain", "unclog", "straighten", "tighten", "defrost", "soak",
+    "scrub", "dry", "lift", "pull", "push", "fill", "unscrew", "secure", "leave", "add",
 }
 LEAD_INS = re.compile(
     r"^(?:(?:first|next|then|now|finally|also|additionally|alternatively|afterwards|after that|to do this|to fix this|"
@@ -29,6 +32,11 @@ SETTINGS_PATH_RE = re.compile(
     re.IGNORECASE,
 )
 PATH_STEP_RE = re.compile(r"(?:>|,\s*(?:and\s+)?(?:then\s+)?tap|\bthen\s+tap|\btap(?: on)?)\s+(?:the\s+)?(?:switch next to\s+)?(?P<item>[A-Z0-9][\w'&/+-]*(?:\s+[\w'&/+-]+){0,5}?)(?=\s*(?:,|>|\.|$| and | then | to | if ))")
+# Remote mode (TVs, appliances; see extract(remote=True)): menus are walked with "select"/"choose" on a remote or
+# control panel, and paths are written "Settings > All Settings > Power and Energy Saving" where a menu name may
+# contain "and". Phone articles never go through this mode, so their parsing is unchanged.
+PATH_STEP_REMOTE_RE = re.compile(r"(?:>|,\s*(?:and\s+)?(?:then\s+)?(?:tap|select|choose)|\bthen\s+(?:tap|select|choose)|\b(?:tap|select|choose)(?: on)?)\s+(?:the\s+)?(?:switch next to\s+)?(?P<item>[A-Z0-9][\w'&/+-]*(?:\s+[\w'&/+-]+){0,5}?)(?=\s*(?:,|>|\.|$| and | then | to | if ))")
+_PAREN_RE = re.compile(r"\s*\([^)]*\)")
 DISRUPTIVE_RE = re.compile(r"(?i)\b(force(?:d)? (?:a )?restart|restart|reboot|power (?:it )?off and (?:back )?on|turn (?:it|the device|your device) off and (?:back )?on|safe mode|factory (?:data )?reset|reset (?:all )?settings|reset network|software update|update the software|firmware|wipe cache|remove the battery)\b")
 ESCALATION_RE = re.compile(r"(?i)\b(service cent(?:er|re)|contact (?:us|samsung|techcorp|customer|support|the manufacturer|your)|(?:samsung|techcorp|customer) support|repair service|schedule a repair|walk-in|technician|require service|requires service|visit (?:a|an|the)\b)")
 TOGGLE_ON_RE = re.compile(r"(?i)\b(turn on|turned on|turn (?:it|this|them) on|enable|switch on|activate|tap the switch(?:es)? next to|toggle on)\b")
@@ -108,17 +116,51 @@ def to_imperative(sentence: str) -> str | None:
     return None
 
 
-def settings_path(sentence: str) -> list[str] | None:
+def _remote_items(rest: str) -> list[str]:
+    """'> All Settings > General & Privacy > Anynet+ (HDMI-CEC), and then select X' -> whole menu names."""
+    if ">" not in rest:
+        return [normalize(x.group("item")) for x in PATH_STEP_REMOTE_RE.finditer(rest)]
+    segs = rest.split(">")
+    # the last menu name ends where the sentence moves on: ", and turn on the switch" / " and select X" / " then ..."
+    cut = re.search(r",|;|\s+then\s+|\s+and\s+(?=(?:turn|tap|select|choose|set|press)\b)", segs[-1])
+    last, tail = (segs[-1][:cut.start()], segs[-1][cut.start():]) if cut else (segs[-1], "")
+    items = [normalize(_PAREN_RE.sub("", x)).strip(" ,.") for x in [*segs[1:-1], last]]
+    items += [normalize(x.group("item")) for x in PATH_STEP_REMOTE_RE.finditer(tail)]
+    return items
+
+
+def remote_tail(sentence: str) -> str | None:
+    """The instruction after a '>' path that is not another menu item: '... > Picture Mode, and set it to Standard.'"""
+    m = SETTINGS_PATH_RE.search(sentence)
+    if not m or ">" not in m.group("rest"):
+        return None
+    last = m.group("rest").split(">")[-1]
+    cut = re.search(r",|;|\s+then\s+|\s+and\s+(?=(?:turn|tap|select|choose|set|press)\b)", last)
+    tail = re.sub(r"(?i)^[,;\s]*(?:and\s+)?(?:then\s+)?", "", last[cut.start():]) if cut else ""
+    if not tail or re.match(r"(?i)(?:tap|select|choose|turn)\b", tail):
+        return None                              # more menu items, or the on/off already written as a step
+    return to_imperative(tail)
+
+
+def settings_path(sentence: str, remote: bool = False) -> list[str] | None:
     m = SETTINGS_PATH_RE.search(sentence)
     if not m:
         return None
-    items = [normalize(x.group("item")).strip(" ,") for x in PATH_STEP_RE.finditer(m.group("rest"))]
+    if remote:
+        items = [i.strip(" ,.") for i in _remote_items(m.group("rest"))]
+    else:
+        items = [normalize(x.group("item")).strip(" ,") for x in PATH_STEP_RE.finditer(m.group("rest"))]
     items = [re.sub(r"(?i)^(?:the\s+)?switch next to\s+", "", i) for i in items if i and i.lower() not in {"settings", "restart"}]
     return items or None
 
 
-def path_steps(path: list[str], op: str | None) -> list[str]:
+def path_steps(path: list[str], op: str | None, remote: bool = False) -> list[str]:
     steps = ["Navigate to and open Settings."]
+    if remote:                                   # remote control / control panel wording
+        steps += [f"Select {item}." for item in path[:-1]]
+        last = path[-1]
+        steps.append({"on": f"Turn on {last}.", "off": f"Turn off {last}."}.get(op or "", f"Select {last}."))
+        return steps
     for item in path[:-1]:
         steps.append(f"Tap on {item}.")
     last = path[-1]
@@ -184,8 +226,10 @@ def _tap_item(step: str) -> str | None:
     return normalize(m.group("item")).strip(" .") if m else None
 
 
-def extract(content: str) -> tuple[list[IRAction], list[Section]]:
+def extract(content: str, remote: bool = False) -> tuple[list[IRAction], list[Section]]:
     """Returns candidate actions in source order plus the parsed sections (for relevance scoring).
+
+    remote=True for TVs and appliances: "select"/"choose" walk menus, and "A > B > C" paths keep whole menu names.
 
     One Action = One Screen: a Settings path (inline "go to Settings > Display > X" or spread over
     "Open Settings. Tap Display. Tap X." sentences) plus the UI taps that follow it form one action.
@@ -210,10 +254,14 @@ def extract(content: str) -> tuple[list[IRAction], list[Section]]:
             cite = sid - 1
             if FILLER_RE.search(sent):
                 continue
-            path = settings_path(sent)
+            path = settings_path(sent, remote)
             if path:
                 op = _op_for(sent)
-                current = IRAction("critical" if crit_kind else "settings", heading, path_steps(path, op), [cite], path, op, crit_kind)
+                steps = path_steps(path, op, remote)
+                tail = remote_tail(sent) if remote else None
+                if tail:
+                    steps.append(tail)
+                current = IRAction("critical" if crit_kind else "settings", heading, steps, [cite], path, op, crit_kind)
                 actions.append(current)
                 continue
             if OPEN_SETTINGS_RE.match(sent.strip()):
@@ -224,7 +272,7 @@ def extract(content: str) -> tuple[list[IRAction], list[Section]]:
             if current is not None and step and UI_STEP_RE.match(step):
                 item = _tap_item(step)
                 sw = SWITCH_RE.search(step)
-                walking = len(current.steps) - 1 == len(current.path) and step.lower().startswith("tap")
+                walking = len(current.steps) - 1 == len(current.path) and step.lower().startswith(("tap", "select", "choose") if remote else "tap")
                 if item and walking and not re.match(r"(?i)(?:the\s+)?switch", item):
                     current.path.append(item)     # still walking down the menu
                 if sw:

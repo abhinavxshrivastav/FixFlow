@@ -1,0 +1,315 @@
+{
+ "_readme": "Device registry. Each device type belongs to a group; the group decides which knowledge-base articles, action catalog entries and cached plans a complaint may use (a washer complaint can never get a phone plan). Companion devices share the group of the device they are fixed from: earbuds and watches the mobile group (paired phone), soundbars the tv group (Anynet+, sound output). 'aliases' are case-insensitive regexes that identify the device in a complaint. Groups: 'catalog' are case-insensitive regexes that tag action-catalog entries for that group (entries matching no group belong to the default group); 'style' picks the wording of critical steps (restart, reset, update). To add a device, add it here; no code change is needed. 'hints' are case-insensitive regexes for words that imply the device without naming it ('laundry', 'antenna'); they are used only when the complaint names no device (or only devices said to work fine). Keep them specific: a hint must never fire on an ordinary phone complaint (tests check the hackathon data).",
+ "default": "phone",
+ "groups": {
+  "mobile": {
+   "style": "mobile",
+   "catalog": []
+  },
+  "tv": {
+   "style": "display",
+   "catalog": [
+    "\\bTV\\b"
+   ]
+  },
+  "refrigerator": {
+   "style": "appliance",
+   "catalog": [
+    "refrigerator",
+    "fridge"
+   ]
+  },
+  "washer": {
+   "style": "appliance",
+   "catalog": [
+    "washer(?! ?dryer)",
+    "washing machine"
+   ]
+  },
+  "dryer": {
+   "style": "appliance",
+   "catalog": [
+    "dryer"
+   ]
+  },
+  "dishwasher": {
+   "style": "appliance",
+   "catalog": [
+    "dishwasher"
+   ]
+  },
+  "oven": {
+   "style": "appliance",
+   "catalog": [
+    "\\boven\\b",
+    "cooktop"
+   ]
+  },
+  "microwave": {
+   "style": "appliance",
+   "catalog": [
+    "microwave"
+   ]
+  },
+  "air_conditioner": {
+   "style": "appliance",
+   "catalog": [
+    "air conditioner"
+   ]
+  },
+  "air_purifier": {
+   "style": "appliance",
+   "catalog": [
+    "air purifier"
+   ]
+  },
+  "robot_vacuum": {
+   "style": "appliance",
+   "catalog": [
+    "robot vacuum"
+   ]
+  }
+ },
+ "devices": [
+  {
+   "id": "phone",
+   "group": "mobile",
+   "noun": "smartphone",
+   "short": "Phone",
+   "aliases": [
+    "\\bsmart ?phones?\\b",
+    "\\bphones?\\b",
+    "\\bmobiles?\\b",
+    "\\bcell ?phones?\\b",
+    "\\bgalaxy [szam]\\d*",
+    "\\bz ?(?:fold|flip)\\d*\\b"
+   ]
+  },
+  {
+   "id": "tablet",
+   "group": "mobile",
+   "noun": "tablet",
+   "short": "Tablet",
+   "aliases": [
+    "\\btablets?\\b",
+    "\\bgalaxy tab\\b"
+   ]
+  },
+  {
+   "id": "watch",
+   "group": "mobile",
+   "noun": "smartwatch",
+   "short": "Watch",
+   "aliases": [
+    "\\bsmart ?watch(?:es)?\\b",
+    "\\bgalaxy watch\\w*",
+    "\\bwatch\\b(?= (?:won't|wont|will not|doesn't|does not|isn't|is not|keeps|stopped|battery|screen|face|strap|band|sync))"
+   ]
+  },
+  {
+   "id": "earbuds",
+   "group": "mobile",
+   "noun": "earbuds",
+   "short": "Earbuds",
+   "aliases": [
+    "\\bear ?buds\\b",
+    "\\bgalaxy buds\\w*",
+    "\\bbuds\\d? ?(?:pro|live|fe|core)?\\b",
+    "\\bwireless earphones\\b"
+   ]
+  },
+  {
+   "id": "tv",
+   "group": "tv",
+   "noun": "TV",
+   "short": "TV",
+   "aliases": [
+    "\\b(?:smart )?tvs?\\b",
+    "\\btelevisions?\\b",
+    "\\b(?:neo )?qled\\b",
+    "\\boled tv\\b",
+    "\\bthe frame\\b",
+    "\\bcrystal uhd\\b",
+    "\\bprojector\\b"
+   ],
+   "hints": [
+    "\\btv channels?\\b",
+    "\\bchannel (?:scan|list)\\b",
+    "\\bantenna\\b",
+    "\\baerial\\b",
+    "\\bset-?top box\\b",
+    "\\bcable box\\b",
+    "\\bsmart hub\\b",
+    "\\btizen\\b"
+   ]
+  },
+  {
+   "id": "soundbar",
+   "group": "tv",
+   "noun": "soundbar",
+   "short": "Soundbar",
+   "aliases": [
+    "\\bsound ?bars?\\b",
+    "\\bhome theat(?:er|re)\\b"
+   ]
+  },
+  {
+   "id": "refrigerator",
+   "group": "refrigerator",
+   "noun": "refrigerator",
+   "short": "Fridge",
+   "aliases": [
+    "\\brefrigerators?\\b",
+    "\\bfridges?\\b",
+    "\\bfreezers?\\b",
+    "\\bice maker\\b",
+    "\\bfamily hub\\b"
+   ],
+   "hints": [
+    "\\bice cream\\b",
+    "\\bice cubes?\\b",
+    "\\bfrozen food\\b",
+    "\\bmilk (?:goes|went|is going|turns) (?:off|sour)\\b",
+    "\\bfood (?:is )?spoil"
+   ]
+  },
+  {
+   "id": "washer",
+   "group": "washer",
+   "noun": "washing machine",
+   "short": "Washer",
+   "aliases": [
+    "\\bwashing machines?\\b",
+    "\\b(?<!dish)washers?\\b",
+    "\\bwasher[- ]dryer\\b",
+    "\\b(?:front|top)[- ]loader\\b",
+    "\\becobubble\\b"
+   ],
+   "hints": [
+    "\\blaundry\\b",
+    "\\bspin cycle\\b",
+    "\\b(?:won't|will not|doesn't|does not|not) spin\\b",
+    "\\brinse cycle\\b",
+    "\\bdetergent\\b(?! for dish)",
+    "\\bfabric softener\\b",
+    "\\bdrum\\b",
+    "\\bclothes\\b",
+    "\\bwash cycle\\b",
+    "\\b(?:after|every|each|during the) wash\\b"
+   ]
+  },
+  {
+   "id": "dryer",
+   "group": "dryer",
+   "noun": "dryer",
+   "short": "Dryer",
+   "aliases": [
+    "\\b(?:tumble |clothes )?dryers?\\b(?<!hair dryer)"
+   ],
+   "hints": [
+    "\\blint (?:filter|trap|screen)\\b",
+    "\\bdrying cycle\\b",
+    "\\btumble\\b"
+   ]
+  },
+  {
+   "id": "dishwasher",
+   "group": "dishwasher",
+   "noun": "dishwasher",
+   "short": "Dishwasher",
+   "aliases": [
+    "\\bdish ?washers?\\b"
+   ],
+   "hints": [
+    "\\bdishes\\b",
+    "\\bcutlery\\b",
+    "\\brinse aid\\b",
+    "\\bdish ?washing tablets?\\b"
+   ]
+  },
+  {
+   "id": "oven",
+   "group": "oven",
+   "noun": "oven",
+   "short": "Oven",
+   "aliases": [
+    "\\b(?:wall |built-in |electric |gas )?ovens?\\b",
+    "\\bcooktops?\\b",
+    "\\bhobs?\\b",
+    "\\bstoves?\\b",
+    "\\b(?:gas|electric|induction) range\\b"
+   ],
+   "hints": [
+    "\\bpreheat",
+    "\\bbak(?:e|es|ing)\\b",
+    "\\broast(?:s|ing)?\\b",
+    "\\bgrill(?:s|ing)?\\b"
+   ]
+  },
+  {
+   "id": "microwave",
+   "group": "microwave",
+   "noun": "microwave",
+   "short": "Microwave",
+   "aliases": [
+    "\\bmicrowaves?\\b"
+   ],
+   "hints": [
+    "\\breheat",
+    "\\bdefrost",
+    "\\bpopcorn\\b",
+    "\\bturntable\\b",
+    "\\bafter heating\\b",
+    "\\bheat(?:s|ing)? (?:up )?(?:the |my )?food\\b"
+   ]
+  },
+  {
+   "id": "air_conditioner",
+   "group": "air_conditioner",
+   "noun": "air conditioner",
+   "short": "AC",
+   "aliases": [
+    "\\bair ?con(?:ditioner)?s?\\b",
+    "\\bair[- ]conditioning\\b",
+    "\\b(?:my|the) ac\\b",
+    "\\bac\\b(?= (?:unit|remote|is|isn't|won't|wont|not|keeps|making|leaking|blowing|smells|stopped))",
+    "\\bwind ?free\\b"
+   ],
+   "hints": [
+    "\\bcool(?:ing)? the room\\b",
+    "\\broom (?:is|stays) (?:hot|warm)\\b"
+   ]
+  },
+  {
+   "id": "air_purifier",
+   "group": "air_purifier",
+   "noun": "air purifier",
+   "short": "Purifier",
+   "aliases": [
+    "\\bair purifiers?\\b"
+   ],
+   "hints": [
+    "\\bair quality\\b",
+    "\\bhepa\\b"
+   ]
+  },
+  {
+   "id": "robot_vacuum",
+   "group": "robot_vacuum",
+   "noun": "robot vacuum",
+   "short": "Vacuum",
+   "aliases": [
+    "\\brobot vacuums?\\b",
+    "\\bjet ?bot\\b",
+    "\\b(?:stick |cordless )?vacuum(?: cleaner)?s?\\b"
+   ],
+   "hints": [
+    "\\bsuction\\b",
+    "\\bdust ?bin\\b",
+    "\\bbrush roll\\b",
+    "\\bmopping\\b",
+    "\\bcharging dock\\b(?=.*\\b(?:clean|vacuum|map))"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "group": "washer",
+  "_note": "Written by the FixFlow team in our own words from public Samsung support guidance (see each 'source'). Codes and part locations vary by model; the articles tell the user to check the manual where it matters. LE/LC codes are left out on purpose: Samsung's regional pages disagree on their meaning.",
+  "articles": [
+    {
+      "id": "not-draining",
+      "title": "Washing machine does not drain (error 5C, 5E or SE)",
+      "source": "samsung.com/us/support/troubleshooting/TSG01002001; samsung.com/au/support/home-appliances/how-to-clean-the-pump-filter",
+      "content": "## Check the drain hose\nMake sure the drain hose is not kinked, squashed or frozen. Check that the end of the hose is not blocked.\n## Drain the water first\nUnplug the washer. Place a large, shallow container under the filter cover at the bottom front. Open the filter cover with a coin. Pull out the emergency drain tube and remove its cap. Let the water run into the container. Close the cap and push the tube back in.\n## Clean the drain filter\nTurn the drain filter counterclockwise to remove it. Remove lint, coins and other objects from the filter. Rinse the filter under warm water. Check that the pump propeller behind the filter turns freely. Insert the filter and turn it clockwise until it locks. Close the filter cover.\n## Restart the washer\nPlug the washer back in and turn it on. Run a Rinse and Spin cycle to check that the water drains.\n## Contact customer support\nIf the washer still does not drain, contact customer support to arrange a repair."
+    },
+    {
+      "id": "not-filling",
+      "title": "Washing machine does not fill with water (error 4C or 4E)",
+      "source": "samsung.com/latin_en/support/home-appliances/samsung-washing-machine-information-and-error-codes; samsung.com/us/support/troubleshoot/TSG10007105",
+      "content": "## Check the water taps\nMake sure both water taps behind the washer are fully open. Check that the water supply to the house is on.\n## Check the inlet hoses\nMake sure the inlet hoses are not kinked or squashed.\n## Clean the inlet filters\nTurn off the water taps. Unscrew the inlet hoses from the back of the washer. Remove dirt from the mesh filters inside the hose connections. Screw the hoses back on firmly and open the taps.\n## Wait before trying again\nWait three minutes, because the buttons do not respond for a few minutes after this code. Press Start to try the cycle again.\n## Contact customer support\nIf the washer still does not fill, contact customer support to arrange a repair."
+    },
+    {
+      "id": "unbalanced",
+      "title": "Washing machine shakes, is noisy or won't spin (error UE or UB)",
+      "source": "samsung.com/uk/support/home-appliances/what-do-the-codes-on-my-washing-machine-mean; general installation guidance in Samsung washer manuals",
+      "content": "## Balance the load\nOpen the door and spread the laundry evenly around the drum. Add a few towels when you wash a single heavy item, such as a mat or a duvet. Remove some items if the drum is overloaded.\n## Level the washer\nCheck that the washer stands level and does not rock. Adjust the leveling feet until all four feet touch the floor. Tighten the lock nuts on the feet.\n## Remove the shipping bolts\nCheck the back of a newly installed washer for transport bolts. Remove all shipping bolts before you use the washer, as the manual shows.\n## Restart the washer\nTurn the washer off and on. Run a Rinse and Spin cycle to check the spin.\n## Contact customer support\nIf the washer still shakes or does not spin, contact customer support to arrange a repair."
+    },
+    {
+      "id": "door-locked",
+      "title": "Washing machine door won't open or won't lock (error dC, dE or DS)",
+      "source": "samsung.com/us/support/troubleshoot/TSG10007180; samsung.com/uk/support/home-appliances/how-can-i-open-the-door-of-my-washing-machine-during-operation",
+      "content": "## Close the door properly\nMake sure no clothes are caught in the door. Press the door firmly until it clicks.\n## Turn off Child Lock\nCheck the display for the Child Lock icon. Turn off Child Lock with the button combination shown in your manual.\n## Wait for the lock to release\nWait two to five minutes after the cycle ends. Avoid pulling the door while it is locked, because that can break the lock.\n## Drain the remaining water\nIf water is left in the drum, drain it through the emergency drain tube behind the filter cover. The door unlocks when the drum is empty.\n## Restart the washer\nTurn the washer off. Turn it on again and wait for the door lock to click.\n## Contact customer support\nIf the door still does not open or lock, contact customer support to arrange a repair."
+    },
+    {
+      "id": "bad-smell",
+      "title": "Washing machine smells bad or has mould",
+      "source": "samsung.com/ca/support/home-appliances/samsung-washer-clean",
+      "content": "## Run a drum cleaning cycle\nRun the Self Clean or Drum Clean cycle with the drum empty. Repeat it once a month.\n## Clean the door seal\nWipe the rubber door seal with a damp cloth. Remove hair, lint and small items from the folds of the seal.\n## Clean the detergent drawer\nPull out the detergent drawer. Rinse the drawer under warm water and dry it.\n## Clean the drain filter\nClean the drain filter every one to three months, because trapped lint can cause smells.\n## Let the washer dry\nLeave the door and the detergent drawer open after each wash. Use the right amount of detergent, because too much leaves residue."
+    },
+    {
+      "id": "leaking",
+      "title": "Washing machine is leaking water",
+      "source": "Samsung washer installation and care guidance; NOT YET VERIFIED against one specific Samsung page",
+      "content": "## Check the hose connections\nTighten the inlet hoses at the taps and at the back of the washer. Check that the drain hose is held firmly in the drain pipe or sink.\n## Check the filter cover\nMake sure the drain filter is screwed in fully and the emergency drain tube is capped.\n## Check the door seal\nLook for damage, tears or trapped items in the door seal. Wipe the seal clean.\n## Use less detergent\nUse a low-sudsing detergent for front loaders. Use less detergent, because too many suds can overflow.\n## Contact customer support\nIf water still leaks, turn off the water taps and contact customer support to arrange a repair."
+    },
+    {
+      "id": "wont-start",
+      "title": "Washing machine won't start or the buttons don't respond",
+      "source": "samsung.com/us/support/troubleshoot/TSG10007105",
+      "content": "## Check the power\nMake sure the power plug is firmly in the outlet. Check that the circuit breaker or fuse has not tripped.\n## Close the door\nPress the door firmly until it clicks, because the washer does not start with the door open.\n## Check the settings\nTurn off Child Lock if the Child Lock icon is on the display. Check that Delay End is not set. Press Start after you choose the cycle.\n## Restart the washer\nUnplug the washer for one minute. Plug it back in and try again.\n## Contact customer support\nIf the washer still does not start, contact customer support to arrange a repair."
+    }
+  ]
+}

@@ -90,6 +90,14 @@ Returns `{query, query_variations[8-10], response: {contexts: [Goal]}, meta: {la
 
 Demo helpers (outside the Theme 02 contract, used by the UI): `GET /v1/samples` (the 20 official complaints with their articles) and `GET /v1/kb/search?q=…` (best-matching knowledge-base articles for a complaint).
 
+**Devices (new, beyond the hackathon):** FixFlow is being extended from phones to every Samsung device (TVs, refrigerators, washers, ovens and more). Each complaint is tagged with a device type from [`data/devices.json`](data/devices.json), detected from the text or passed as `"device": "washer"` in the request body. Plans, cached answers, catalog actions and knowledge-base articles never mix between device groups, so a washer complaint never gets a phone fix. Responses report `meta.device` and `meta.device_group`, and `GET /v1/devices` lists the supported types. Phones and tablets behave exactly as in the hackathon submission.
+
+The first knowledge packs cover **TVs** (no sound, dimming screen, no signal, HDMI-CEC control, Wi-Fi, picture, Voice Guide, power) and **washing machines** (not draining, not filling, shaking, door locked, smells, leaks, won't start, with error codes such as 4C, 5E, UE and dC) in [`data/kb/`](data/kb/). TV settings steps link to the official catalog's TV actions. Run `python eval/run_device_eval.py` for the device evaluation. On 20 held-out complaints written before the device-detection fix, it picks the right device for all 20 (11 before the fix) and never gives advice from another device's articles. When a complaint names no device ("it keeps beeping"), the demo asks which device it is about instead of guessing, and every response says how the device was found (`meta.device_source`).
+
+**Hindi and Hinglish, offline.** Complaints can be written (or spoken) in English, Hindi or Hinglish: "वॉशिंग मशीन से पानी नहीं निकल रहा", "TV mein awaaz nahi aa rahi". A stored word list turns them into English for the engine, and the answer comes back in Hindi from stored translations (pass `"lang": "hi"` or `"en"` to choose; by default Hindi script gets a Hindi answer and everything else English). No network is needed. An optional local LLM (a GGUF model via `llama-cpp-python`, or Ollama on localhost) covers text that has no stored translation. Run `python eval/run_lang_eval.py`: on 20 held-out Hindi/Hinglish complaints written before the feature, the right device rose from 65% to 90% and the right article from 39% to 89%.
+
+*FixFlow is an independent student project. It is not affiliated with or endorsed by Samsung.*
+
 Windows PowerShell example:
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://localhost:8000/v1/troubleshoot -ContentType "application/json" -Body '{"query": "touch screen is laggy and slow to respond"}' | ConvertTo-Json -Depth 10
@@ -149,7 +157,7 @@ python -m pytest -q                            # contract, API and LLM-path test
 ```
 
 ## Repository layout
-`app/` engine (`kb.py` = knowledge-base article search for the UI) · `ui/` demo · `starter_kit/Theme 2/` official kit (unchanged) · `data/derived/` index + pre-validated cache · `scripts/` build / warm / results / labelling · `eval/` datasets, gold labels, harness, ablation · `tests/` (53) · `docs/` deck (PPTX + PDF, built on the official template by `docs/deck_src/`), pitch script (`docs/PITCH.md`), UI screenshot, architecture diagram (`docs/img/architecture.svg`) · `Dockerfile`, `docker-compose.yml`
+`app/` engine (`kb.py` = knowledge-base article search for the UI) · `ui/` demo · `starter_kit/Theme 2/` official kit (unchanged) · `data/derived/` index + pre-validated cache · `scripts/` build / warm / results / labelling · `eval/` datasets, gold labels, harness, ablation · `data/devices.json` device registry, `data/kb/` knowledge packs, `data/i18n/` Hindi word lists and stored Hindi answers · `tests/` (147) · `docs/` deck (PPTX + PDF, built on the official template by `docs/deck_src/`), pitch script (`docs/PITCH.md`), UI screenshot, architecture diagram (`docs/img/architecture.svg`) · `Dockerfile`, `docker-compose.yml`
 
 ## Notes
 - `starter_kit/Theme 2/` is the official Theme 2 kit (brand-neutral: `voiceassist://` deeplinks, TechCorp/Nexa names). See `starter_kit/SOURCE.md`.

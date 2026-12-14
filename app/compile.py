@@ -12,7 +12,8 @@ import re
 from dataclasses import dataclass
 
 from . import catalog as catalog_mod
-from . import config
+from . import config, devices
+from .devices import DeviceType
 from .enrich_rules import Enriched
 from .extract_rules import IRAction
 from .text import ensure_period, fit_description, fit_words, has_url, scrub_urls, title_case
@@ -49,8 +50,62 @@ MANUAL_DESC = [
     (r"\bapps?\b|cache|\bupdate", "It will rule out app conflicts"),
     (r"\blight|shutter|camera|video", "It will reduce flicker in your videos"),
 ]
+# Manual-step descriptions for TVs and appliances (MANUAL_DESC above is worded for phones: screens, chargers...)
+NON_MOBILE_MANUAL_DESC = [
+    (r"child lock", "It will unlock the control panel"),
+    (r"lock to release|door lock|\bunlock", "It will release the door lock"),
+    (r"remaining water|emergency drain|drain the water", "It will empty water from the drum"),
+    (r"\bdry\b|mou?ld|mildew|smell|odou?r", "It will stop mould and bad smells"),
+    (r"shipping bolt|transport bolt", "It will stop excess vibration"),
+    (r"filter", "It will clear a blocked filter"),
+    (r"hose|kink|pipe|valve|water supply|faucet", "It will restore proper water flow"),
+    (r"\blevel|feet|\blegs?\b|uneven", "It will stop excess vibration"),
+    (r"\bload|overload|balance|laundry|clothes|dishes", "It will balance the load properly"),
+    (r"door|seal|gasket|latch", "It will make sure the door seals"),
+    (r"clean|rinse|wipe|descale|residue|lint|detergent|scrub", "It will clear dirt and residue"),
+    (r"hdmi|cable|input|source|antenna", "It will fix the input connection"),
+    (r"power|outlet|plug|breaker|fuse", "It will confirm the power supply works"),
+    (r"wi-?fi|network|internet|smartthings|router", "It will restore your network connection"),
+    (r"temperature|thermostat", "It will set the right temperature"),
+    (r"vent|airflow|ventilat|clearance", "It will improve airflow around it"),
+    (r"software update|firmware", "It will install the latest software fixes"),
+]
 ESCALATION_NAME = "Contact Customer Support"
 ESCALATION_DESC = "It will get your device professionally repaired"
+
+# Wording of critical steps for non-mobile devices ({short} = "Washer", {noun} = "washing machine").
+# Mobile devices keep CRITICAL_NAME / CRITICAL_DESC above unchanged.
+_DISPLAY_CRITICAL = {
+    "restart": ("Restart Your {short}", "It will restart and refresh your {noun}"),
+    "force_restart": ("Power Cycle Your {short}", "It will fully reset your {noun}"),
+    "safe_mode": ("Restart Your {short}", "It will restart and refresh your {noun}"),
+    "software_update": ("Update {short} Software", "It will install the latest software fixes"),
+    "reset_settings": ("Reset {short} Settings", "It will restore default {noun} settings"),
+    "factory_reset": ("Perform Factory Reset", "It will restore factory default settings"),
+}
+_APPLIANCE_CRITICAL = {
+    "restart": ("Power Cycle Your {short}", "It will reset the {noun} electronics"),
+    "force_restart": ("Power Cycle Your {short}", "It will reset the {noun} electronics"),
+    "safe_mode": ("Power Cycle Your {short}", "It will reset the {noun} electronics"),
+    "software_update": ("Update {short} Firmware", "It will install the latest firmware fixes"),
+    "reset_settings": ("Reset {short} Settings", "It will restore default {noun} settings"),
+    "factory_reset": ("Perform Factory Reset", "It will restore factory default settings"),
+}
+_ESCALATION_DESC_BY_STYLE = {"display": "It will get your {noun} professionally repaired",
+                             "appliance": "It will book a service technician visit"}
+
+
+def critical_text(kind: str, dt: DeviceType) -> tuple[str, str]:
+    """(actionName, description) of a critical step, worded for the device."""
+    table = {"display": _DISPLAY_CRITICAL, "appliance": _APPLIANCE_CRITICAL}.get(dt.style)
+    if table is None:
+        return CRITICAL_NAME[kind], CRITICAL_DESC[kind]
+    name, desc = table[kind]
+    return title_case(name.format(short=dt.short, noun=dt.noun)), desc.format(short=dt.short, noun=dt.noun)
+
+
+def escalation_desc(dt: DeviceType) -> str:
+    return _ESCALATION_DESC_BY_STYLE.get(dt.style, ESCALATION_DESC).format(noun=dt.noun)
 
 
 @dataclass
@@ -65,10 +120,10 @@ def _short_target(t: str, max_words: int = 4) -> str:
     return " ".join(t.split()[:max_words])
 
 
-def _action_name_for_settings(a: IRAction) -> str:
+def _action_name_for_settings(a: IRAction, remote: bool = False) -> str:
     target = _short_target(a.target or "Settings")
     verb = {"on": "Enable", "off": "Disable", "update": "Adjust"}.get(a.op or "view")
-    name = f"{verb} {target}" if verb else f"Open {target} Settings"
+    name = f"{verb} {target}" if verb else (f"Open {target}" if remote else f"Open {target} Settings")
     return title_case(name)
 
 
@@ -90,10 +145,11 @@ def _manual_name(a: IRAction) -> str:
     return title_case(name)
 
 
-def _manual_desc(a: IRAction) -> str:
+def _manual_desc(a: IRAction, dt: DeviceType | None = None) -> str:
     # the heading names the action's purpose best ("Charger Issues"); steps are only a fallback
+    table = MANUAL_DESC if dt is None or dt.is_mobile else NON_MOBILE_MANUAL_DESC
     for blob in (a.heading.lower(), " ".join(a.steps).lower()):
-        for pat, desc in MANUAL_DESC:
+        for pat, desc in table:
             if re.search(pat, blob):
                 return desc
     return "It will help resolve the issue"
@@ -108,19 +164,28 @@ def _clean_steps(steps: list[str]) -> list[str]:
     return out
 
 
-def compile_action(a: IRAction, cat: "catalog_mod.Catalog") -> CompiledAction | None:
+def compile_action(a: IRAction, cat: "catalog_mod.Catalog", dt: DeviceType | None = None) -> CompiledAction | None:
+    dt = dt or devices.default()
+    group = dt.group
     steps = _clean_steps(a.steps)
     if not steps:
         return None
     actionable = validation = None
     confidence = 0.5
-    if a.kind == "settings":
-        m = cat.match(a.target, a.op, " > ".join(a.path))
+    if a.kind == "settings" and not cat.has_group(group):
+        # no action catalog for this device yet (e.g. washers): the user changes the setting on the device itself,
+        # so it is a manual step; a phone Settings deeplink or placeholder would be wrong here
+        name = _action_name_for_settings(a, True)
+        verb_desc = {"on": f"turn on {_short_target(a.target, 3)}", "off": f"turn off {_short_target(a.target, 3)}",
+                     "update": f"adjust {_short_target(a.target, 3)} for you"}.get(a.op or "view", f"check the {_short_target(a.target, 3)} setting")
+        category, desc, level = "manual", fit_description(verb_desc.lower()), (0, 0)
+    elif a.kind == "settings":
+        m = cat.match(a.target, a.op, " > ".join(a.path), group)
         screen_path = a.path if a.toggle and a.path and a.toggle.lower() != a.path[-1].lower() else a.path[:-1]
         if not m.accepted and screen_path and screen_path[-1].lower() != "settings":
             # the target is an option or switch inside a screen the catalog has (e.g. "Buttons" inside Navigation
             # bar): that screen is the one screen this action happens on, so open it instead of a placeholder
-            parent = cat.match(screen_path[-1], "view", " > ".join(screen_path))
+            parent = cat.match(screen_path[-1], "view", " > ".join(screen_path), group)
             if parent.accepted and parent.coverage >= 0.99 and parent.entry.op == "view":
                 m, a = parent, IRAction(**{**a.__dict__, "path": list(screen_path), "toggle": None, "op": "view"})
         if m.accepted:
@@ -135,23 +200,26 @@ def compile_action(a: IRAction, cat: "catalog_mod.Catalog") -> CompiledAction | 
                           "originalType": (cat.dummy or {}).get("originalType", "placeholder")}
             confidence = 0.45
         category = "auto"
-        name = _action_name_for_settings(a)
+        remote = not dt.is_mobile
+        name = _action_name_for_settings(a, remote)
+        view_desc = f"take you to {_short_target(a.target, 3)}" if remote else f"open {_short_target(a.target, 3)} settings directly"
         verb_desc = {"on": f"turn on {_short_target(a.target, 3)}", "off": f"turn off {_short_target(a.target, 3)}",
-                     "update": f"adjust {_short_target(a.target, 3)} for you"}.get(a.op or "view", f"open {_short_target(a.target, 3)} settings directly")
-        desc = fit_description(verb_desc.lower())
+                     "update": f"adjust {_short_target(a.target, 3)} for you"}.get(a.op or "view", view_desc)
+        desc = fit_description(verb_desc if remote else verb_desc.lower())
         level = (0, 0)
     elif a.kind == "critical":
         kind = a.critical_kind or "restart"
-        category, name, desc = "critical", CRITICAL_NAME[kind], fit_description(CRITICAL_DESC[kind])
+        name, crit_desc = critical_text(kind, dt)
+        category, desc = "critical", fit_description(crit_desc)
         if a.path:
-            m = cat.match(a.target, a.op, " > ".join(a.path))
+            m = cat.match(a.target, a.op, " > ".join(a.path), group)
             if m.accepted and m.coverage >= 0.99:
                 actionable, validation = cat.actionable(m.entry), cat.validation(m.entry)
         level = (3, CRITICAL_ORDER.get(kind, 0))
     elif a.kind == "escalation":
-        category, name, desc, level = "manual", ESCALATION_NAME, fit_description(ESCALATION_DESC), (2, 0)
+        category, name, desc, level = "manual", ESCALATION_NAME, fit_description(escalation_desc(dt)), (2, 0)
     else:
-        desc_body = a.benefit if a.benefit else _manual_desc(a)
+        desc_body = a.benefit if a.benefit else _manual_desc(a, dt)
         category, name, desc, level = "manual", _manual_name(a), fit_description(desc_body), (1, 0)
     data = {
         "actionName": name,
@@ -171,7 +239,7 @@ def compile_goal(e: Enriched, actions: list[IRAction], doc_relevance: float, max
     seen_links: set = set()
     seen_names: set = set()
     for i, a in enumerate(actions):
-        c = compile_action(a, cat)
+        c = compile_action(a, cat, e.device_type)
         if c is None:
             continue
         link = (c.data["stepGroups"][0]["actionableDeeplink"] or {}).get("deeplink")

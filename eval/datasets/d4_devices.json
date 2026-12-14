@@ -1,0 +1,334 @@
+{
+  "_readme": "D4: TV and washing machine complaints for the knowledge packs in data/kb/. 'dev' is the set the packs were tuned on (used in tests/test_device_packs.py). 'heldout' was written before the first run and must never be tuned on: report its numbers as they are. 'article' is the expected pack article id; 'actions' are action names the plan must contain. 'heldout_c' (D4c) was written on 13 Dec BEFORE the device-detection fix (hints, works-fine rule), after 'heldout' had been used to find the detection gaps; never tune on it. 'device' is the expected device id; 'article' is null where the expected answer is a phone/kit plan or the device has no pack yet (only the device is scored then).",
+  "dev": [
+    {
+      "query": "my TV has no sound but the picture is fine",
+      "device": "tv",
+      "article": "tv:no-sound",
+      "actions": [
+        "Open TV Speaker",
+        "Contact Customer Support"
+      ]
+    },
+    {
+      "query": "the TV screen keeps getting darker by itself",
+      "device": "tv",
+      "article": "tv:screen-dims",
+      "actions": [
+        "Disable Brightness Optimization",
+        "Disable Energy Saving Solution",
+        "Disable Motion Lighting"
+      ]
+    },
+    {
+      "query": "TV says no signal when I turn on my PS5",
+      "device": "tv",
+      "article": "tv:no-signal",
+      "actions": [
+        "Select the Right Input",
+        "Check the HDMI Cable"
+      ]
+    },
+    {
+      "query": "can't control my soundbar with the TV remote",
+      "device": "soundbar",
+      "article": "tv:hdmi-control",
+      "actions": [
+        "Enable Anynet+"
+      ]
+    },
+    {
+      "query": "my smart TV won't connect to wifi",
+      "device": "tv",
+      "article": "tv:wifi",
+      "actions": [
+        "Open Reset Network"
+      ]
+    },
+    {
+      "query": "TV keeps talking and describing everything on screen",
+      "device": "tv",
+      "article": "tv:voice-guide",
+      "actions": [
+        "Disable Voice Guide"
+      ]
+    },
+    {
+      "query": "my tv won't turn on, the red light is off",
+      "device": "tv",
+      "article": "tv:wont-turn-on",
+      "actions": [
+        "Check the Power",
+        "Restart Your TV"
+      ]
+    },
+    {
+      "query": "the picture on my TV looks washed out",
+      "device": "tv",
+      "article": "tv:picture-quality",
+      "actions": [
+        "Adjust Picture Mode"
+      ]
+    },
+    {
+      "query": "my washing machine won't drain, water stays in the drum",
+      "device": "washer",
+      "article": "washer:not-draining",
+      "actions": [
+        "Clean the Drain Filter",
+        "Power Cycle Your Washer"
+      ]
+    },
+    {
+      "query": "washer shows 4C and won't fill",
+      "device": "washer",
+      "article": "washer:not-filling",
+      "actions": [
+        "Check the Water Taps",
+        "Clean the Inlet Filters"
+      ]
+    },
+    {
+      "query": "washer showing error code UE",
+      "device": "washer",
+      "article": "washer:unbalanced",
+      "actions": [
+        "Balance the Load"
+      ]
+    },
+    {
+      "query": "my washer says dC",
+      "device": "washer",
+      "article": "washer:door-locked",
+      "actions": [
+        "Close the Door Properly"
+      ]
+    },
+    {
+      "query": "my washing machine is shaking violently during spin",
+      "device": "washer",
+      "article": "washer:unbalanced",
+      "actions": [
+        "Balance the Load",
+        "Level the Washer"
+      ]
+    },
+    {
+      "query": "the washer door is locked and won't open after the wash",
+      "device": "washer",
+      "article": "washer:door-locked",
+      "actions": [
+        "Turn Off Child Lock",
+        "Wait for the Lock to Release"
+      ]
+    },
+    {
+      "query": "my washer smells musty",
+      "device": "washer",
+      "article": "washer:bad-smell",
+      "actions": [
+        "Run a Drum Cleaning Cycle"
+      ]
+    },
+    {
+      "query": "water leaking under my washing machine",
+      "device": "washer",
+      "article": "washer:leaking",
+      "actions": [
+        "Check the Hose Connections"
+      ]
+    },
+    {
+      "query": "washing machine won't start when I press the button",
+      "device": "washer",
+      "article": "washer:wont-start",
+      "actions": [
+        "Check the Power"
+      ]
+    }
+  ],
+  "heldout": [
+    {
+      "query": "sound stopped working on my Samsung QLED",
+      "device": "tv",
+      "article": "tv:no-sound"
+    },
+    {
+      "query": "why does my television go dim during dark movie scenes",
+      "device": "tv",
+      "article": "tv:screen-dims"
+    },
+    {
+      "query": "my xbox is plugged in but the tv shows nothing from HDMI 2",
+      "device": "tv",
+      "article": "tv:no-signal"
+    },
+    {
+      "query": "the TV remote won't turn my sound bar on or off anymore",
+      "device": "soundbar",
+      "article": "tv:hdmi-control"
+    },
+    {
+      "query": "netflix says no internet connection on the TV but my phone works fine",
+      "device": "tv",
+      "article": "tv:wifi"
+    },
+    {
+      "query": "a voice on my television announces every button I press",
+      "device": "tv",
+      "article": "tv:voice-guide"
+    },
+    {
+      "query": "pressing power on the remote does nothing, the TV stays black",
+      "device": "tv",
+      "article": "tv:wont-turn-on"
+    },
+    {
+      "query": "colours on my TV look weird and too green",
+      "device": "tv",
+      "article": "tv:picture-quality"
+    },
+    {
+      "query": "clothes come out soaking wet and there is water left in the washer",
+      "device": "washer",
+      "article": "washer:not-draining"
+    },
+    {
+      "query": "my front loader displays 5E",
+      "device": "washer",
+      "article": "washer:not-draining"
+    },
+    {
+      "query": "no water is coming into my washing machine",
+      "device": "washer",
+      "article": "washer:not-filling"
+    },
+    {
+      "query": "the washer walks across the floor and bangs when spinning",
+      "device": "washer",
+      "article": "washer:unbalanced"
+    },
+    {
+      "query": "can't open the washing machine door, it's stuck shut",
+      "device": "washer",
+      "article": "washer:door-locked"
+    },
+    {
+      "query": "my laundry smells bad after washing and there's black mould on the rubber",
+      "device": "washer",
+      "article": "washer:bad-smell"
+    },
+    {
+      "query": "there is a puddle in front of the washer after every load",
+      "device": "washer",
+      "article": "washer:leaking"
+    },
+    {
+      "query": "washing machine is completely dead, no lights on the panel",
+      "device": "washer",
+      "article": "washer:wont-start"
+    }
+  ],
+  "heldout_c": [
+    {
+      "query": "the spin cycle makes a horrible grinding noise",
+      "device": "washer",
+      "article": "washer:unbalanced"
+    },
+    {
+      "query": "detergent is left in the drawer after every wash",
+      "device": "washer",
+      "article": null
+    },
+    {
+      "query": "my clothes are still full of water when the program ends",
+      "device": "washer",
+      "article": "washer:not-draining"
+    },
+    {
+      "query": "the drum won't turn at all",
+      "device": "washer",
+      "article": "washer:unbalanced"
+    },
+    {
+      "query": "channels keep disappearing and the antenna scan finds nothing",
+      "device": "tv",
+      "article": "tv:no-signal"
+    },
+    {
+      "query": "my PS5 picture is fine on the monitor but the television shows no signal",
+      "device": "tv",
+      "article": "tv:no-signal"
+    },
+    {
+      "query": "youtube won't load on the TV even though my laptop works fine",
+      "device": "tv",
+      "article": "tv:wifi"
+    },
+    {
+      "query": "the soundbar works with my phone over bluetooth but not with the TV",
+      "device": "soundbar",
+      "article": null
+    },
+    {
+      "query": "my phone is fine but the earbuds keep cutting out",
+      "device": "earbuds",
+      "article": null
+    },
+    {
+      "query": "ice cream is soft and the freezer feels warm",
+      "device": "refrigerator",
+      "article": null
+    },
+    {
+      "query": "dishes come out dirty and still wet",
+      "device": "dishwasher",
+      "article": null
+    },
+    {
+      "query": "food is still cold in the middle after heating",
+      "device": "microwave",
+      "article": null
+    },
+    {
+      "query": "my screen cracked when I dropped it",
+      "device": "phone",
+      "article": null
+    },
+    {
+      "query": "apps keep crashing after the latest update",
+      "device": "phone",
+      "article": null
+    },
+    {
+      "query": "battery drains overnight even when I'm not using it",
+      "device": "phone",
+      "article": null
+    },
+    {
+      "query": "the camera app shows a black screen",
+      "device": "phone",
+      "article": null
+    },
+    {
+      "query": "can't hear callers unless I use speaker mode",
+      "device": "phone",
+      "article": null
+    },
+    {
+      "query": "the screen gets dim outdoors and I can't read it",
+      "device": "phone",
+      "article": null
+    },
+    {
+      "query": "my TV works fine but the phone won't cast to it",
+      "device": "phone",
+      "article": null
+    },
+    {
+      "query": "wifi keeps dropping on my tablet",
+      "device": "tablet",
+      "article": null
+    }
+  ]
+}

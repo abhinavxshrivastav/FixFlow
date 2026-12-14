@@ -11,9 +11,10 @@ from dataclasses import dataclass, field
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from . import config, embed, kit
+from . import config, devices, embed, kit
 from .text import tokens
 
+# kept for reference/eval: entries for non-phone devices (the registry's catalog patterns decide the group now)
 APPLIANCE_RE = re.compile(r"(?i)refrigerator|fridge|air conditioner|washer|washing machine|dryer|oven|dishwasher|robot vacuum|air purifier|\bTV\b")
 OP_BY_TYPE = {"onURL": "on", "offURL": "off", "onClickURL": "view", "updateURL": "update"}
 # on-screen button names that the kit articles use for a catalog action whose message words differ
@@ -27,8 +28,12 @@ class Entry:
     raw: dict
     feature: str
     op: str
-    appliance: bool
+    group: str                       # device group (mobile, tv, refrigerator, ...): see data/devices.json
     feature_tokens: set = field(default_factory=set)
+
+    @property
+    def appliance(self) -> bool:
+        return self.group != devices.MOBILE
 
     @property
     def search_text(self) -> str:
@@ -69,6 +74,27 @@ def _op_of(raw: dict) -> str:
     return "view"
 
 
+class _Index:
+    """BM25 + dense index over one device group's entries."""
+
+    def __init__(self, entries: list[Entry]) -> None:
+        self.entries = entries
+        self.bm25 = BM25Okapi([tokens(e.feature + " " + e.feature + " " + e.search_text) or ["_"] for e in entries])
+        self.emb = _load_or_build_embeddings([e.search_text for e in entries])
+
+
+def _load_or_build_embeddings(texts: list[str]) -> np.ndarray:
+    """Dense vectors cached on disk; the file name hashes the texts, so it is rebuilt when the catalog changes."""
+    digest = hashlib.sha256(("\n".join(texts) + config.EMBED_MODEL).encode()).hexdigest()[:16]
+    path = config.DERIVED_DIR / f"catalog_emb_{digest}.npy"
+    if path.exists():
+        return np.load(path)
+    vecs = embed.embed(texts)
+    config.DERIVED_DIR.mkdir(parents=True, exist_ok=True)
+    np.save(path, vecs)
+    return vecs
+
+
 class Catalog:
     def __init__(self) -> None:
         self.entries: list[Entry] = []
@@ -78,55 +104,60 @@ class Catalog:
                 self.dummy = raw
                 continue
             feat = _feature_of(raw)
-            e = Entry(raw["id"], raw, feat, _op_of(raw), bool(APPLIANCE_RE.search(raw.get("description", "") + " " + raw.get("message", ""))))
+            e = Entry(raw["id"], raw, feat, _op_of(raw), devices.catalog_group(raw.get("description", "") + " " + raw.get("message", "")))
             e.feature_tokens = set(tokens(feat))
             self.entries.append(e)
-        self.searchable = [e for e in self.entries if not e.appliance]
+        self.searchable = [e for e in self.entries if e.group == devices.MOBILE]
         self.dummy_uri = self.dummy["deeplink"] if self.dummy else config.DUMMY_DEEPLINK
         self.valid_uris = {e.raw["deeplink"] for e in self.entries} | {self.dummy_uri}
         self.by_uri = {e.raw["deeplink"]: e for e in self.entries}
-        self._bm25 = BM25Okapi([tokens(e.feature + " " + e.feature + " " + e.search_text) or ["_"] for e in self.searchable])
-        self._emb = self._load_or_build_embeddings()
+        # one index per device group; the mobile index holds exactly the entries the phone engine always used
+        self._indexes: dict[str, _Index] = {devices.MOBILE: _Index(self.searchable)}
+        self._group_entries: dict[str, list[Entry]] = {}
+        for e in self.entries:
+            self._group_entries.setdefault(e.group, []).append(e)
 
-    # ---------- dense index (cached on disk, rebuilt if the catalog changes) ----------
-    def _load_or_build_embeddings(self) -> np.ndarray:
-        texts = [e.search_text for e in self.searchable]
-        digest = hashlib.sha256(("\n".join(texts) + config.EMBED_MODEL).encode()).hexdigest()[:16]
-        path = config.DERIVED_DIR / f"catalog_emb_{digest}.npy"
-        if path.exists():
-            return np.load(path)
-        vecs = embed.embed(texts)
-        config.DERIVED_DIR.mkdir(parents=True, exist_ok=True)
-        np.save(path, vecs)
-        return vecs
+    def has_group(self, group: str) -> bool:
+        """True if the catalog has any action for this device group (TVs do, washers don't yet)."""
+        return bool(self._group_entries.get(group))
+
+    def _index(self, group: str) -> _Index | None:
+        if group not in self._indexes:
+            ents = self._group_entries.get(group)
+            if not ents:
+                return None
+            self._indexes[group] = _Index(ents)
+        return self._indexes[group]
 
     def feature_graph(self) -> dict:
         """Groups entries that control the same feature (e.g. on/off twins sharing a validation key)."""
         graph: dict[str, list] = {}
         for e in self.entries:
-            graph.setdefault(e.feature, []).append({"id": e.id, "op": e.op, "message": e.raw.get("message"), "appliance": e.appliance})
+            graph.setdefault(e.feature, []).append({"id": e.id, "op": e.op, "message": e.raw.get("message"), "appliance": e.appliance, "group": e.group})
         return graph
 
     # ---------- resolver ----------
-    def match(self, target: str, op_hint: str | None = None, context: str = "") -> Match:
-        """Finds the catalog entry for an action whose most specific screen/feature is `target`.
+    def match(self, target: str, op_hint: str | None = None, context: str = "", group: str = devices.MOBILE) -> Match:
+        """Finds the catalog entry for an action whose most specific screen/feature is `target`, among the entries
+        of one device group (a TV step never gets a phone Settings link).
 
         Depth-aware: lexical coverage is measured against the target (last path element), so a parent
         menu mentioned only in `context` cannot win. Action-aware: on/off hints must agree with the entry.
         """
         target = TARGET_ALIASES.get(target.lower().strip(" ."), target)
         q_tokens = set(tokens(target))
-        if not q_tokens:
+        idx = self._index(group)
+        if not q_tokens or idx is None:
             return Match(None, 0.0, 0.0, 0.0, False, [])
-        bm = self._bm25.get_scores(list(q_tokens) + tokens(context))
+        bm = idx.bm25.get_scores(list(q_tokens) + tokens(context))
         qv = embed.embed_one(f"{target}. {context}".strip())
-        dense = self._emb @ qv
+        dense = idx.emb @ qv
         rank_b = {i: r for r, i in enumerate(np.argsort(-bm))}
         rank_d = {i: r for r, i in enumerate(np.argsort(-dense))}
         pool = set(np.argsort(-bm)[:25]) | set(np.argsort(-dense)[:25])
         scored = []
         for i in pool:
-            e = self.searchable[i]
+            e = idx.entries[i]
             ft = e.feature_tokens or set(tokens(e.raw.get("message", "")))
             coverage = len(ft & q_tokens) / max(len(ft), 1)
             precision = len(ft & q_tokens) / max(len(q_tokens), 1)

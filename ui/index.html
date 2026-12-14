@@ -80,37 +80,51 @@
   pre { background: var(--code); border-radius: 12px; padding: 12px; overflow: auto; font-size: 12px; max-height: 420px; margin: 8px 0 0; }
   .note { color: var(--muted); font-size: 12.5px; }
   .mic.on { background: var(--crit-bg); color: var(--crit); border-color: var(--crit); }
+  .devrow { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .devrow select { flex: 1 1 200px; }
+  .devchip { display: inline-block; background: var(--chip); color: var(--accent); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; margin: 10px 4px 0; }
 </style>
 </head>
 <body>
 <header>
   <h1>FixFlow · Smart Guided Troubleshooting</h1>
-  <p>Vague complaint in, grounded one-tap fix out · Samsung PRISM GenAI Hackathon 2026 · Theme 02 · SRMIST_QueueQueueing</p>
+  <p>Vague complaint in, grounded one-tap fix out · phones, TVs, washing machines and more · started at Samsung PRISM GenAI Hackathon 2026 (Theme 02, SRMIST_QueueQueueing) · independent project, not affiliated with Samsung</p>
 </header>
 <main>
   <section class="phone" aria-label="Customer phone view">
     <div class="screen">
       <div class="status"><span>9:41</span><span>Support Assistant</span><span>100%</span></div>
       <div class="ask">
-        <textarea id="q" placeholder="Describe the problem, e.g. my screen flickers and goes black when I open it"></textarea>
+        <textarea id="q" placeholder="Describe the problem in English or Hindi, e.g. my washing machine won't drain / वॉशिंग मशीन से पानी नहीं निकल रहा"></textarea>
         <div class="row">
           <button class="primary" id="go">Find fix</button>
           <button class="icon mic" id="mic" title="Speak your complaint">🎤</button>
           <select id="samples" aria-label="Sample complaints"><option value="">Sample complaints…</option></select>
+        </div>
+        <div class="row devrow"><label for="device">Device</label>
+          <select id="device" aria-label="Device"><option value="">Auto-detect from the complaint</option></select>
+        </div>
+        <div class="row devrow"><label for="lang">Answer</label>
+          <select id="lang" aria-label="Answer language">
+            <option value="">Auto (Hindi for हिन्दी, else English)</option><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option>
+          </select>
         </div>
         <div class="micmsg" id="micmsg"></div>
         <details id="siisBox"><summary>Reference article (siis_response, optional)</summary>
           <textarea class="siis" id="siis" placeholder="Paste a reference article, or pick a sample above."></textarea>
         </details>
       </div>
+      <div id="devinfo"></div>
       <div id="kb"></div>
-      <div id="plan"><div class="empty">Describe any phone or tablet problem, or pick a sample.<br>Least disruptive steps come first.</div></div>
+      <div id="plan"><div class="empty">Describe a problem with your phone, tablet, TV, washing machine or another device, or pick a sample.<br>Least disruptive steps come first.</div></div>
     </div>
   </section>
 
   <section class="engine" aria-label="Engine view">
     <h2>Engine view</h2>
     <div class="stages" id="stages">
+      <div class="stage"><b>Language</b><span>–</span></div>
+      <div class="stage"><b>Device</b><span>–</span></div>
       <div class="stage"><b>Fast-path cache</b><span>–</span></div>
       <div class="stage"><b>Enrichment</b><span>–</span></div>
       <div class="stage"><b>Grounded extraction</b><span>–</span></div>
@@ -134,9 +148,37 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 let SAMPLES = [];
 const device = {};          // simulated device state, keyed by validation key
 
+let DEVICES = [];
+// UI messages; Hindi when the answer will be in Hindi (picked, or a complaint written in Hindi script with Auto)
+const UI = {
+  en: { ask: "Which device is this about? The complaint doesn't say, and I'd rather ask than guess.", matched: "Matched knowledge-base article",
+        using: "Using knowledge-base article", closest: "No close match in the knowledge base for this complaint. Closest articles:",
+        unseen: "I haven't seen this problem before and no reference article was supplied. Add one, or contact support.",
+        nomatch: "The reference article doesn't cover this problem, so no steps are suggested (nothing is invented).", find: "Find fix", thinking: "Thinking…",
+        guide: "Guided mode: try step 1 first.", start: "Start guided fix", conf: "confidence" },
+  hi: { ask: "यह किस डिवाइस की समस्या है? शिकायत में डिवाइस का नाम नहीं है, इसलिए अंदाज़ा लगाने के बजाय पूछ रहा हूँ।", matched: "मिलता-जुलता लेख",
+        using: "इस लेख का इस्तेमाल हो रहा है", closest: "इस शिकायत से मिलता हुआ लेख नहीं मिला। सबसे करीबी लेख:",
+        unseen: "यह समस्या पहले नहीं देखी और कोई लेख नहीं दिया गया। लेख जोड़ें या कस्टमर सपोर्ट से संपर्क करें।",
+        nomatch: "दिए गए लेख में इस समस्या का हल नहीं है, इसलिए कोई चरण नहीं सुझाए गए (कुछ भी मनगढ़ंत नहीं)।", find: "हल खोजें", thinking: "सोच रहा हूँ…",
+        guide: "गाइडेड मोड: पहले चरण 1 आज़माएँ।", start: "गाइडेड हल शुरू करें", conf: "भरोसा" },
+};
+const answerLang = () => $("lang").value || (/[\u0900-\u097F]/.test($("q").value) ? "hi" : "en");
+const T = (k) => UI[answerLang()][k];
+const SOURCE_TEXT = { explicit: "chosen by you", named: "named in the complaint", hint: "implied by the complaint", article: "named in the reference article", default: "a guess: no device mentioned" };
+const devName = (id) => (DEVICES.find((d) => d.id === id) || {}).name || id;
+fetch("/v1/devices").then((r) => r.json()).then((d) => {
+  DEVICES = d.devices || [];
+  DEVICES.forEach((dv) => {
+    const o = document.createElement("option");
+    o.value = dv.id;
+    o.textContent = dv.name[0].toUpperCase() + dv.name.slice(1) + (dv.articles ? "" : " (no articles yet)");
+    $("device").appendChild(o);
+  });
+}).catch(() => {});
+
 fetch("/v1/samples").then((r) => r.json()).then((d) => {
   SAMPLES = d.samples || [];
-  SAMPLES.forEach((s, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${s.id || "no ref"} · ${s.query.slice(0, 70)}`; $("samples").appendChild(o); });
+  SAMPLES.forEach((s, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${s.id || s.device || "no ref"} · ${s.query.slice(0, 70)}`; $("samples").appendChild(o); });
   // demo helper: ?sample=N runs a sample complaint; &verify=1 also taps Open + Verify on the first action
   const params = new URLSearchParams(location.search);
   if (params.has("sample") && SAMPLES[+params.get("sample")]) {
@@ -155,6 +197,7 @@ $("samples").onchange = () => {
   const s = SAMPLES[$("samples").value];
   if (!s) return;
   $("q").value = s.query;
+  $("device").value = "";
   $("siis").value = s.siis_response ? JSON.stringify(s.siis_response) : "";
   $("siisBox").open = !!s.siis_response;
 };
@@ -171,37 +214,42 @@ const KB_AUTO = 0.65;      // use the best knowledge-base article automatically 
 async function troubleshoot(query, siis) {
   const body = { query };
   if (siis !== undefined) body.siis_response = siis;
+  if ($("device").value) body.device = $("device").value;
+  if ($("lang").value) body.lang = $("lang").value;
   const res = await fetch("/v1/troubleshoot?debug=true", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   return res.json();
 }
 
 function useArticle(article, note) {
   $("siis").value = JSON.stringify(article.siis_response);
-  $("kb").innerHTML = `<div class="kbbar">📚 ${esc(note)}: <b>${esc(article.title)}</b> (match ${Math.round(article.score * 100)}%)</div>`;
+  const title = answerLang() === "hi" ? (article.title_hi || article.title) : article.title;
+  $("kb").innerHTML = `<div class="kbbar">📚 ${esc(note)}: <b>${esc(title)}</b> (match ${Math.round(article.score * 100)}%)</div>`;
 }
 
 async function run() {
   const query = $("q").value.trim();
   if (!query) return;
-  $("go").disabled = true; $("go").textContent = "Thinking…";
-  $("kb").innerHTML = "";
+  $("go").disabled = true; $("go").textContent = T("thinking");
+  $("kb").innerHTML = ""; $("devinfo").innerHTML = "";
   const t0 = performance.now();
   try {
     let env = await troubleshoot(query, siisPayload());
     // A new complaint with no article and no cached plan: find the matching article in the knowledge base
     // (the official kit's articles) and run the full grounded pipeline on it. The API contract is unchanged.
     if (env.meta?.fallback === "no_siis_context" && siisPayload() === undefined) {
-      const kb = await (await fetch("/v1/kb/search?q=" + encodeURIComponent(query))).json();
+      const kb = await (await fetch("/v1/kb/search?q=" + encodeURIComponent(query) + "&device=" + encodeURIComponent($("device").value))).json();
       const best = (kb.results || [])[0];
-      if (best && best.score >= KB_AUTO) {
-        useArticle(best, "Matched knowledge-base article");
+      if (kb.device_source === "default" && !(best && best.score >= KB_AUTO)) {
+        askDevice();                     // no device mentioned and nothing fits: ask instead of guessing
+      } else if (best && best.score >= KB_AUTO) {
+        useArticle(best, T("matched"));
         env = await troubleshoot(query, best.siis_response);
       } else if (best) {
-        $("kb").innerHTML = `<div class="kbbar">📚 No close match in the knowledge base for this complaint. Closest articles:<br>` +
-          kb.results.slice(0, 2).map((r, i) => `<button data-k="${i}">${esc(r.title)} (${Math.round(r.score * 100)}%)</button>`).join("") + `</div>`;
+        $("kb").innerHTML = `<div class="kbbar">📚 ${esc(T("closest"))}<br>` +
+          kb.results.slice(0, 2).map((r, i) => `<button data-k="${i}">${esc(answerLang() === "hi" ? (r.title_hi || r.title) : r.title)} (${Math.round(r.score * 100)}%)</button>`).join("") + `</div>`;
         document.querySelectorAll("#kb button").forEach((b) => b.onclick = async () => {
           const r = kb.results[+b.dataset.k];
-          useArticle(r, "Using knowledge-base article");
+          useArticle(r, T("using"));
           const e2 = await troubleshoot(query, r.siis_response);
           renderEngine(e2); renderPlan(e2);
         });
@@ -209,13 +257,29 @@ async function run() {
     }
     renderEngine(env, performance.now() - t0);
     renderPlan(env);
+    renderDevice(env);
   } catch (e) {
     $("plan").innerHTML = `<div class="empty">Could not reach the engine.</div>`;
-  } finally { $("go").disabled = false; $("go").textContent = "Find fix"; }
+  } finally { $("go").disabled = false; $("go").textContent = T("find"); }
 }
 $("go").onclick = run;
-$("q").addEventListener("input", () => { $("siis").value = ""; $("siisBox").open = false; });   // a new complaint starts fresh
+$("q").addEventListener("input", () => { $("siis").value = ""; $("siisBox").open = false; });
+$("device").onchange = () => { $("siis").value = ""; $("siisBox").open = false; };   // another device needs another article   // a new complaint starts fresh
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
+
+function renderDevice(env) {
+  const m = env.meta || {};
+  if (!m.device) return;
+  $("devinfo").innerHTML = `<span class="devchip">${esc(devName(m.device))} · ${esc(SOURCE_TEXT[m.device_source] || m.device_source)}</span>`;
+}
+
+function askDevice() {
+  const common = ["phone", "tablet", "tv", "washer", "refrigerator", "dishwasher", "microwave", "oven", "air_conditioner"];
+  const opts = common.filter((id) => DEVICES.some((d) => d.id === id));
+  $("kb").innerHTML = `<div class="kbbar">${esc(T("ask"))}<br>` +
+    opts.map((id) => `<button data-dev="${id}">${esc(devName(id))}</button>`).join("") + `</div>`;
+  document.querySelectorAll("#kb button[data-dev]").forEach((b) => b.onclick = () => { $("device").value = b.dataset.dev; run(); });
+}
 
 function renderEngine(env, wallMs) {
   const m = env.meta || {}, tr = env.trace || {};
@@ -227,7 +291,11 @@ function renderEngine(env, wallMs) {
   const acts = (env.response?.contexts || []).flatMap((c) => c.actions);
   const links = acts.filter((a) => a.stepGroups[0]?.actionableDeeplink);
   const dummies = links.filter((a) => a.stepGroups[0].actionableDeeplink.deeplink.endsWith("dummy_positive"));
+  const LN = { en: "English", hi: "हिन्दी", hinglish: "Hinglish" };
+  const tl = m.translation ? ` · ${m.translation.stored} stored${m.translation.local_llm ? `, ${m.translation.local_llm} local LLM` : ""}${m.translation.untranslated ? `, ${m.translation.untranslated} left in English` : ""}` : "";
   const stages = [
+    ["Language", m.input_lang ? `${LN[m.input_lang]} → "${m.query_en}" (${m.translated_by}, ${Math.round(m.understood * 100)}% understood) · answer ${LN[m.lang]}${tl}` : `English · answer ${LN[m.lang] || "English"}${tl}`],
+    ["Device", m.device ? `${devName(m.device)} (${m.device_group}) · ${SOURCE_TEXT[m.device_source] || m.device_source}` : "–"],
     ["Fast-path cache", hit ? `✅ ${how}` : `➖ ${how}${tr.cache ? ` (sim ${tr.cache.similarity})` : ""}`],
     ["Enrichment", hit ? "served from cache" : (llmUsed ? (tr.llm_enrich ? "rules (LLM slow)" : "LLM + rules") : "rules (offline)")],
     ["Grounded extraction", hit ? "served from cache" : (ex ? `LLM · ${ex.problems.length} problem(s) · ${ex.dropped_ungrounded_steps.length} unsupported step(s) dropped` : "rules parser (offline)")],
@@ -247,16 +315,14 @@ function renderPlan(env) {
   const ctx = env.response?.contexts || [];
   if (!ctx.length) {
     const fb = env.meta?.fallback;
-    const msg = fb === "no_siis_context" ? "I haven't seen this problem before and no reference article was supplied. Add one, or contact support."
-      : fb === "no_match" ? "The reference article doesn't cover this problem, so no steps are suggested (nothing is invented)."
-      : "No plan available.";
+    const msg = fb === "no_siis_context" ? T("unseen") : fb === "no_match" ? T("nomatch") : "No plan available.";
     $("plan").innerHTML = `<div class="empty">${esc(msg)}</div>`;
     return;
   }
   let html = "";
   ctx.forEach((c, ci) => {
-    html += `<div class="goal"><h2>${esc(c.title)}</h2><div class="sub">${esc(c.goal)} · confidence ${Math.round(c.score * 100)}%</div></div>`;
-    html += `<div class="guided" id="guide-${ci}">Guided mode: try step 1 first. <button data-g="${ci}" data-i="0" class="gstart">Start guided fix</button></div>`;
+    html += `<div class="goal"><h2>${esc(c.title)}</h2><div class="sub">${esc(c.goal)} · ${esc(T("conf"))} ${Math.round(c.score * 100)}%</div></div>`;
+    html += `<div class="guided" id="guide-${ci}">${esc(T("guide"))} <button data-g="${ci}" data-i="0" class="gstart">${esc(T("start"))}</button></div>`;
     c.actions.forEach((a, ai) => {
       const sg = a.stepGroups[0] || {};
       const link = sg.actionableDeeplink, val = sg.validationDeeplink;
@@ -341,6 +407,7 @@ if (!SR) {
   $("mic").onclick = () => {
     if (on) { rec.stop(); return; }
     heard = false; failed = false; on = true; $("mic").classList.add("on");
+    rec.lang = $("lang").value === "hi" ? "hi-IN" : "en-IN";        // pick हिन्दी to speak in Hindi
     try { rec.start(); } catch (err) { on = false; $("mic").classList.remove("on"); micMsg("Could not start voice input: " + err.message, true); }
   };
 }

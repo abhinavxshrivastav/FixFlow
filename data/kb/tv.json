@@ -1,0 +1,54 @@
+{
+  "group": "tv",
+  "_note": "Written by the FixFlow team in our own words from public Samsung support guidance (see each 'source'). Menu paths follow 2023-2024 Samsung TVs; older or newer models may place items under General or General & Privacy instead of Connection.",
+  "articles": [
+    {
+      "id": "no-sound",
+      "title": "TV has no sound or the sound is very low",
+      "source": "samsung.com/ca/support/tv-audio-video/reset-the-sound-settings-on-your-samsung-tv; samsung.com/us/support/troubleshoot/TSG10002215",
+      "content": "## Check the volume\nPress the volume up button on the remote. Make sure the TV is not muted.\n## Check the sound output\nGo to Settings > All Settings > Sound > Sound Output and select TV Speaker. An external speaker or soundbar selected here takes the sound away from the TV speakers.\n## Disconnect Bluetooth audio\nTurn off any Bluetooth headphones or speakers that are paired with the TV.\n## Test the TV speakers\nGo to Settings > Support > Device Care > Self Diagnosis > Sound Test. If you hear the test melody, the speakers work and the problem is with the source or a setting.\n## Restore the default sound settings\nGo to Settings > All Settings > Sound > Expert Settings, and then select Reset Sound.\n## Software update\nGo to Settings > Support > Software Update, and then select Update Now.\n## Contact customer support\nIf there is still no sound, contact customer support to arrange a repair."
+    },
+    {
+      "id": "screen-dims",
+      "title": "TV screen dims or changes brightness by itself",
+      "source": "samsung.com/uk/support/tv-audio-video/why-does-my-tv-screen-dim-or-brighten-by-itself; samsung.com/ph/support/tv-audio-video/why-does-my-samsung-tv-screen-dim-or-brighten-by-itself",
+      "content": "## Turn off Brightness Optimization\nGo to Settings > All Settings > General & Privacy > Power and Energy Saving > Brightness Optimization, and turn it off. This feature changes the brightness to match the light in the room.\n## Turn off Energy Saving Solution\nGo to Settings > All Settings > General & Privacy > Power and Energy Saving > Energy Saving Solution, and turn it off.\n## Turn off Motion Lighting\nGo to Settings > All Settings > General & Privacy > Power and Energy Saving > Motion Lighting, and turn it off. Motion Lighting lowers the brightness in scenes with little movement.\n## Choose a brighter picture mode\nGo to Settings > All Settings > Picture > Picture Mode, and set it to Standard.\n## Software update\nGo to Settings > Support > Software Update, and then select Update Now.\n## Contact customer support\nIf the screen still dims, contact customer support to arrange a repair."
+    },
+    {
+      "id": "no-signal",
+      "title": "TV shows No Signal or does not detect an HDMI device",
+      "source": "samsung.com/uk/support/tv-audio-video/my-tv-does-not-detect-a-device-connected-via-hdmi; samsung.com/ae/support/tv-audio-video/how-do-i-check-the-signal-quality-on-my-tv",
+      "content": "## Check the connected device\nMake sure the set-top box, console or computer is turned on. Wake the computer if it is asleep.\n## Select the right input\nPress the Source button on the remote. Select the HDMI port that the device is plugged into.\n## Check the HDMI cable\nUnplug the HDMI cable at both ends and plug it back in firmly. Try a different HDMI port on the TV. Try a certified high-speed HDMI cable.\n## Check the signal\nGo to Settings > Support > Device Care > Self Diagnosis > Signal Information. If the TV shows no signal from the device, the cable, the port or the device is at fault.\n## Software update\nGo to Settings > Support > Software Update, and then select Update Now.\n## Contact customer support\nIf no HDMI port works with a known good device and cable, contact customer support to arrange a repair."
+    },
+    {
+      "id": "hdmi-control",
+      "title": "TV remote cannot control a connected device",
+      "source": "samsung.com/ca/support/tv-audio-video/anynet-hdmi-cec-on-your-samsung-tv; samsung.com/au/support/tv-audio-video/what-is-anynet-plus",
+      "content": "## Turn on Anynet+\nGo to Settings > All Settings > Connection > External Device Manager > Anynet+ (HDMI-CEC), and turn it on. On 2022 and 2025 models, External Device Manager is under General & Privacy instead of Connection.\n## Turn on HDMI-CEC on the device\nOpen the settings of the soundbar, console or set-top box. Turn on its HDMI-CEC option. Some brands give it another name, such as SimpLink or Bravia Sync.\n## Reconnect the device\nTurn off the device and the TV. Connect the device with an HDMI cable. Turn on the TV, and then turn on the device.\n## Stop using a universal remote\nRemove the batteries from any universal remote that controls the same devices. It can send conflicting commands.\n## Contact customer support\nIf the device still does not respond, contact customer support for help."
+    },
+    {
+      "id": "wifi",
+      "title": "TV won't connect to Wi-Fi or the internet",
+      "source": "samsung.com/levant/support/tv-audio-video/solving-wi-fi-connection-issues-on-your-samsung-tv; samsung.com/us/support/troubleshoot/TSG10002209",
+      "content": "## Power cycle the router\nUnplug the router for 30 seconds. Plug it back in and wait until its lights are steady.\n## Improve the signal\nMove the router closer to the TV or remove obstacles between them. Disconnect devices that you are not using from the Wi-Fi network.\n## Clear the saved network\nGo to Settings > All Settings > Connection > Network > Reset Network.\n## Connect again\nGo to Settings > All Settings > Connection > Network > Network Settings, and then select Wireless.\n## Join your Wi-Fi network\nWhen the list of networks appears, select your network and type the password.\n## Software update\nGo to Settings > Support > Software Update, and then select Update Now. A wired network cable can be used for the update if Wi-Fi still fails.\n## Contact customer support\nIf other devices connect but the TV still cannot, contact customer support to arrange a repair."
+    },
+    {
+      "id": "picture-quality",
+      "title": "TV picture looks blurry, washed out or has wrong colours",
+      "source": "NOT YET VERIFIED against a Samsung page: Picture Test and Reset Picture menu paths written from general knowledge; check before relying on them",
+      "content": "## Choose the Standard picture mode\nGo to Settings > All Settings > Picture > Picture Mode, and set it to Standard.\n## Check the source\nSet your streaming box or console to its highest output resolution. Use a certified high-speed HDMI cable.\n## Restore the default picture settings\nGo to Settings > All Settings > Picture > Expert Settings, and then select Reset Picture.\n## Test the picture\nGo to Settings > Support > Device Care > Self Diagnosis > Picture Test. If the test picture looks normal, the problem is with the source.\n## Contact customer support\nIf the test picture also has the problem, contact customer support to arrange a repair."
+    },
+    {
+      "id": "voice-guide",
+      "title": "TV talks, reads out menus or describes everything on screen",
+      "source": "samsung.com/ph/support/tv-audio-video/how-to-disable-the-voice-guide-function-on-your-samsung-tv; samsung.com/us/support/troubleshoot/TSG10002319 (Voice Wake-up path not yet verified)",
+      "content": "## Turn off Voice Guide\nGo to Settings > All Settings > General & Privacy > Accessibility > Voice Guide Settings > Voice Guide, and turn it off. On models from 2017 to 2021, Accessibility is under General.\n## Avoid turning it on by accident\nAvoid holding the volume button on the remote for two seconds, because that opens Accessibility Shortcuts. If Accessibility Shortcuts opens, close it without selecting Voice Guide.\n## Turn off Voice Wake-up\nGo to Settings > All Settings > General & Privacy > Voice > Voice Wake-up, and turn it off if the TV answers when nobody speaks to it."
+    },
+    {
+      "id": "wont-turn-on",
+      "title": "TV won't turn on",
+      "source": "samsung.com/us/support/troubleshooting/TSG10002233",
+      "content": "## Check the power\nMake sure the power cable is firmly plugged into the TV and the wall outlet. Plug another device into the outlet to check that it works.\n## Check the remote\nReplace the batteries in the remote. Press the power button on the TV itself.\n## Contact customer support\nIf the standby light stays off or the TV still does not turn on, contact customer support to arrange a repair.\n## Restart the TV\nUnplug the TV for 60 seconds. Plug it back in and turn it on."
+    }
+  ]
+}

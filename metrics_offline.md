@@ -2,8 +2,8 @@
 **Mode:** offline rules (forced)
 **Model(s) on the cold path:** rules-offline+bge-small-en-v1.5 x32
 **Embeddings:** BAAI/bge-small-en-v1.5 (ONNX, CPU)
-**Environment:** 16 vCPU / Windows 11 / Python 3.12.10
-**Data:** official Theme 2 kit (D1, 20 lines; results.jsonl), D2 dev set (12 scenarios), D2b final held-out (10 scenarios, 6 domains incl. 2 mismatched pairs), paraphrase sets D3 (tuning) / D3b (held-out) / D3c (final unseen). Generated 2026-10-03 14:21
+**Environment:** 16 vCPU / Windows 11 / Python 3.12.16
+**Data:** official Theme 2 kit (D1, 20 lines; results.jsonl), D2 dev set (12 scenarios), D2b final held-out (10 scenarios, 6 domains incl. 2 mismatched pairs), paraphrase sets D3 (tuning) / D3b (held-out) / D3c (final unseen). Generated 2026-12-14 11:46
 
 ---
 
@@ -40,9 +40,9 @@ D1 is scored on results.jsonl (the shipped, pre-warmed plans). The same D1 lines
 ## 3. Latency Benchmarks (N >= 30 requests per path)
 | Execution Path | Target (P95) | P50 (ms) | P95 (ms) |
 | :--- | :--- | :--- | :--- |
-| Cache hit - exact query match (N=40) | <= 300 ms | 1 | 28 |
-| Cache hit - unseen semantic paraphrase (N=24, D3b held-out, no siis) | <= 300 ms | 42 | 119 |
-| Cold query - full pipeline extraction & mapping (N=32, D1 + D2) | <= 8000 ms | 275 | 532 |
+| Cache hit - exact query match (N=40) | <= 300 ms | 1 | 1 |
+| Cache hit - unseen semantic paraphrase (N=24, D3b held-out, no siis) | <= 300 ms | 25 | 68 |
+| Cold query - full pipeline extraction & mapping (N=32, D1 + D2) | <= 8000 ms | 160 | 241 |
 
 ---
 
@@ -54,7 +54,7 @@ D1 is scored on results.jsonl (the shipped, pre-warmed plans). The same D1 lines
 | Semantic cache hit rate (on unseen paraphrases) | >= 80% | 91.7% hit; 87.5% same-article plan (strict), 91.7% same-symptom plan (24 held-out hand-written paraphrases, D3b) |
 | False hits on unrelated complaints | 0 | 0 of 10 |
 | Final unseen set D3c (written before the last changes, never tuned on) | >= 80% | 75.0% hit; 62.5% same-article plan, 62.5% same-symptom plan (16 paraphrases); false hits 0 of 10 |
-| Tuning set D3 (for reference; thresholds were set on it) | - | 95.8% hit, 93.8% correct, 0 false hits of 20 |
+| Tuning set D3 (for reference; thresholds were set on it) | - | 97.9% hit, 95.8% correct, 0 false hits of 20 |
 | Cost derivation method | - | (prompt tokens x input rate + completion tokens x output rate), rates from .env (LLM_PRICE_*_PER_1M) |
 
 ---

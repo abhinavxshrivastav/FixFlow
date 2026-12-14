@@ -10,6 +10,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 
 from . import llm
+from .devices import DeviceType
 from .enrich_rules import Enriched, enrich as rules_enrich, variations as rules_variations, _typo
 from .extract_rules import IRAction, clean_siis, sections
 from .text import STOPWORDS, is_sentence_case, normalize, scrub_urls, sentence_case, title_case, tokens
@@ -19,9 +20,9 @@ CRITICAL_KINDS = ["restart", "force_restart", "safe_mode", "software_update", "r
 GENERIC_STEP_WORDS = {"tap", "open", "navigate", "go", "select", "press", "hold", "swipe", "turn", "check", "try", "use",
                       "make", "sure", "ensure", "then", "again", "next", "screen", "button", "icon", "settings", "app"}
 
-ENRICH_SYSTEM = """You normalise customer complaints about smartphones and tablets for a troubleshooting engine.
+ENRICH_SYSTEM = """You normalise customer complaints about consumer electronics and home appliances (smartphones, tablets, TVs, washing machines, refrigerators and similar) for a troubleshooting engine.
 Rules:
-- canonical_query: one short technical sentence (max 25 words) naming the device (exactly as the user wrote it, or "smartphone"/"tablet"), the symptom and any trigger.
+- canonical_query: one short technical sentence (max 25 words) naming the device (exactly as the user wrote it, or a generic noun such as "smartphone", "tablet", "TV" or "washing machine"), the symptom and any trigger.
 - variations: 8 to 10 distinct paraphrases of the SAME complaint, covering all registers: formal, casual, keyword-only, frustrated, typo-inclusive (real typos).
 - Keep device and brand names exactly as the user wrote them. Never add brand names the user did not use. No URLs."""
 
@@ -127,7 +128,8 @@ def _fix_title(title: str, fallback: str) -> str:
     return title if 2 <= len(title.split()) <= 3 and is_sentence_case(title) else fallback
 
 
-def llm_extract(query: str, content: str, title: str, usage: llm.Usage, trace: dict) -> list[tuple[Enriched, list[IRAction], str]] | None:
+def llm_extract(query: str, content: str, title: str, usage: llm.Usage, trace: dict,
+                device: DeviceType | None = None) -> list[tuple[Enriched, list[IRAction], str]] | None:
     """Returns [(enriched_problem, verified_actions, relevance)] or None if the LLM is unavailable."""
     prompt_text, sents = numbered_sentences(content)
     user = f"Complaint: {query}\n\nArticle title: {title}\nArticle:\n{prompt_text}"
@@ -138,7 +140,7 @@ def llm_extract(query: str, content: str, title: str, usage: llm.Usage, trace: d
     dropped = []
     for prob in out.get("problems", [])[:4]:
         ptext = normalize(prob.get("text") or query)
-        base = rules_enrich(ptext, title)
+        base = rules_enrich(ptext, title, device)      # a split-off problem keeps the request's device
         base.topic = _fix_topic(prob.get("topic", ""), base.topic)
         base.title = _fix_title(prob.get("title", ""), base.title)
         if prob.get("request_type") in ("Troubleshooting", "Configuration"):
@@ -185,14 +187,15 @@ def llm_extract(query: str, content: str, title: str, usage: llm.Usage, trace: d
     return results
 
 
-def run_parallel(query: str, content: str | None, title: str, trace: dict) -> tuple[llm.Usage, tuple, list | None]:
+def run_parallel(query: str, content: str | None, title: str, trace: dict,
+                 device: DeviceType | None = None) -> tuple[llm.Usage, tuple, list | None]:
     """Runs enrichment and extraction concurrently (latency ~= one call)."""
     usage = llm.Usage()
     pool = ThreadPoolExecutor(max_workers=2)
     try:
         en_usage = llm.Usage()                                   # separate: it may finish after we return
         f_en = pool.submit(llm_enrich, query, en_usage)
-        f_ex = pool.submit(llm_extract, query, content, title, usage, trace) if content else None
+        f_ex = pool.submit(llm_extract, query, content, title, usage, trace, device) if content else None
         extracted = f_ex.result() if f_ex else None
         # enrichment is optional: wait only briefly after the plan is ready, else use rules variations
         try:

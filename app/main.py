@@ -1,4 +1,7 @@
-"""REST API (Stage 4): POST /v1/troubleshoot, GET /health.
+"""REST API (Stage 4): POST /v1/troubleshoot, GET /health, GET /v1/devices.
+
+POST /v1/troubleshoot also takes an optional "device" (a device-type id from GET /v1/devices, e.g. "washer");
+without it the device is detected from the complaint. meta.device / meta.device_group report which was used.
 
 Always answers with JSON. Bad input -> 400/422 with the normal envelope and meta.fallback="invalid_request";
 unexpected errors -> 500 with meta.fallback="internal_error". /health is 503 until the catalog index,
@@ -13,7 +16,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 
-from . import catalog, embed, pipeline
+from . import catalog, devices, embed, pipeline, i18n
 
 log = logging.getLogger("troubleshoot")
 STATE = {"ready": False, "started": None}
@@ -60,21 +63,48 @@ async def troubleshoot(request: Request):
     siis = body.get("siis_response")
     if siis is not None and not isinstance(siis, (str, dict)):
         siis = json.dumps(siis)
+    device = body.get("device")
+    if device is not None and (not isinstance(device, str) or devices.get(device) is None):
+        return JSONResponse(_error_envelope(body["query"], "invalid_request", t0), status_code=422)
+    lang = body.get("lang")
+    if lang is not None and lang not in i18n.LANGS:
+        return JSONResponse(_error_envelope(body["query"], "invalid_request", t0), status_code=422)
     debug = request.query_params.get("debug", "").lower() in ("1", "true", "yes")
     try:
-        return JSONResponse(pipeline.troubleshoot(body["query"], siis, debug=debug))
+        return JSONResponse(pipeline.troubleshoot(body["query"], siis, debug=debug, device=device, lang=lang))
     except Exception:  # never leak a stack trace or a non-JSON body
         log.exception("pipeline failure")
         return JSONResponse(_error_envelope(body["query"], "internal_error", t0), status_code=500)
 
 
+@app.get("/v1/devices")
+def list_devices():
+    """Supported device types and their groups; pass an id as "device" to POST /v1/troubleshoot."""
+    from . import kb
+    cat = catalog.get()
+    counts = kb.article_counts()
+    return {"default": devices.default().id,
+            "devices": [{"id": d.id, "name": d.noun, "short": d.short, "group": d.group, "has_actions": cat.has_group(d.group),
+                         "articles": counts.get(d.group, 0)} for d in devices.all_devices()]}
+
+
 @app.get("/v1/kb/search")
-def kb_search(q: str = ""):
-    """Demo helper (not part of the Theme 02 contract): best-matching knowledge-base articles for a complaint."""
+def kb_search(q: str = "", device: str = ""):
+    """Demo helper (not part of the Theme 02 contract): best-matching knowledge-base articles for a complaint,
+    only among articles for the complaint's device group."""
     from . import kb
     if not q.strip():
         return {"results": []}
-    return {"results": kb.search(q[:2000])}
+    q = q[:2000]
+    in_lang = i18n.detect_lang(q)
+    q_en = i18n.understand(q, in_lang)[0] if in_lang != "en" else q      # Hindi / Hinglish: search with the English pivot
+    dt, source = devices.resolve_with_source(q_en, device or None)
+    results = kb.search(q_en, group=dt.group)
+    if in_lang != "en":
+        for r in results:
+            r["title_hi"] = i18n.stored_translation(r["title"]) or r["title"]
+    return {"device": dt.id, "device_group": dt.group, "device_source": source, "input_lang": in_lang, "query_en": q_en,
+            "results": results}
 
 
 @app.get("/v1/samples")
@@ -85,6 +115,17 @@ def samples():
     for q in kit.input_queries():
         row = kit.match_siis(q)
         out.append({"id": (row or {}).get("id"), "query": q, "siis_response": (row or {}).get("siis_response")})
+    # our TV / washing machine complaints (no article: the UI finds it in the knowledge base); appended so the
+    # official samples keep their indices (?sample=N demo links)
+    d4 = Path(__file__).resolve().parents[1] / "eval" / "datasets" / "d4_devices.json"
+    if d4.exists():
+        for c in json.loads(d4.read_text(encoding="utf-8"))["dev"]:
+            out.append({"id": None, "device": c["device"], "query": c["query"], "siis_response": None})
+    d5 = Path(__file__).resolve().parents[1] / "eval" / "datasets" / "d5_hindi.json"
+    if d5.exists():                              # Hindi / Hinglish complaints (dev set)
+        for c in json.loads(d5.read_text(encoding="utf-8"))["dev"]:
+            if c["lang"] == "hi" or any(w in c["query"] for w in (" nahi ", " hai")):
+                out.append({"id": None, "device": "hindi" if c["lang"] == "hi" else "hinglish", "query": c["query"], "siis_response": None})
     return {"samples": out}
 
 

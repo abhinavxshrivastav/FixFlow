@@ -1,0 +1,259 @@
+{
+ "_readme": "D5: Hindi (Devanagari) and Hinglish (romanised Hindi) complaints, written on 14 Dec 2026 BEFORE any Hindi support existed. 'dev' may be used to build the word lists; 'heldout' is never tuned on: report it as it is. 'device' = expected device id, 'article' = expected knowledge-base article id (null = no article fits; then only the device is scored and a plan must NOT come from another device group), 'lang' = expected answer language when the caller does not choose one. Written as 'Hindi or Hinglish in -> Hindi out'; changed on 14 Dec (before the final run) to 'Hindi script in -> Hindi out, Hinglish -> English', because the hackathon's own paraphrase set contains Hinglish complaints that expect the English contract answer. A caller or the UI can still ask for Hindi with lang='hi'.",
+ "dev": [
+  {
+   "query": "TV mein awaaz nahi aa rahi",
+   "device": "tv",
+   "article": "tv:no-sound",
+   "lang": "en"
+  },
+  {
+   "query": "टीवी में आवाज़ नहीं आ रही",
+   "device": "tv",
+   "article": "tv:no-sound",
+   "lang": "hi"
+  },
+  {
+   "query": "TV ki screen apne aap dim ho jaati hai",
+   "device": "tv",
+   "article": "tv:screen-dims",
+   "lang": "en"
+  },
+  {
+   "query": "टीवी पर नो सिग्नल लिखा आ रहा है",
+   "device": "tv",
+   "article": "tv:no-signal",
+   "lang": "hi"
+  },
+  {
+   "query": "TV wifi se connect nahi ho raha",
+   "device": "tv",
+   "article": "tv:wifi",
+   "lang": "en"
+  },
+  {
+   "query": "टीवी चालू नहीं हो रहा",
+   "device": "tv",
+   "article": "tv:wont-turn-on",
+   "lang": "hi"
+  },
+  {
+   "query": "TV har cheez bol bol ke padhta hai",
+   "device": "tv",
+   "article": "tv:voice-guide",
+   "lang": "en"
+  },
+  {
+   "query": "washing machine se paani nahi nikal raha, 5E error aa raha hai",
+   "device": "washer",
+   "article": "washer:not-draining",
+   "lang": "en"
+  },
+  {
+   "query": "वॉशिंग मशीन से पानी नहीं निकल रहा",
+   "device": "washer",
+   "article": "washer:not-draining",
+   "lang": "hi"
+  },
+  {
+   "query": "washing machine ka darwaza nahi khul raha",
+   "device": "washer",
+   "article": "washer:door-locked",
+   "lang": "en"
+  },
+  {
+   "query": "वाशिंग मशीन में पानी नहीं भर रहा",
+   "device": "washer",
+   "article": "washer:not-filling",
+   "lang": "hi"
+  },
+  {
+   "query": "kapde dhone ke baad machine se badbu aati hai",
+   "device": "washer",
+   "article": "washer:bad-smell",
+   "lang": "en"
+  },
+  {
+   "query": "washing machine bahut hilti hai aur awaaz karti hai",
+   "device": "washer",
+   "article": "washer:unbalanced",
+   "lang": "en"
+  },
+  {
+   "query": "वॉशिंग मशीन के नीचे से पानी लीक हो रहा है",
+   "device": "washer",
+   "article": "washer:leaking",
+   "lang": "hi"
+  },
+  {
+   "query": "phone ka screen ekdum black ho gaya hai, kuch dikh nahi raha",
+   "device": "phone",
+   "article": "row_2",
+   "lang": "en"
+  },
+  {
+   "query": "फोन की स्क्रीन काली हो गई है",
+   "device": "phone",
+   "article": "row_2",
+   "lang": "hi"
+  },
+  {
+   "query": "screen pe touch kaam nahi kar raha",
+   "device": "phone",
+   "article": "row_21",
+   "lang": "en"
+  },
+  {
+   "query": "फोन घुमाने पर स्क्रीन नहीं घूमती",
+   "device": "phone",
+   "article": "row_20",
+   "lang": "hi"
+  },
+  {
+   "query": "camera kholte hi screen flicker karti hai",
+   "device": "phone",
+   "article": "row_10",
+   "lang": "en"
+  },
+  {
+   "query": "mera phone ka screen toot gaya hai",
+   "device": "phone",
+   "article": "row_14",
+   "lang": "en"
+  },
+  {
+   "query": "mere phone ki battery bahut jaldi khatam ho jaati hai",
+   "device": "phone",
+   "article": null,
+   "lang": "en"
+  },
+  {
+   "query": "my TV has no sound",
+   "device": "tv",
+   "article": "tv:no-sound",
+   "lang": "en"
+  }
+ ],
+ "heldout": [
+  {
+   "query": "TV ka sound bahut dheema hai",
+   "device": "tv",
+   "article": "tv:no-sound",
+   "lang": "en"
+  },
+  {
+   "query": "टीवी की रोशनी अपने आप कम ज़्यादा होती रहती है",
+   "device": "tv",
+   "article": "tv:screen-dims",
+   "lang": "hi"
+  },
+  {
+   "query": "HDMI lagane par bhi TV kuch nahi dikhata",
+   "device": "tv",
+   "article": "tv:no-signal",
+   "lang": "en"
+  },
+  {
+   "query": "टीवी इंटरनेट से नहीं जुड़ रहा",
+   "device": "tv",
+   "article": "tv:wifi",
+   "lang": "hi"
+  },
+  {
+   "query": "TV ki picture dhundhli dikh rahi hai",
+   "device": "tv",
+   "article": "tv:picture-quality",
+   "lang": "en"
+  },
+  {
+   "query": "TV ka remote set top box ko control nahi karta",
+   "device": "tv",
+   "article": "tv:hdmi-control",
+   "lang": "en"
+  },
+  {
+   "query": "मशीन में कपड़े धोने के बाद भी पानी भरा रहता है",
+   "device": "washer",
+   "article": "washer:not-draining",
+   "lang": "hi"
+  },
+  {
+   "query": "washing machine start hi nahi ho rahi, button dabane par kuch nahi hota",
+   "device": "washer",
+   "article": "washer:wont-start",
+   "lang": "en"
+  },
+  {
+   "query": "वॉशिंग मशीन का ढक्कन लॉक हो गया है, खुल नहीं रहा",
+   "device": "washer",
+   "article": "washer:door-locked",
+   "lang": "hi"
+  },
+  {
+   "query": "machine mein 4C error aa raha hai",
+   "device": "washer",
+   "article": "washer:not-filling",
+   "lang": "en"
+  },
+  {
+   "query": "washing machine ke rubber pe kaali fungus lag gayi hai",
+   "device": "washer",
+   "article": "washer:bad-smell",
+   "lang": "en"
+  },
+  {
+   "query": "spin ke time machine kaafi jor se hilti hai",
+   "device": "washer",
+   "article": "washer:unbalanced",
+   "lang": "en"
+  },
+  {
+   "query": "मेरे फोन की स्क्रीन पूरी तरह काली है",
+   "device": "phone",
+   "article": "row_2",
+   "lang": "hi"
+  },
+  {
+   "query": "phone ki screen touch karne par respond nahi karti",
+   "device": "phone",
+   "article": "row_21",
+   "lang": "en"
+  },
+  {
+   "query": "phone tedha karne par bhi screen rotate nahi hoti",
+   "device": "phone",
+   "article": "row_20",
+   "lang": "en"
+  },
+  {
+   "query": "फोन की स्क्रीन टूट गई है",
+   "device": "phone",
+   "article": "row_14",
+   "lang": "hi"
+  },
+  {
+   "query": "फ्रिज ठंडा नहीं कर रहा",
+   "device": "refrigerator",
+   "article": null,
+   "lang": "hi"
+  },
+  {
+   "query": "phone bahut garam ho jaata hai",
+   "device": "phone",
+   "article": null,
+   "lang": "en"
+  },
+  {
+   "query": "the washing machine won't drain",
+   "device": "washer",
+   "article": "washer:not-draining",
+   "lang": "en"
+  },
+  {
+   "query": "my phone screen is cracked",
+   "device": "phone",
+   "article": "row_14",
+   "lang": "en"
+  }
+ ]
+}

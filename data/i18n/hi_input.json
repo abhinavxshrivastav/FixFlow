@@ -1,0 +1,744 @@
+{
+ "_readme": "Offline Hindi / Hinglish -> English input lexicon (our own word lists). Applied by app/i18n.py to complaints that are in Hindi (Devanagari) or Hinglish (romanised Hindi) before anything else runs, so the English engine sees an English 'pivot' complaint. 'phrases' are case-insensitive regexes applied IN ORDER on normalised text (lower-case Latin, Hindi nukta removed, single spaces); each must match whole words; {NEG} is the negation macro. 'words' map English -> Hindi/Hinglish spellings. 'function_words' are dropped afterwards (Latin ones only in Hinglish, and never words that are also English such as 'to', 'the', 'me' in English use: see app/i18n.py). 'hinglish_markers' detect Hinglish: 2 different markers in a complaint. Add spellings here; no code change is needed.",
+ "neg": "(?:nahi|nahin|nahee|nhi|nai|na|नहीं|नही|ना|न)",
+ "phrases": [
+  [
+   "use {NEG} (?:kar )?(?:pa|paa|paata|paati|pata)|इस्तेमाल {NEG} (?:कर )?(?:पा|पाता|पाती)",
+   "can't use it"
+  ],
+  [
+   "(?:awaaz|awaz|aawaz|aawaaz|avaaz|awaj|aavaj|आवाज|sound|साउंड) (?:bilkul |बिल्कुल |बिलकुल )?{NEG} (?:aa|aati|aata|aa rahi|आ|आती|आता)",
+   "no sound"
+  ],
+  [
+   "(?:(?:awaaz|awaz|aawaz|aawaaz|avaaz|awaj|aavaj|आवाज|sound|साउंड)|volume|वॉल्यूम|वोल्यूम) (?:bahut |बहुत |kaafi |काफी |thoda |थोड़ा |थोडा )?(?:dheema|dheemi|dhima|dhimi|धीमा|धीमी|kam|कम|halki|हल्की)",
+   "sound is very low"
+  ],
+  [
+   "(?:(?:awaaz|awaz|aawaz|aawaaz|avaaz|awaj|aavaj|आवाज|sound|साउंड)|shor|शोर) (?:karti|karta|karte|kar|करती|करता|करते|कर)",
+   "makes a loud noise"
+  ],
+  [
+   "(?:shor|शोर)",
+   "noise"
+  ],
+  [
+   "(?:kuch|कुछ) (?:bhi |भी )?{NEG} (?:dikh|dikhta|dikhti|dikhata|dikhati|dikhai|दिख|दिखता|दिखती|दिखाता|दिखाती|दिखाई)\\S*",
+   "nothing is visible"
+  ],
+  [
+   "(?:kuch |कुछ )?(?:dikh|dikhta|dikhti|dikhai|दिख|दिखता|दिखती|दिखाई) (?:de )?{NEG}|{NEG} (?:dikh|dikhta|dikhti|दिख|दिखता|दिखती)\\S*",
+   "nothing is visible"
+  ],
+  [
+   "(?:kaali|kali|kaala|kala|काली|काला) (?:fungus|फंगस|fafund|phaphund|फफूंद|फफूंदी)",
+   "mould"
+  ],
+  [
+   "(?:fungus|फंगस|fafund|phaphund|फफूंद|फफूंदी)",
+   "mould"
+  ],
+  [
+   "(?:kaala|kaali|kala|kali|काला|काली|black|blank) (?:ho|हो) (?:gaya|gayi|gai|gya|gyi|गया|गई|गयी)",
+   "went black"
+  ],
+  [
+   "(?:apne aap|apne-aap|apneaap|khud se|अपने आप|खुद से|खुद ब खुद)",
+   "by itself"
+  ],
+  [
+   "(?:kam|कम) (?:zyada|jyada|ज्यादा|ज़्यादा)",
+   "dims and brightens"
+  ],
+  [
+   "(?:dhundhli|dhundli|dhundhla|dhundla|धुंधली|धुंधला|धुंधली सी)",
+   "blurry"
+  ],
+  [
+   "(?:flicker|jhilmila|jhilmil|timtima|झिलमिला|टिमटिमा|झिलमिल)\\S*",
+   "flickers"
+  ],
+  [
+   "(?:kholte|खोलते|kholne par|खोलने पर) (?:hi|ही)?",
+   "when I open"
+  ],
+  [
+   "(?:ghumane|घुमाने|tedha|tedhe|टेढ़ा|टेढा|टेढ़े|टेढे|tilt) (?:karne |करने )?(?:par|pe|पर)",
+   "when I turn it sideways"
+  ],
+  [
+   "(?:ghoomti|ghumti|ghoomta|ghumta|घूमती|घूमता|घुमती|घुमता) {NEG}|{NEG} (?:ghoomti|ghumti|ghoomta|ghumta|घूमती|घूमता|घुमती|घुमता)",
+   "does not rotate"
+  ],
+  [
+   "rotate {NEG} (?:hoti|hota|ho|होती|होता|हो)\\S*|{NEG} rotate\\S*",
+   "does not rotate"
+  ],
+  [
+   "(?:touch|टच) (?:karne |करने )?(?:par|pe|पर) respond {NEG} (?:karti|karta|kar|करती|करता|कर)\\S*",
+   "screen does not respond to touch"
+  ],
+  [
+   "respond {NEG} (?:karti|karta|kar|करती|करता|कर)\\S*",
+   "does not respond"
+  ],
+  [
+   "(?:kaam|काम) {NEG} (?:kar|karta|karti|karte|कर|करता|करती|करते)\\S*",
+   "not working"
+  ],
+  [
+   "(?:toot|tut|toota|tooti|tuta|tuti|toot gaya|टूट|टूटा|टूटी|phoot|phut|फूट|फूटा|फूटी)\\S* ?(?:gaya|gayi|gai|गया|गई|गयी)?",
+   "is cracked"
+  ],
+  [
+   "(?:battery|बैटरी) (?:bahut |बहुत )?(?:jaldi|जल्दी) (?:khatam|khatm|khtm|खत्म|ख़त्म|down|डाउन)",
+   "battery drains very fast"
+  ],
+  [
+   "(?:garam|garm|garmi|गरम|गर्म) (?:ho|हो)",
+   "gets hot"
+  ],
+  [
+   "hang (?:ho|hota|hoti|karta|karti|हो|होता|होती|करता)\\S*",
+   "freezes and lags"
+  ],
+  [
+   "slow (?:chal|chalta|chalti|चल|चलता|चलती)\\S*",
+   "is slow"
+  ],
+  [
+   "(?:connect|कनेक्ट|jud|judta|judti|जुड|जुडता|जुडती) {NEG}|{NEG} (?:connect|कनेक्ट|jud|judta|judti|जुड|जुडता|जुडती)\\S*",
+   "won't connect"
+  ],
+  [
+   "control {NEG} (?:kar|karta|karti|कर|करता|करती)\\S*|कंट्रोल {NEG} (?:कर|करता|करती)\\S*",
+   "cannot control"
+  ],
+  [
+   "(?:no signal|नो सिग्नल)",
+   "no signal"
+  ],
+  [
+   "(?:signal|सिग्नल) {NEG} (?:aa|आ)\\S*",
+   "no signal"
+  ],
+  [
+   "(?:lagane|लगाने|laga ke|लगा के|connect karne|कनेक्ट करने) (?:par|pe|पर)? ?(?:bhi|भी)?",
+   "even when connected"
+  ],
+  [
+   "(?:chalu|chaalu|चालू|on|ऑन) (?:hi |ही )?{NEG} (?:ho|hota|hoti|हो|होता|होती)\\S*",
+   "won't turn on"
+  ],
+  [
+   "(?:start|स्टार्ट|shuru|शुरू) (?:hi |ही )?{NEG} (?:ho|hota|hoti|हो|होता|होती)\\S*",
+   "won't start"
+  ],
+  [
+   "(?:band|बंद) (?:ho|हो) (?:jaata|jaati|jata|jati|जाता|जाती|gaya|gayi|गया|गई)",
+   "turns off"
+  ],
+  [
+   "(?:button|बटन) (?:dabane|दबाने) (?:par|pe|पर) (?:kuch|कुछ) {NEG} (?:hota|hoti|होता|होती|hua|हुआ)",
+   "buttons don't respond"
+  ],
+  [
+   "(?:kuch|कुछ) {NEG} (?:hota|hoti|होता|होती|hua|हुआ)",
+   "nothing happens"
+  ],
+  [
+   "(?:paani|pani|पानी) {NEG} (?:nikal|nikalta|nikalti|निकल|निकलता|निकलती)\\S*",
+   "water won't drain"
+  ],
+  [
+   "(?:paani|pani|पानी) (?:bhara|भरा) (?:rehta|rahta|rehti|rahti|reh|रहता|रहती|रह)\\S*",
+   "water stays inside and won't drain"
+  ],
+  [
+   "(?:paani|pani|पानी) {NEG} (?:bhar|bharta|bharti|भर|भरता|भरती|aa|aata|आ|आता)\\S*",
+   "won't fill with water"
+  ],
+  [
+   "(?:neeche|niche|नीचे) (?:se|से)",
+   "underneath"
+  ],
+  [
+   "(?:leak|लीक|tapak|टपक|ris|रिस)\\S*",
+   "leaking"
+  ],
+  [
+   "(?:darwaza|darwaja|darvaja|darwaaza|दरवाजा|दरवाज़ा|dhakkan|ढक्कन|डोर|lid)",
+   "door"
+  ],
+  [
+   "(?:khul|khulta|khulti|खुल|खुलता|खुलती)\\S* {NEG}|{NEG} (?:khul|khulta|khulti|खुल|खुलता|खुलती)\\S*",
+   "won't open"
+  ],
+  [
+   "(?:lock|लॉक) (?:ho|हो) (?:gaya|gayi|gai|गया|गई|गयी)",
+   "is locked"
+  ],
+  [
+   "(?:jor|zor|जोर) (?:se|से)",
+   "violently"
+  ],
+  [
+   "(?:hil|hilti|hilta|hil rahi|हिल|हिलती|हिलता)\\S*",
+   "shakes"
+  ],
+  [
+   "(?:badbu|badboo|bdbu|बदबू|durgandh|दुर्गंध)\\S* ?(?:aati|aata|aa|आती|आता|आ)?",
+   "smells bad"
+  ],
+  [
+   "(?:kapde|kapda|kapdon|kapre|कपडे|कपडा|कपडों) (?:dhone|धोने) (?:ke|के) (?:baad|बाद)",
+   "after washing clothes"
+  ],
+  [
+   "(?:dhone|धोने) (?:ke|के) (?:baad|बाद)",
+   "after washing"
+  ],
+  [
+   "(?:error|एरर|erar) (?:aa|आ)\\S*",
+   "error"
+  ],
+  [
+   "(?:bol ?bol|बोल ?बोल) ?(?:ke|kar|के|कर)? ?(?:padhta|padhti|पढता|पढती)",
+   "reads out everything aloud"
+  ],
+  [
+   "(?:padhta|padhti|पढता|पढती|bolta|bolti|बोलता|बोलती)\\S*",
+   "talks"
+  ],
+  [
+   "(?:thanda|thnda|ठंडा|ठण्डा) {NEG} (?:kar|karta|karti|कर|करता|करती)\\S*|{NEG} (?:thanda|ठंडा) (?:kar|कर)\\S*",
+   "not cooling"
+  ],
+  [
+   "(?:puri|poori|पूरी|पूरा|pura|poora) (?:tarah|तरह)(?: se| से)?",
+   "completely"
+  ],
+  [
+   "(?:har cheez|har chiz|हर चीज|sab kuch|सब कुछ)",
+   "everything"
+  ],
+  [
+   "(?:baar baar|bar bar|बार बार|बार-बार)",
+   "keeps"
+  ],
+  [
+   "{NEG} (?:ho|हो) (?:raha|rahi|रहा|रही)",
+   "not working"
+  ]
+ ],
+ "words": {
+  "phone": [
+   "फोन",
+   "mobile",
+   "मोबाइल",
+   "fone"
+  ],
+  "TV": [
+   "टीवी",
+   "टेलीविजन",
+   "tv"
+  ],
+  "washing": [
+   "वॉशिंग",
+   "वाशिंग",
+   "washing"
+  ],
+  "machine": [
+   "मशीन",
+   "machin"
+  ],
+  "fridge": [
+   "फ्रिज",
+   "फ्रीज"
+  ],
+  "refrigerator": [
+   "रेफ्रिजरेटर"
+  ],
+  "tablet": [
+   "टैबलेट"
+  ],
+  "screen": [
+   "स्क्रीन",
+   "screen"
+  ],
+  "battery": [
+   "बैटरी"
+  ],
+  "camera": [
+   "कैमरा"
+  ],
+  "remote": [
+   "रिमोट"
+  ],
+  "bluetooth": [
+   "ब्लूटूथ"
+  ],
+  "earbuds": [
+   "ईयरबड्स",
+   "इयरबड्स"
+  ],
+  "microwave": [
+   "माइक्रोवेव"
+  ],
+  "oven": [
+   "ओवन"
+  ],
+  "air conditioner": [
+   "एसी"
+  ],
+  "soundbar": [
+   "साउंडबार"
+  ],
+  "dishwasher": [
+   "डिशवॉशर",
+   "डिशवाशर"
+  ],
+  "water": [
+   "पानी",
+   "paani",
+   "pani"
+  ],
+  "clothes": [
+   "कपडे",
+   "kapde",
+   "kapda",
+   "कपडों"
+  ],
+  "rubber": [
+   "रबर"
+  ],
+  "drum": [
+   "ड्रम"
+  ],
+  "spin": [
+   "स्पिन"
+  ],
+  "button": [
+   "बटन"
+  ],
+  "error": [
+   "एरर"
+  ],
+  "code": [
+   "कोड"
+  ],
+  "signal": [
+   "सिग्नल"
+  ],
+  "internet": [
+   "इंटरनेट"
+  ],
+  "wifi": [
+   "वाईफाई",
+   "वाई-फाई",
+   "वायफाय"
+  ],
+  "HDMI": [
+   "एचडीएमआई"
+  ],
+  "set top box": [
+   "सेट टॉप बॉक्स"
+  ],
+  "freezer": [
+   "फ्रीजर"
+  ],
+  "ice": [
+   "बर्फ",
+   "barf"
+  ],
+  "food": [
+   "खाना",
+   "khana"
+  ],
+  "hot": [
+   "गरम",
+   "गर्म",
+   "garam",
+   "garm"
+  ],
+  "cold": [
+   "ठंडा",
+   "thanda"
+  ],
+  "black": [
+   "काला",
+   "काली",
+   "kala",
+   "kaala",
+   "kaali",
+   "kali"
+  ],
+  "white": [
+   "सफेद",
+   "safed"
+  ],
+  "completely": [
+   "एकदम",
+   "ekdum",
+   "bilkul",
+   "बिल्कुल",
+   "बिलकुल",
+   "poori",
+   "puri",
+   "poora",
+   "pura",
+   "पूरी",
+   "पूरा"
+  ],
+  "very": [
+   "बहुत",
+   "bahut",
+   "kaafi",
+   "काफी"
+  ],
+  "quickly": [
+   "जल्दी",
+   "jaldi"
+  ],
+  "and": [
+   "और",
+   "aur"
+  ],
+  "but": [
+   "लेकिन",
+   "lekin",
+   "magar",
+   "मगर"
+  ],
+  "when": [
+   "जब",
+   "jab"
+  ],
+  "after": [
+   "बाद",
+   "baad"
+  ],
+  "before": [
+   "पहले",
+   "pehle"
+  ],
+  "new": [
+   "नया",
+   "नई",
+   "naya",
+   "nayi"
+  ],
+  "old": [
+   "पुराना",
+   "purana"
+  ],
+  "light": [
+   "लाइट",
+   "roshni",
+   "रोशनी"
+  ],
+  "brightness": [
+   "chamak",
+   "चमक",
+   "brightness"
+  ],
+  "picture": [
+   "पिक्चर",
+   "तस्वीर",
+   "tasveer"
+  ],
+  "colours": [
+   "रंग",
+   "rang"
+  ],
+  "time": [
+   "टाइम",
+   "samay",
+   "समय"
+  ],
+  "problem": [
+   "समस्या",
+   "samasya",
+   "दिक्कत",
+   "dikkat",
+   "pareshani",
+   "परेशानी"
+  ],
+  "faulty": [
+   "खराब",
+   "kharab",
+   "kharaab"
+  ],
+  "noise": [
+   "शोर"
+  ],
+  "door": [],
+  "everything": [
+   "sab",
+   "सब"
+  ],
+  "nothing": [],
+  "home": [
+   "घर",
+   "ghar"
+  ],
+  "even": [
+   "भी"
+  ],
+  "sound": [
+   "साउंड"
+  ],
+  "display": [
+   "डिस्प्ले"
+  ],
+  "speaker": [
+   "स्पीकर"
+  ],
+  "charger": [
+   "चार्जर"
+  ],
+  "slow": [
+   "धीमा",
+   "dheema"
+  ],
+  "app": [
+   "ऐप",
+   "एप"
+  ],
+  "update": [
+   "अपडेट"
+  ],
+  "call": [
+   "कॉल"
+  ],
+  "message": [
+   "मैसेज"
+  ]
+ },
+ "function_words": {
+  "hi": [
+   "है",
+   "हैं",
+   "हो",
+   "होता",
+   "होती",
+   "होते",
+   "रहा",
+   "रही",
+   "रहे",
+   "गया",
+   "गई",
+   "गयी",
+   "गए",
+   "का",
+   "की",
+   "के",
+   "को",
+   "से",
+   "में",
+   "मैं",
+   "पे",
+   "पर",
+   "मेरा",
+   "मेरे",
+   "मेरी",
+   "मुझे",
+   "यह",
+   "ये",
+   "वह",
+   "वो",
+   "ही",
+   "तो",
+   "था",
+   "थी",
+   "थे",
+   "जाता",
+   "जाती",
+   "जाते",
+   "करता",
+   "करती",
+   "करते",
+   "कर",
+   "किया",
+   "देता",
+   "देती",
+   "आ",
+   "आता",
+   "आती",
+   "रहता",
+   "रहती",
+   "लिखा",
+   "कुछ",
+   "क्या",
+   "क्यों",
+   "कैसे",
+   "अपने",
+   "अपना",
+   "अपनी",
+   "जी",
+   "भाई",
+   "अभी",
+   "एक",
+   "हुआ",
+   "हुई",
+   "लगा",
+   "लगी",
+   "रख",
+   "सकता",
+   "सकती",
+   "पा",
+   "पाता",
+   "पाती",
+   "वाला",
+   "वाली",
+   "हर",
+   "चीज",
+   "होकर",
+   "करके",
+   "दिख"
+  ],
+  "hinglish": [
+   "hai",
+   "hain",
+   "ho",
+   "hota",
+   "hoti",
+   "hote",
+   "raha",
+   "rahi",
+   "rahe",
+   "rha",
+   "rhi",
+   "gaya",
+   "gayi",
+   "gai",
+   "gaye",
+   "gya",
+   "ka",
+   "ki",
+   "ke",
+   "ko",
+   "se",
+   "mein",
+   "me",
+   "mai",
+   "pe",
+   "mera",
+   "mere",
+   "meri",
+   "mujhe",
+   "ye",
+   "yeh",
+   "wo",
+   "woh",
+   "hi",
+   "tha",
+   "thi",
+   "jaata",
+   "jaati",
+   "jaate",
+   "jata",
+   "jati",
+   "karta",
+   "karti",
+   "karte",
+   "kar",
+   "kiya",
+   "deta",
+   "deti",
+   "aa",
+   "aata",
+   "aati",
+   "rehta",
+   "rahta",
+   "kuch",
+   "kya",
+   "kyu",
+   "kyun",
+   "kyon",
+   "kaise",
+   "apne",
+   "apna",
+   "apni",
+   "plz",
+   "pls",
+   "yaar",
+   "bhai",
+   "ji",
+   "abhi",
+   "ek",
+   "hua",
+   "hui",
+   "lag",
+   "laga",
+   "lagi",
+   "sakta",
+   "sakti",
+   "paata",
+   "paati",
+   "wala",
+   "wali",
+   "har",
+   "cheez",
+   "chiz",
+   "bhi",
+   "jab",
+   "dikha",
+   "dikhta",
+   "hoke",
+   "hokar",
+   "karke",
+   "karkar",
+   "pa",
+   "paa",
+   "raha",
+   "dikh"
+  ]
+ },
+ "hinglish_markers": [
+  "hai",
+  "hain",
+  "nahi",
+  "nahin",
+  "nhi",
+  "raha",
+  "rahi",
+  "rahe",
+  "rha",
+  "rhi",
+  "gaya",
+  "gayi",
+  "ka",
+  "ki",
+  "ke",
+  "ko",
+  "se",
+  "mein",
+  "mera",
+  "mere",
+  "meri",
+  "aur",
+  "bhi",
+  "kuch",
+  "bahut",
+  "karta",
+  "karti",
+  "hota",
+  "hoti",
+  "jaata",
+  "jaati",
+  "jata",
+  "jati",
+  "kyun",
+  "kya",
+  "apne",
+  "aap",
+  "wala",
+  "wali",
+  "ho",
+  "kaam",
+  "kaise",
+  "mujhe",
+  "hoga"
+ ]
+}
