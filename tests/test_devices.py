@@ -42,7 +42,7 @@ def _all_kit_and_eval_complaints() -> list[str]:
                 qs.append(v) if isinstance(v, str) else walk(v)
 
     for p in sorted((ROOT / "eval" / "datasets").glob("*.json")):
-        if not p.name.startswith(("d4", "d5")):  # d4/d5 = our own multi-device sets; d1-d3 are the hackathon (phone) data
+        if p.name.startswith(("d1", "d2", "d3")):  # the hackathon (phone) data; d4+ are our own multi-device sets
             walk(json.loads(p.read_text(encoding="utf-8")))
     return qs
 

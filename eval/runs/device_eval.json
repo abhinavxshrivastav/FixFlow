@@ -598,7 +598,7 @@
   "summary_pct": {
    "device_ok": 100.0,
    "wrong_group": 0.0,
-   "article_ok": 66.7,
+   "article_ok": 83.3,
    "plan": 100.0,
    "gate_ok": 100.0,
    "actions_ok": 100.0
@@ -624,34 +624,33 @@
    {
     "query": "detergent is left in the drawer after every wash",
     "device_ok": true,
-    "article": "washer:bad-smell",
+    "article": "washer:leaking",
     "wrong_group": false,
     "article_ok": null,
     "plan": null,
     "gate_ok": null,
     "actions_ok": null,
     "actions": [
-     "Run a Drum Cleaning Cycle",
-     "Clean the Door Seal",
-     "Clean the Detergent Drawer",
-     "Clean the Drain Filter",
-     "Let the Washer Dry"
+     "Check the Hose Connections",
+     "Check the Filter Cover",
+     "Check the Door Seal",
+     "Use Less Detergent",
+     "Contact Customer Support"
     ]
    },
    {
     "query": "my clothes are still full of water when the program ends",
     "device_ok": true,
-    "article": "washer:door-locked",
+    "article": "washer:not-draining",
     "wrong_group": false,
-    "article_ok": false,
+    "article_ok": true,
     "plan": true,
     "gate_ok": true,
     "actions_ok": true,
     "actions": [
-     "Close the Door Properly",
-     "Turn Off Child Lock",
-     "Wait for the Lock to Release",
-     "Drain the Remaining Water",
+     "Check the Drain Hose",
+     "Drain the Water First",
+     "Clean the Drain Filter",
      "Contact Customer Support",
      "Power Cycle Your Washer"
     ]
@@ -805,7 +804,7 @@
    {
     "query": "apps keep crashing after the latest update",
     "device_ok": true,
-    "article": "row_3",
+    "article": "row_10",
     "wrong_group": false,
     "article_ok": null,
     "plan": null,
@@ -816,7 +815,7 @@
    {
     "query": "battery drains overnight even when I'm not using it",
     "device_ok": true,
-    "article": "row_3",
+    "article": "row_2",
     "wrong_group": false,
     "article_ok": null,
     "plan": null,
@@ -852,20 +851,6 @@
    {
     "query": "the screen gets dim outdoors and I can't read it",
     "device_ok": true,
-    "article": "row_10",
-    "wrong_group": false,
-    "article_ok": null,
-    "plan": null,
-    "gate_ok": null,
-    "actions_ok": null,
-    "actions": [
-     "Check Video Flickering",
-     "Contact Customer Support"
-    ]
-   },
-   {
-    "query": "my TV works fine but the phone won't cast to it",
-    "device_ok": true,
     "article": "row_2",
     "wrong_group": false,
     "article_ok": null,
@@ -874,10 +859,26 @@
     "actions_ok": null,
     "actions": [
      "Check for Physical Damage",
-     "Charge the Device",
-     "Attempt to Power On",
      "Contact Customer Support",
      "Force Restart Your Device"
+    ]
+   },
+   {
+    "query": "my TV works fine but the phone won't cast to it",
+    "device_ok": true,
+    "article": "row_8",
+    "wrong_group": false,
+    "article_ok": null,
+    "plan": null,
+    "gate_ok": null,
+    "actions_ok": null,
+    "actions": [
+     "Use Either the Built-in Smart View",
+     "Mirror Your TV with Smart View",
+     "Mirror Your Screen",
+     "Tips for Mirroring with Smart View",
+     "Restart Your Device",
+     "Perform Factory Data Reset"
     ]
    },
    {

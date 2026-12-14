@@ -140,7 +140,8 @@
     "\\bset-?top box\\b",
     "\\bcable box\\b",
     "\\bsmart hub\\b",
-    "\\btizen\\b"
+    "\\btizen\\b",
+    "\\bstandby light\\b"
    ]
   },
   {
@@ -195,7 +196,8 @@
     "\\bdrum\\b",
     "\\bclothes\\b",
     "\\bwash cycle\\b",
-    "\\b(?:after|every|each|during the) wash\\b"
+    "\\b(?:after|every|each|during the) wash\\b",
+    "\\btowels?\\b"
    ]
   },
   {

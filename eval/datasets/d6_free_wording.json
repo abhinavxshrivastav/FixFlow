@@ -1,0 +1,365 @@
+{
+ "_readme": "D6: freely worded complaints (they rarely reuse an article title's words), written on 14 Dec 2026 BEFORE the knowledge-base search change. 'dev' may be used to tune; 'heldout' is never tuned on: report it as it is. 'articles' = acceptable article ids (several kit articles overlap: touchscreen not working / reaching data with a broken touchscreen); [] = no article covers it, so the best match must stay below the demo's auto-use threshold (0.65) - a confident wrong article is the worst outcome. The device is detected from the complaint (not scored here; D4/D5 score detection).",
+ "dev": [
+  {
+   "query": "when I put my finger on the screen nothing happens",
+   "articles": [
+    "row_21",
+    "row_9",
+    "row_3"
+   ]
+  },
+  {
+   "query": "the display doesn't react when I tap it",
+   "articles": [
+    "row_21",
+    "row_9",
+    "row_3"
+   ]
+  },
+  {
+   "query": "phone is on, I can hear notifications, but the screen shows nothing",
+   "articles": [
+    "row_2"
+   ]
+  },
+  {
+   "query": "my phone screen stays dark even though it vibrates when someone calls",
+   "articles": [
+    "row_2"
+   ]
+  },
+  {
+   "query": "there are lines and a purple patch spreading on my display after I dropped it",
+   "articles": [
+    "row_14"
+   ]
+  },
+  {
+   "query": "glass on the front is shattered",
+   "articles": [
+    "row_14"
+   ]
+  },
+  {
+   "query": "videos I record under shop lights have dark bands rolling across",
+   "articles": [
+    "row_10"
+   ]
+  },
+  {
+   "query": "turning the phone sideways doesn't switch the picture to landscape",
+   "articles": [
+    "row_20"
+   ]
+  },
+  {
+   "query": "outlook keeps saying it can't reach the server",
+   "articles": [
+    "row_1"
+   ]
+  },
+  {
+   "query": "I want to show my phone's photos on the big TV",
+   "articles": [
+    "row_8"
+   ]
+  },
+  {
+   "query": "how do I run two apps side by side",
+   "articles": [
+    "row_7"
+   ]
+  },
+  {
+   "query": "I need to move my private locked folder to my new phone",
+   "articles": [
+    "row_5"
+   ]
+  },
+  {
+   "query": "the TV is completely silent even with the volume all the way up",
+   "articles": [
+    "tv:no-sound"
+   ]
+  },
+  {
+   "query": "the television keeps going darker and then brighter on its own",
+   "articles": [
+    "tv:screen-dims"
+   ]
+  },
+  {
+   "query": "the set-top box is plugged in but the TV says nothing is connected",
+   "articles": [
+    "tv:no-signal"
+   ]
+  },
+  {
+   "query": "my TV can't find any wireless network",
+   "articles": [
+    "tv:wifi"
+   ]
+  },
+  {
+   "query": "every button I press the TV announces it out loud",
+   "articles": [
+    "tv:voice-guide"
+   ]
+  },
+  {
+   "query": "the standby light is off and pressing power does nothing",
+   "articles": [
+    "tv:wont-turn-on"
+   ]
+  },
+  {
+   "query": "faces on TV look orange and grainy",
+   "articles": [
+    "tv:picture-quality"
+   ]
+  },
+  {
+   "query": "I have to use two remotes because the TV remote won't work my soundbar",
+   "articles": [
+    "tv:hdmi-control"
+   ]
+  },
+  {
+   "query": "there's a pool of water in the drum when the wash finishes",
+   "articles": [
+    "washer:not-draining"
+   ]
+  },
+  {
+   "query": "the machine hums but no water flows in at the start",
+   "articles": [
+    "washer:not-filling"
+   ]
+  },
+  {
+   "query": "the whole washer walks across the floor during the final stage",
+   "articles": [
+    "washer:unbalanced"
+   ]
+  },
+  {
+   "query": "can't get my clothes out, the lid stays shut",
+   "articles": [
+    "washer:door-locked"
+   ]
+  },
+  {
+   "query": "towels come out smelling musty",
+   "articles": [
+    "washer:bad-smell"
+   ]
+  },
+  {
+   "query": "water drips out from under the front of the washer",
+   "articles": [
+    "washer:leaking"
+   ]
+  },
+  {
+   "query": "I press start on the washer and nothing lights up",
+   "articles": [
+    "washer:wont-start"
+   ]
+  },
+  {
+   "query": "my phone battery drops 30 percent in an hour",
+   "articles": []
+  },
+  {
+   "query": "the TV remote's batteries die every week",
+   "articles": []
+  },
+  {
+   "query": "the washer leaves white powder marks on dark clothes",
+   "articles": []
+  }
+ ],
+ "heldout": [
+  {
+   "query": "screen ignores my fingers completely",
+   "articles": [
+    "row_21",
+    "row_9",
+    "row_3"
+   ]
+  },
+  {
+   "query": "touches register in the wrong place on my tablet",
+   "articles": [
+    "row_21"
+   ]
+  },
+  {
+   "query": "I can't unlock my phone because the touch is dead but I can see the lock screen",
+   "articles": [
+    "row_9",
+    "row_3",
+    "row_21"
+   ]
+  },
+  {
+   "query": "my tablet looks switched off but the charging light is on",
+   "articles": [
+    "row_2"
+   ]
+  },
+  {
+   "query": "I see nothing on the display but I can hear the keyboard sounds",
+   "articles": [
+    "row_2"
+   ]
+  },
+  {
+   "query": "there's a black blot that keeps growing on my screen",
+   "articles": [
+    "row_14"
+   ]
+  },
+  {
+   "query": "the top corner of my phone's glass is chipped and spiderwebbed",
+   "articles": [
+    "row_14"
+   ]
+  },
+  {
+   "query": "filming indoors gives me flashing stripes in the video",
+   "articles": [
+    "row_10"
+   ]
+  },
+  {
+   "query": "auto rotate isn't working anymore",
+   "articles": [
+    "row_20"
+   ]
+  },
+  {
+   "query": "I'm not getting new mail, it says connection to server failed",
+   "articles": [
+    "row_1"
+   ]
+  },
+  {
+   "query": "can I cast my phone to the television",
+   "articles": [
+    "row_8"
+   ]
+  },
+  {
+   "query": "I want to watch a video in a small floating window while I chat",
+   "articles": [
+    "row_7"
+   ]
+  },
+  {
+   "query": "how do I copy everything including my hidden folder to the new device",
+   "articles": [
+    "row_5"
+   ]
+  },
+  {
+   "query": "only the picture works on my TV, no audio at all",
+   "articles": [
+    "tv:no-sound"
+   ]
+  },
+  {
+   "query": "the brightness on my television changes by itself in the evening",
+   "articles": [
+    "tv:screen-dims"
+   ]
+  },
+  {
+   "query": "my game console shows up as no input on the TV",
+   "articles": [
+    "tv:no-signal"
+   ]
+  },
+  {
+   "query": "the TV says it isn't connected to the internet but the router is fine",
+   "articles": [
+    "tv:wifi"
+   ]
+  },
+  {
+   "query": "a robot voice on my TV describes everything I select",
+   "articles": [
+    "tv:voice-guide"
+   ]
+  },
+  {
+   "query": "the television is dead, won't power up at all",
+   "articles": [
+    "tv:wont-turn-on"
+   ]
+  },
+  {
+   "query": "the image looks fuzzy and soft on my big TV",
+   "articles": [
+    "tv:picture-quality"
+   ]
+  },
+  {
+   "query": "the remote can't control the blu-ray player connected over HDMI",
+   "articles": [
+    "tv:hdmi-control"
+   ]
+  },
+  {
+   "query": "water won't pump out of my washing machine",
+   "articles": [
+    "washer:not-draining"
+   ]
+  },
+  {
+   "query": "the washer stops at the start with a 4E error and stays dry",
+   "articles": [
+    "washer:not-filling"
+   ]
+  },
+  {
+   "query": "loud banging during the spin and it stops halfway",
+   "articles": [
+    "washer:unbalanced"
+   ]
+  },
+  {
+   "query": "the washing machine door is stuck closed after the cycle",
+   "articles": [
+    "washer:door-locked"
+   ]
+  },
+  {
+   "query": "there's a bad smell coming from my washing machine",
+   "articles": [
+    "washer:bad-smell"
+   ]
+  },
+  {
+   "query": "I found water on the laundry room floor after a wash",
+   "articles": [
+    "washer:leaking"
+   ]
+  },
+  {
+   "query": "the washing machine control panel is completely dead",
+   "articles": [
+    "washer:wont-start"
+   ]
+  },
+  {
+   "query": "my phone gets warm while charging",
+   "articles": []
+  },
+  {
+   "query": "the washing machine is too slow, a cycle takes three hours",
+   "articles": []
+  }
+ ]
+}

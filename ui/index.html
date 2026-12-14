@@ -209,7 +209,8 @@ function siisPayload() {
   return t;
 }
 
-const KB_AUTO = 0.65;      // use the best knowledge-base article automatically at or above this match score
+const KB_AUTO = 0.65;      // older servers: use the best article automatically at or above this score
+const confident = (r) => !!r && (r.confident ?? r.score >= KB_AUTO);   // the server decides (score and lead over the next article)
 
 async function troubleshoot(query, siis) {
   const body = { query };
@@ -239,9 +240,9 @@ async function run() {
     if (env.meta?.fallback === "no_siis_context" && siisPayload() === undefined) {
       const kb = await (await fetch("/v1/kb/search?q=" + encodeURIComponent(query) + "&device=" + encodeURIComponent($("device").value))).json();
       const best = (kb.results || [])[0];
-      if (kb.device_source === "default" && !(best && best.score >= KB_AUTO)) {
+      if (kb.device_source === "default" && !confident(best)) {
         askDevice();                     // no device mentioned and nothing fits: ask instead of guessing
-      } else if (best && best.score >= KB_AUTO) {
+      } else if (confident(best)) {
         useArticle(best, T("matched"));
         env = await troubleshoot(query, best.siis_response);
       } else if (best) {

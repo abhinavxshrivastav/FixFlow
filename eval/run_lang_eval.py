@@ -46,7 +46,7 @@ def run_case(c: dict) -> dict:
         group = env["meta"].get("device_group") or devices.detect(q).group
         kq = env["meta"].get("query_en") or q
         res = kb.search(kq, group=group)
-        if res and res[0]["score"] >= KB_AUTO:
+        if res and res[0].get("confident", res[0]["score"] >= KB_AUTO):   # what the demo does
             art, src_score = res[0], res[0]["score"]
             env = pipeline.troubleshoot(q, res[0]["siis_response"])
     ctx = env["response"]["contexts"]

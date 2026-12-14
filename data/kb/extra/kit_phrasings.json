@@ -1,0 +1,113 @@
+{
+ "_readme": "Example phrasings for the official kit's articles (kept here because the kit files are never edited). Our own wording of how people describe each problem; the knowledge-base search matches a complaint against these and the title.",
+ "row_1": [
+  "email app says can't connect to server",
+  "not getting new emails on my phone",
+  "email won't sync",
+  "mail app shows server error",
+  "outlook or gmail not updating on the phone",
+  "can't send or receive email",
+  "email account login keeps failing on the phone",
+  "email server not responding"
+ ],
+ "row_2": [
+  "phone screen is black but it's on",
+  "display shows nothing",
+  "phone won't turn on",
+  "screen stays dark",
+  "phone rings but the screen is blank",
+  "tablet looks dead",
+  "screen went black and won't come back",
+  "nothing on the display after charging"
+ ],
+ "row_3": [
+  "touchscreen not working, how do I get my data",
+  "can't use the touch, connect a mouse",
+  "screen doesn't respond to touch, back up my photos",
+  "use a mouse and keyboard because the touch is broken",
+  "touch is dead but I need my files",
+  "access phone data without touch",
+  "how to control the phone without the touchscreen",
+  "get data off a phone with a broken touchscreen"
+ ],
+ "row_5": [
+  "move secure folder to a new phone",
+  "transfer my private folder with data transfer",
+  "copy everything to the new phone",
+  "data transfer doesn't move the secure folder",
+  "how to back up and move my locked folder",
+  "switch to a new phone with all my data",
+  "transfer apps and files from the old phone",
+  "secure folder missing after transfer"
+ ],
+ "row_7": [
+  "run two apps at the same time",
+  "split screen on my phone",
+  "use apps side by side",
+  "open an app in a pop-up window",
+  "multi window not working",
+  "make an app pair",
+  "floating window for an app",
+  "how to use split screen view"
+ ],
+ "row_8": [
+  "mirror my phone to the TV",
+  "show my phone screen on the television",
+  "cast videos from phone to TV",
+  "smart view won't connect to my TV",
+  "phone screen mirroring not working",
+  "share my phone screen on a TV",
+  "watch phone photos on the TV",
+  "screen sharing to the TV"
+ ],
+ "row_9": [
+  "touchscreen doesn't work but I can see the screen",
+  "dropped the phone, touch stopped working",
+  "screen visible but not responding",
+  "can't unlock because touch is dead",
+  "smashed screen, touch broken, need my pictures",
+  "touch not working after a fall",
+  "screen shows the lock screen but ignores my touch",
+  "use a mouse because the touchscreen is broken"
+ ],
+ "row_10": [
+  "camera video flickers",
+  "lines rolling across my videos",
+  "flashing bands when recording under lights",
+  "screen flickers in the camera app",
+  "video looks flickery indoors",
+  "stripes in my recordings",
+  "camera shows flicker under LED lights",
+  "flicker when filming"
+ ],
+ "row_14": [
+  "cracked screen",
+  "screen is broken",
+  "glass shattered on my phone",
+  "ink spreading on the display",
+  "black spot spreading on the screen",
+  "lines and coloured patches after a drop",
+  "display bleeding after the phone fell",
+  "phone screen smashed"
+ ],
+ "row_20": [
+  "screen won't rotate",
+  "auto rotate not working",
+  "phone stays in portrait mode",
+  "display doesn't turn when I turn the phone",
+  "landscape mode doesn't work",
+  "screen stuck in one orientation",
+  "videos won't go full screen sideways",
+  "rotation lock won't turn off"
+ ],
+ "row_21": [
+  "touchscreen not responding",
+  "taps don't register",
+  "touch is laggy",
+  "screen ignores my finger",
+  "ghost touches on the screen",
+  "touch works only sometimes",
+  "screen doesn't react when I tap",
+  "touch sensitivity is bad with a screen protector"
+ ]
+}
