@@ -1,0 +1,306 @@
+{
+ "_readme": "D8: oven and air conditioner complaints, written on 14 Dec 2026 BEFORE the two knowledge packs (only the article ids were chosen first, to label the cases). 'dev' may be used to tune; 'heldout' is never tuned on: report it as is. 'articles' = acceptable article ids; [] = no article covers it (the best match must not be used without asking). 'lang' marks Hindi (hi) and Hinglish items. Same author as the packs.",
+ "dev": [
+  {
+   "query": "my oven won't heat up at all",
+   "device": "oven",
+   "articles": [
+    "oven:not-heating"
+   ]
+  },
+  {
+   "query": "the oven light and fan come on but it stays cold inside",
+   "device": "oven",
+   "articles": [
+    "oven:not-heating"
+   ]
+  },
+  {
+   "query": "cakes burn on the bottom and stay raw on top in my oven",
+   "device": "oven",
+   "articles": [
+    "oven:uneven-cooking"
+   ]
+  },
+  {
+   "query": "the oven takes forever and food is undercooked at the set temperature",
+   "device": "oven",
+   "articles": [
+    "oven:uneven-cooking"
+   ]
+  },
+  {
+   "query": "the oven buttons don't respond and a lock symbol is showing",
+   "device": "oven",
+   "articles": [
+    "oven:wont-start"
+   ]
+  },
+  {
+   "query": "my oven display is completely blank",
+   "device": "oven",
+   "articles": [
+    "oven:wont-start"
+   ]
+  },
+  {
+   "query": "the oven door won't unlock after the self clean finished",
+   "device": "oven",
+   "articles": [
+    "oven:door-locked"
+   ]
+  },
+  {
+   "query": "thick smoke comes out of the oven every time I bake",
+   "device": "oven",
+   "articles": [
+    "oven:smoke-smell"
+   ]
+  },
+  {
+   "query": "my new oven gives off a burning plastic smell",
+   "device": "oven",
+   "articles": [
+    "oven:smoke-smell"
+   ]
+  },
+  {
+   "query": "the induction cooktop beeps and doesn't heat my pan",
+   "device": "oven",
+   "articles": [
+    "oven:cooktop"
+   ]
+  },
+  {
+   "query": "my AC is running but the room isn't getting cool",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:not-cooling"
+   ]
+  },
+  {
+   "query": "the air conditioner blows warm air",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:not-cooling"
+   ]
+  },
+  {
+   "query": "water is dripping from the indoor unit of my AC",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:leaking"
+   ]
+  },
+  {
+   "query": "my air conditioner won't turn on",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:wont-start"
+   ]
+  },
+  {
+   "query": "the AC remote stopped working",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:remote"
+   ]
+  },
+  {
+   "query": "my AC smells musty when I switch it on",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:smell"
+   ]
+  },
+  {
+   "query": "the air conditioner is making a loud rattling noise",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:noise"
+   ]
+  },
+  {
+   "query": "oven garam nahi ho raha",
+   "device": "oven",
+   "articles": [
+    "oven:not-heating"
+   ],
+   "lang": "hinglish"
+  },
+  {
+   "query": "एसी ठंडी हवा नहीं दे रहा",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:not-cooling"
+   ],
+   "lang": "hi"
+  },
+  {
+   "query": "AC se paani tapak raha hai",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:leaking"
+   ],
+   "lang": "hinglish"
+  },
+  {
+   "query": "how do I set the clock on my oven",
+   "device": "oven",
+   "articles": []
+  },
+  {
+   "query": "which temperature should I keep my AC at to save power",
+   "device": "air_conditioner",
+   "articles": []
+  },
+  {
+   "query": "the oven light bulb has blown",
+   "device": "oven",
+   "articles": []
+  }
+ ],
+ "heldout": [
+  {
+   "query": "the oven never reaches the temperature I set",
+   "device": "oven",
+   "articles": [
+    "oven:not-heating",
+    "oven:uneven-cooking"
+   ]
+  },
+  {
+   "query": "my gas oven doesn't get hot",
+   "device": "oven",
+   "articles": [
+    "oven:not-heating"
+   ]
+  },
+  {
+   "query": "cookies on one side of the tray are burnt and the others are pale",
+   "device": "oven",
+   "articles": [
+    "oven:uneven-cooking"
+   ]
+  },
+  {
+   "query": "the oven control panel won't let me press anything",
+   "device": "oven",
+   "articles": [
+    "oven:wont-start"
+   ]
+  },
+  {
+   "query": "I can't open the oven, the door is stuck locked",
+   "device": "oven",
+   "articles": [
+    "oven:door-locked"
+   ]
+  },
+  {
+   "query": "burning smell and smoke coming from the oven",
+   "device": "oven",
+   "articles": [
+    "oven:smoke-smell"
+   ]
+  },
+  {
+   "query": "the hob shows a flashing U and won't heat",
+   "device": "oven",
+   "articles": [
+    "oven:cooktop"
+   ]
+  },
+  {
+   "query": "my oven has no power, nothing lights up",
+   "device": "oven",
+   "articles": [
+    "oven:wont-start"
+   ]
+  },
+  {
+   "query": "the air conditioner runs all day but the bedroom stays hot",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:not-cooling"
+   ]
+  },
+  {
+   "query": "water leaks from the wall unit of my air con",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:leaking"
+   ]
+  },
+  {
+   "query": "my AC doesn't respond when I press the power button",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:wont-start",
+    "air_conditioner:remote"
+   ]
+  },
+  {
+   "query": "pressing buttons on the air conditioner remote does nothing",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:remote"
+   ]
+  },
+  {
+   "query": "a damp, mouldy smell comes from my air conditioner",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:smell"
+   ]
+  },
+  {
+   "query": "the outdoor unit of my AC is making a grinding sound",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:noise"
+   ]
+  },
+  {
+   "query": "the AC is blowing air but it isn't cold",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:not-cooling"
+   ]
+  },
+  {
+   "query": "ओवन गरम नहीं हो रहा",
+   "device": "oven",
+   "articles": [
+    "oven:not-heating"
+   ],
+   "lang": "hi"
+  },
+  {
+   "query": "AC se badbu aa rahi hai",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:smell"
+   ],
+   "lang": "hinglish"
+  },
+  {
+   "query": "एसी चालू नहीं हो रहा",
+   "device": "air_conditioner",
+   "articles": [
+    "air_conditioner:wont-start"
+   ],
+   "lang": "hi"
+  },
+  {
+   "query": "can I install my AC myself",
+   "device": "air_conditioner",
+   "articles": []
+  },
+  {
+   "query": "what is the best way to roast a chicken in my oven",
+   "device": "oven",
+   "articles": []
+  }
+ ]
+}

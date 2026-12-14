@@ -36,11 +36,13 @@ def sets() -> dict:
     d4 = json.loads((ds / "d4_devices.json").read_text(encoding="utf-8"))
     d5 = json.loads((ds / "d5_hindi.json").read_text(encoding="utf-8"))
     d7 = json.loads((ds / "d7_appliances.json").read_text(encoding="utf-8"))
+    d8 = json.loads((ds / "d8_oven_ac.json").read_text(encoding="utf-8"))
     one = lambda cases: [{"query": c["query"], "articles": [c["article"]] if c.get("article") else []} for c in cases]  # noqa: E731
     return {"D6 dev": d6["dev"], "D6 heldout": d6["heldout"],
             "D4 dev+heldout": one(d4["dev"] + d4["heldout"]), "D4c heldout": [c for c in one(d4["heldout_c"]) if c["articles"]],
             "D5 dev": one(d5["dev"]), "D5 heldout": one(d5["heldout"]),
-            "D7 dev": d7["dev"], "D7 heldout": d7["heldout"]}
+            "D7 dev": d7["dev"], "D7 heldout": d7["heldout"],
+            "D8 dev": d8["dev"], "D8 heldout": d8["heldout"]}
 
 
 def run(cases: list[dict]) -> dict:

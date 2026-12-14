@@ -103,6 +103,10 @@
    "are not clean"
   ],
   [
+   "(?:thandi|thanda|thande|ठंडी|ठंडा|ठंडे) (?:hawa|हवा) {NEG} (?:de|aa|kar|दे|आ|कर)\\S*",
+   "is not cooling"
+  ],
+  [
    "(?:garam|garm|garmi|गरम|गर्म) (?:ho|हो)",
    "gets hot"
   ],
@@ -297,7 +301,9 @@
    "ओवन"
   ],
   "air conditioner": [
-   "एसी"
+   "एसी",
+   "ac",
+   "aircon"
   ],
   "soundbar": [
    "साउंडबार"

@@ -1,0 +1,102 @@
+{
+ "group": "oven",
+ "_note": "Written by the FixFlow team in our own words from public Samsung support guidance (see each 'source'). Button combinations, display codes and part names vary by model; the articles tell the user to check the manual where it matters. Covers ovens, ranges and cooktops (all in the oven group).",
+ "articles": [
+  {
+   "id": "not-heating",
+   "title": "Oven does not heat up",
+   "source": "samsung.com/us/support/troubleshoot/TSG10002511 and TSG10002516 (demo mode shows tESt, d or DEMO; the oven does not heat); samsung.com/au/support/home-appliances/oven-control-panel-not-responding",
+   "content": "## Check for demo mode\nLook at the display. If it shows tESt, d or DEMO, the oven is in demo mode and does not heat. Turn off demo mode with the button combination given in your manual.\n## Check the power and gas supply\nCheck that the circuit breaker for the oven is on. For a gas oven, make sure the gas supply valve is open.\n## Check the cooking mode\nMake sure you selected a cooking mode and a temperature, and not only the timer.\n## Restart the oven\nTurn off the circuit breaker for the oven for 30 seconds. Turn it back on.\n## Contact customer support\nIf the oven still does not heat, contact customer support to arrange a repair.",
+   "phrasings": [
+    "oven won't get hot",
+    "oven stays cold",
+    "oven fan runs but no heat",
+    "oven not heating",
+    "the oven display says tESt",
+    "oven won't warm up",
+    "gas oven won't light",
+    "oven doesn't reach temperature"
+   ]
+  },
+  {
+   "id": "uneven-cooking",
+   "title": "Oven cooks food unevenly",
+   "source": "NOT YET VERIFIED against a Samsung page: general appliance care guidance; Temp Adjust from samsung.com/us/support/troubleshoot/TSG10002511",
+   "content": "## Preheat fully\nWait for the preheat signal before you put food in the oven.\n## Use the right rack\nPlace the food on the rack position given in the recipe or the manual. Leave space between the pans and the oven walls.\n## Use the right bakeware\nUse light-coloured metal pans for cakes and biscuits. Dark pans brown food faster.\n## Keep the door closed\nAvoid opening the door often while food cooks.\n## Adjust the oven temperature\nIf food is always undercooked or overcooked, adjust the oven temperature with Temp Adjust as described in your manual.",
+   "phrasings": [
+    "food burns on the bottom",
+    "cakes are raw in the middle",
+    "oven cooks unevenly",
+    "one side of the tray is burnt",
+    "food takes much longer than the recipe says",
+    "oven runs too hot",
+    "oven temperature seems wrong",
+    "baking comes out pale on top"
+   ]
+  },
+  {
+   "id": "wont-start",
+   "title": "Oven control panel does not respond",
+   "source": "samsung.com/au/support/home-appliances/oven-control-panel-not-responding; samsung.com/us/support/troubleshoot/TSG10002511 (oven lock)",
+   "content": "## Turn off the control lock\nIf a lock icon is lit, press and hold the button combination given in your manual for 3 seconds to unlock the controls.\n## Dry the control panel\nWipe the control panel with a soft dry cloth. Touch the buttons with clean, dry fingers.\n## Check the power\nCheck that the oven is plugged in and the circuit breaker is on.\n## Restart the oven\nTurn off the circuit breaker for the oven for 30 seconds. Turn it back on.\n## Contact customer support\nIf the controls still do not respond, contact customer support.",
+   "phrasings": [
+    "oven buttons don't work",
+    "oven touch controls not responding",
+    "oven display is blank",
+    "oven won't turn on",
+    "lock icon on the oven",
+    "oven is dead",
+    "can't start the oven",
+    "oven panel is locked"
+   ]
+  },
+  {
+   "id": "door-locked",
+   "title": "Oven door stays locked",
+   "source": "samsung.com/us/support/troubleshoot/TSG10007433; samsung.com/za/support/home-appliances/gas-ranges-how-do-i-use-the-self-cleaning-oven",
+   "content": "## Let the oven cool down\nThe door stays locked during a self-clean cycle and until the oven has cooled down. Wait until the lock icon goes off. Do not force the door.\n## Turn off the control lock\nIf a lock icon stays lit when the oven is cool, turn off the control lock as described in your manual.\n## Restart the oven\nTurn off the circuit breaker for the oven for 30 seconds. Turn it back on.\n## Contact customer support\nIf the door stays locked, contact customer support.",
+   "phrasings": [
+    "oven door won't open",
+    "door locked after self clean",
+    "can't open the oven",
+    "oven door stuck shut",
+    "lock light stays on and the door won't open",
+    "oven door jammed",
+    "self clean finished but door still locked",
+    "oven door won't unlock"
+   ]
+  },
+  {
+   "id": "smoke-smell",
+   "title": "Oven gives off smoke or a burning smell",
+   "source": "samsung.com/us/support/troubleshoot/TSG10007433; samsung.com/ca/support/home-appliances/odor-or-smoke-from-samsung-oven",
+   "content": "## Burn off a new oven\nRemove all packing materials and ties from the racks. Run the empty oven at 200 degrees Celsius for an hour with the kitchen ventilated.\n## Clean the spills\nLet the oven cool down. Clean food and grease spills from the bottom and the walls.\n## Remove pans and trays\nRemove pans and trays that you do not use for cooking.\n## Ventilate the kitchen\nTurn on the cooker hood and open a window.\n## Contact customer support\nIf smoke or a burning smell continues, stop using the oven and contact customer support.",
+   "phrasings": [
+    "smoke from the oven",
+    "burning smell from the oven",
+    "new oven smells",
+    "oven smokes when I cook",
+    "chemical smell from the oven",
+    "oven fills the kitchen with smoke",
+    "smell of burning plastic from the oven",
+    "self clean makes smoke"
+   ]
+  },
+  {
+   "id": "cooktop",
+   "title": "Induction cooktop does not heat the pan",
+   "source": "samsung.com/ca/support/home-appliances/samsung-cooktop-error-codes; samsung.com/au/support/home-appliances/troubleshooting-and-error-codes-for-samsung-cooktops; samsung.com/us/home-appliances/faq/faq-cooktop",
+   "content": "## Use magnetic cookware\nUse a pan with a magnetic base. Hold a magnet to the bottom of the pan. If the magnet sticks, the pan works on induction.\n## Match the pan to the zone\nUse a pan that fits the cooking zone. Place the pan in the centre of the zone.\n## Restart the cooktop\nTurn the cooktop off with the power button and turn it back on. If the symbol comes back, turn off the circuit breaker for 30 seconds.\n## Contact customer support\nIf the cooktop still does not heat, contact customer support.",
+   "phrasings": [
+    "induction hob won't heat",
+    "cooktop shows u",
+    "pan not detected on the hob",
+    "induction stove beeps and turns off",
+    "cooktop flashes and doesn't heat",
+    "my pan doesn't work on the induction",
+    "hob zone won't turn on",
+    "induction cooktop not heating"
+   ]
+  }
+ ]
+}

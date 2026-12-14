@@ -1,0 +1,102 @@
+{
+ "group": "air_conditioner",
+ "_note": "Written by the FixFlow team in our own words from public Samsung support guidance (see each 'source'). Button names and display codes vary by model; the articles tell the user to check the manual where it matters.",
+ "articles": [
+  {
+   "id": "not-cooling",
+   "title": "Air conditioner does not cool the room",
+   "source": "samsung.com/ae/support/home-appliances/what-to-do-when-my-air-conditioner-is-not-cooling; samsung.com/my/support/home-appliances/what-if-my-air-conditioner-temperature-is-not-cool-enough",
+   "content": "## Check the mode and temperature\nSet the AC to Cool mode. Set a temperature lower than the room temperature.\n## Clean the air filter\nTurn off the AC and open the front panel. Take out the air filter. Clean the filter with a vacuum cleaner or rinse it in water. Let the filter dry in the shade and put it back.\n## Keep the room closed\nClose the doors and windows. Draw the curtains to keep out direct sun.\n## Clear the outdoor unit\nMake sure nothing blocks the air flow around the outdoor unit.\n## Contact customer support\nIf the AC still does not cool, or you see ice on the unit, contact customer support.",
+   "phrasings": [
+    "AC not cooling",
+    "air conditioner blows warm air",
+    "room stays hot with the AC on",
+    "AC is not cold enough",
+    "air con runs but no cool air",
+    "AC cooling is very weak",
+    "air conditioner not cooling properly",
+    "AC fan works but no cooling"
+   ]
+  },
+  {
+   "id": "leaking",
+   "title": "Air conditioner is leaking water",
+   "source": "samsung.com/ae/support/home-appliances/how-to-fix-water-leakage-in-your-samsung-ac-indoor-unit; samsung.com/my/support/home-appliances/what-should-i-do-when-water-drops-fall-from-my-samsung-air-conditioner",
+   "content": "## Switch off the AC\nTurn off the AC and the circuit breaker before you check the unit.\n## Clean the air filter\nTurn off the AC and open the front panel. Take out the air filter. Clean the filter with a vacuum cleaner or rinse it in water. Let the filter dry in the shade and put it back.\n## Check the drain hose\nMake sure the drain hose slopes down and is not bent. Make sure the end of the hose is not under water. Clear dirt from the end of the hose.\n## Contact customer support\nIf water still drips, contact customer support to check the installation.",
+   "phrasings": [
+    "AC dripping water",
+    "water leaking from the indoor unit",
+    "air conditioner leaks inside the room",
+    "water drops falling from the AC",
+    "AC leaking onto the wall",
+    "water coming out of the split AC",
+    "puddle under the air conditioner",
+    "indoor unit drips water"
+   ]
+  },
+  {
+   "id": "wont-start",
+   "title": "Air conditioner does not turn on",
+   "source": "samsung.com/ae/support/home-appliances/how-to-check-the-samsung-ac-with-no-power; timer step NOT YET VERIFIED",
+   "content": "## Check the power\nCheck that the AC is plugged in and the circuit breaker is on.\n## Check the remote batteries\nReplace the batteries in the remote and try again.\n## Check the timer\nMake sure an Off timer is not set on the remote.\n## Restart the air conditioner\nTurn off the circuit breaker for the AC for 1 minute. Turn it back on.\n## Contact customer support\nIf the AC still does not turn on, contact customer support.",
+   "phrasings": [
+    "AC won't turn on",
+    "air conditioner has no power",
+    "AC is dead",
+    "air conditioner won't start",
+    "no lights on the AC",
+    "AC doesn't switch on",
+    "air con not powering up",
+    "AC turns off by itself and won't come back"
+   ]
+  },
+  {
+   "id": "remote",
+   "title": "AC remote does not work",
+   "source": "samsung.com/in/support/home-appliances/when-the-remote-control-is-not-working",
+   "content": "## Reinsert the batteries\nTake out the batteries and wait 30 seconds. Insert them again with the plus and minus ends the right way round. Replace the batteries if the remote still does not work.\n## Aim the remote\nPoint the remote at the receiver on the indoor unit. Move closer and remove anything between the remote and the unit.\n## Check for bright lights\nStrong lights near the unit can block the remote signal. Turn off strong lights near the unit and try again.\n## Contact customer support\nIf the remote still does not work, contact customer support.",
+   "phrasings": [
+    "AC remote not working",
+    "air conditioner ignores the remote",
+    "remote buttons do nothing on the AC",
+    "AC doesn't beep when I press the remote",
+    "can't control the AC with the remote",
+    "remote display works but the AC doesn't respond",
+    "air con remote stopped responding",
+    "AC remote dead"
+   ]
+  },
+  {
+   "id": "smell",
+   "title": "Air conditioner gives off a bad smell",
+   "source": "samsung.com/sg/support/home-appliances/what-to-do-when-samsung-air-conditioner-emits-a-bad-smell",
+   "content": "## Clean the air filter\nTurn off the AC and open the front panel. Take out the air filter. Clean the filter with a vacuum cleaner or rinse it in water. Let the filter dry in the shade and put it back.\n## Dry the inside\nRun the AC in Fan mode for 3 to 4 hours to dry the inside of the unit.\n## Keep the room aired\nOpen the windows for a while to let fresh air in.\n## Contact customer support\nIf the smell continues, contact customer support to clean the unit.",
+   "phrasings": [
+    "AC smells bad",
+    "musty smell from the air conditioner",
+    "air con smells like mould",
+    "bad odour when the AC starts",
+    "AC air smells damp",
+    "stinky air from the AC",
+    "air conditioner smells like a wet sock",
+    "smell of mildew from the AC"
+   ]
+  },
+  {
+   "id": "noise",
+   "title": "Air conditioner makes unusual noises",
+   "source": "samsung.com/ae/support/home-appliances/what-should-i-do-when-the-air-conditioner-is-noisy; samsung.com/ph/support/home-appliances/what-should-i-do-when-the-air-conditioner-is-noisy",
+   "content": "## Know the normal sounds\nClicking when the AC starts or stops is normal. Sounds of flowing water or refrigerant are normal.\n## Clean the air filter\nA blocked filter can make a buzzing sound. Turn off the AC and open the front panel. Take out the air filter. Clean the filter with a vacuum cleaner or rinse it in water. Let the filter dry in the shade and put it back.\n## Check for loose parts\nMake sure the front panel and the filter are fitted firmly. Make sure the outdoor unit stands level and nothing touches it.\n## Contact customer support\nIf you hear constant clicking or a high whistle, turn off the AC and contact customer support.",
+   "phrasings": [
+    "AC is very noisy",
+    "air conditioner rattles",
+    "buzzing sound from the AC",
+    "clicking noise from the air conditioner",
+    "outdoor unit makes a loud noise",
+    "whistling sound from the AC",
+    "AC makes a banging sound",
+    "air con vibrates loudly"
+   ]
+  }
+ ]
+}

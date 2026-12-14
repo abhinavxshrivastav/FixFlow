@@ -126,11 +126,12 @@ def samples():
         for c in json.loads(d5.read_text(encoding="utf-8"))["dev"]:
             if c["lang"] == "hi" or any(w in c["query"] for w in (" nahi ", " hai")):
                 out.append({"id": None, "device": "hindi" if c["lang"] == "hi" else "hinglish", "query": c["query"], "siis_response": None})
-    d7 = Path(__file__).resolve().parents[1] / "eval" / "datasets" / "d7_appliances.json"
-    if d7.exists():                              # fridge / dishwasher / microwave complaints (dev set, English ones)
-        for c in json.loads(d7.read_text(encoding="utf-8"))["dev"]:
-            if c["articles"] and not c.get("lang"):
-                out.append({"id": None, "device": c["device"], "query": c["query"], "siis_response": None})
+    for name in ("d7_appliances.json", "d8_oven_ac.json"):   # fridge, dishwasher, microwave, oven, AC (dev, English)
+        p = Path(__file__).resolve().parents[1] / "eval" / "datasets" / name
+        if p.exists():
+            for c in json.loads(p.read_text(encoding="utf-8"))["dev"]:
+                if c["articles"] and not c.get("lang"):
+                    out.append({"id": None, "device": c["device"], "query": c["query"], "siis_response": None})
     return {"samples": out}
 
 

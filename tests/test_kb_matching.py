@@ -53,3 +53,18 @@ def test_appliance_complaints_get_appliance_symptoms_not_phone_ones():
     assert symptoms_of("Fridge or freezer is not cold enough", "refrigerator")[0][0] == "not_cooling"   # not the phone "freezing"
     assert symptoms_of("food is freezing in the fridge", "refrigerator")[0][0] == "too_cold"
     assert symptoms_of("my phone keeps freezing")[0][0] == "slow"                                   # phones unchanged
+
+
+def test_d8_oven_and_ac_dev_set():
+    """Oven and air conditioner packs (D8 held-out is never used here or tuned on)."""
+    import run_kb_eval as ev
+    s = ev.run(ev.sets()["D8 dev"])["summary_pct"]
+    assert s["device_ok"] == 100 and s["top1"] >= 90 and s["wrong_auto"] == 0, s
+
+
+def test_appliance_question_no_article_covers_asks_first():
+    """A pack's few articles all talk about the same device, so they all score high for a question none of them
+    covers; without a matching problem (symptom) the best one is not used without asking."""
+    top = kb.search("how do I set the clock on my oven", group="oven")[0]
+    assert not top["symptom_match"] and not top["confident"]
+    assert kb.search("my oven won't heat up at all", group="oven")[0]["confident"]

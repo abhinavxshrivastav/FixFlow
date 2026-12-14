@@ -1,0 +1,4174 @@
+{
+ "D6 dev": {
+  "n": 30,
+  "summary_pct": {
+   "top1": 96.3,
+   "top3": 96.3,
+   "auto_ok": 88.9,
+   "wrong_auto": 0.0,
+   "device_ok": 0.0
+  },
+  "rows": [
+   {
+    "query": "when I put my finger on the screen nothing happens",
+    "expected": [
+     "row_21",
+     "row_9",
+     "row_3"
+    ],
+    "got": [
+     "row_21",
+     "row_9",
+     "row_3"
+    ],
+    "score": 0.831,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the display doesn't react when I tap it",
+    "expected": [
+     "row_21",
+     "row_9",
+     "row_3"
+    ],
+    "got": [
+     "row_21",
+     "row_2",
+     "row_20"
+    ],
+    "score": 0.895,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "phone is on, I can hear notifications, but the screen shows nothing",
+    "expected": [
+     "row_2"
+    ],
+    "got": [
+     "row_2",
+     "row_9",
+     "row_20"
+    ],
+    "score": 0.792,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my phone screen stays dark even though it vibrates when someone calls",
+    "expected": [
+     "row_2"
+    ],
+    "got": [
+     "row_2",
+     "row_10",
+     "row_9"
+    ],
+    "score": 0.869,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there are lines and a purple patch spreading on my display after I dropped it",
+    "expected": [
+     "row_14"
+    ],
+    "got": [
+     "row_14",
+     "row_2",
+     "row_20"
+    ],
+    "score": 0.791,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "glass on the front is shattered",
+    "expected": [
+     "row_14"
+    ],
+    "got": [
+     "row_14",
+     "row_9",
+     "row_2"
+    ],
+    "score": 0.889,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "videos I record under shop lights have dark bands rolling across",
+    "expected": [
+     "row_10"
+    ],
+    "got": [
+     "row_10",
+     "row_14",
+     "row_20"
+    ],
+    "score": 0.886,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "turning the phone sideways doesn't switch the picture to landscape",
+    "expected": [
+     "row_20"
+    ],
+    "got": [
+     "row_20",
+     "row_8",
+     "row_10"
+    ],
+    "score": 0.783,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "outlook keeps saying it can't reach the server",
+    "expected": [
+     "row_1"
+    ],
+    "got": [
+     "row_1",
+     "row_5",
+     "row_3"
+    ],
+    "score": 0.851,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I want to show my phone's photos on the big TV",
+    "expected": [
+     "row_8"
+    ],
+    "got": [
+     "row_8",
+     "row_9",
+     "row_7"
+    ],
+    "score": 0.917,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "how do I run two apps side by side",
+    "expected": [
+     "row_7"
+    ],
+    "got": [
+     "row_7",
+     "row_5",
+     "row_8"
+    ],
+    "score": 0.861,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I need to move my private locked folder to my new phone",
+    "expected": [
+     "row_5"
+    ],
+    "got": [
+     "row_5",
+     "row_3",
+     "row_9"
+    ],
+    "score": 0.869,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the TV is completely silent even with the volume all the way up",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:voice-guide",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.857,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the television keeps going darker and then brighter on its own",
+    "expected": [
+     "tv:screen-dims"
+    ],
+    "got": [
+     "tv:screen-dims",
+     "tv:voice-guide",
+     "tv:picture-quality"
+    ],
+    "score": 0.97,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the set-top box is plugged in but the TV says nothing is connected",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:wont-turn-on",
+     "tv:wifi"
+    ],
+    "score": 0.924,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my TV can't find any wireless network",
+    "expected": [
+     "tv:wifi"
+    ],
+    "got": [
+     "tv:wifi",
+     "tv:no-signal",
+     "tv:no-sound"
+    ],
+    "score": 0.933,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "every button I press the TV announces it out loud",
+    "expected": [
+     "tv:voice-guide"
+    ],
+    "got": [
+     "tv:voice-guide",
+     "tv:no-sound",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.832,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the standby light is off and pressing power does nothing",
+    "expected": [
+     "tv:wont-turn-on"
+    ],
+    "got": [
+     "tv:wont-turn-on",
+     "tv:screen-dims",
+     "tv:no-sound"
+    ],
+    "score": 0.865,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "faces on TV look orange and grainy",
+    "expected": [
+     "tv:picture-quality"
+    ],
+    "got": [
+     "tv:picture-quality",
+     "tv:screen-dims",
+     "tv:voice-guide"
+    ],
+    "score": 0.907,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I have to use two remotes because the TV remote won't work my soundbar",
+    "expected": [
+     "tv:hdmi-control"
+    ],
+    "got": [
+     "tv:hdmi-control",
+     "tv:no-sound",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.951,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's a pool of water in the drum when the wash finishes",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:leaking"
+    ],
+    "score": 0.886,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the machine hums but no water flows in at the start",
+    "expected": [
+     "washer:not-filling"
+    ],
+    "got": [
+     "row_21",
+     "row_2",
+     "row_10"
+    ],
+    "score": 0.556,
+    "device_ok": null,
+    "top1": false,
+    "top3": false,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the whole washer walks across the floor during the final stage",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "washer:unbalanced",
+     "washer:door-locked",
+     "washer:leaking"
+    ],
+    "score": 0.758,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "can't get my clothes out, the lid stays shut",
+    "expected": [
+     "washer:door-locked"
+    ],
+    "got": [
+     "washer:door-locked",
+     "washer:unbalanced",
+     "washer:leaking"
+    ],
+    "score": 0.806,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "towels come out smelling musty",
+    "expected": [
+     "washer:bad-smell"
+    ],
+    "got": [
+     "washer:bad-smell",
+     "washer:leaking",
+     "washer:not-draining"
+    ],
+    "score": 0.981,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "water drips out from under the front of the washer",
+    "expected": [
+     "washer:leaking"
+    ],
+    "got": [
+     "washer:leaking",
+     "washer:not-draining",
+     "washer:not-filling"
+    ],
+    "score": 0.869,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I press start on the washer and nothing lights up",
+    "expected": [
+     "washer:wont-start"
+    ],
+    "got": [
+     "washer:wont-start",
+     "washer:door-locked",
+     "washer:not-filling"
+    ],
+    "score": 0.896,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my phone battery drops 30 percent in an hour",
+    "expected": [],
+    "got": [
+     "row_21",
+     "row_2",
+     "row_10"
+    ],
+    "score": 0.631,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "the TV remote's batteries die every week",
+    "expected": [],
+    "got": [
+     "tv:wont-turn-on",
+     "tv:hdmi-control",
+     "tv:screen-dims"
+    ],
+    "score": 0.696,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washer leaves white powder marks on dark clothes",
+    "expected": [],
+    "got": [
+     "washer:not-draining",
+     "washer:bad-smell",
+     "washer:leaking"
+    ],
+    "score": 0.745,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D6 heldout": {
+  "n": 30,
+  "summary_pct": {
+   "top1": 92.9,
+   "top3": 92.9,
+   "auto_ok": 85.7,
+   "wrong_auto": 0.0,
+   "device_ok": 0.0
+  },
+  "rows": [
+   {
+    "query": "screen ignores my fingers completely",
+    "expected": [
+     "row_21",
+     "row_9",
+     "row_3"
+    ],
+    "got": [
+     "row_21",
+     "row_9",
+     "row_2"
+    ],
+    "score": 0.89,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "touches register in the wrong place on my tablet",
+    "expected": [
+     "row_21"
+    ],
+    "got": [
+     "row_21",
+     "row_20",
+     "row_3"
+    ],
+    "score": 0.712,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "I can't unlock my phone because the touch is dead but I can see the lock screen",
+    "expected": [
+     "row_9",
+     "row_3",
+     "row_21"
+    ],
+    "got": [
+     "row_9",
+     "row_3",
+     "row_2"
+    ],
+    "score": 0.86,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my tablet looks switched off but the charging light is on",
+    "expected": [
+     "row_2"
+    ],
+    "got": [
+     "row_2",
+     "row_20",
+     "row_3"
+    ],
+    "score": 0.767,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I see nothing on the display but I can hear the keyboard sounds",
+    "expected": [
+     "row_2"
+    ],
+    "got": [
+     "row_2",
+     "row_9",
+     "row_3"
+    ],
+    "score": 0.774,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's a black blot that keeps growing on my screen",
+    "expected": [
+     "row_14"
+    ],
+    "got": [
+     "row_14",
+     "row_2",
+     "row_10"
+    ],
+    "score": 0.888,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the top corner of my phone's glass is chipped and spiderwebbed",
+    "expected": [
+     "row_14"
+    ],
+    "got": [
+     "row_14",
+     "row_2",
+     "row_3"
+    ],
+    "score": 0.766,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "filming indoors gives me flashing stripes in the video",
+    "expected": [
+     "row_10"
+    ],
+    "got": [
+     "row_10",
+     "row_20",
+     "row_14"
+    ],
+    "score": 0.899,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "auto rotate isn't working anymore",
+    "expected": [
+     "row_20"
+    ],
+    "got": [
+     "row_20",
+     "row_21",
+     "row_7"
+    ],
+    "score": 0.983,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I'm not getting new mail, it says connection to server failed",
+    "expected": [
+     "row_1"
+    ],
+    "got": [
+     "row_1",
+     "row_3",
+     "row_5"
+    ],
+    "score": 0.807,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "can I cast my phone to the television",
+    "expected": [
+     "row_8"
+    ],
+    "got": [
+     "row_8",
+     "row_5",
+     "row_3"
+    ],
+    "score": 0.857,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I want to watch a video in a small floating window while I chat",
+    "expected": [
+     "row_7"
+    ],
+    "got": [
+     "row_7",
+     "row_8",
+     "row_10"
+    ],
+    "score": 0.744,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "how do I copy everything including my hidden folder to the new device",
+    "expected": [
+     "row_5"
+    ],
+    "got": [
+     "row_5",
+     "row_3",
+     "row_9"
+    ],
+    "score": 0.777,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "only the picture works on my TV, no audio at all",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:picture-quality",
+     "tv:no-signal"
+    ],
+    "score": 0.961,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the brightness on my television changes by itself in the evening",
+    "expected": [
+     "tv:screen-dims"
+    ],
+    "got": [
+     "tv:screen-dims",
+     "tv:picture-quality",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.933,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my game console shows up as no input on the TV",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:wont-turn-on",
+     "tv:no-sound"
+    ],
+    "score": 0.963,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the TV says it isn't connected to the internet but the router is fine",
+    "expected": [
+     "tv:wifi"
+    ],
+    "got": [
+     "tv:wifi",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.85,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "a robot voice on my TV describes everything I select",
+    "expected": [
+     "tv:voice-guide"
+    ],
+    "got": [
+     "tv:voice-guide",
+     "tv:no-sound",
+     "tv:hdmi-control"
+    ],
+    "score": 0.929,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the television is dead, won't power up at all",
+    "expected": [
+     "tv:wont-turn-on"
+    ],
+    "got": [
+     "tv:wont-turn-on",
+     "tv:no-signal",
+     "tv:wifi"
+    ],
+    "score": 0.918,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the image looks fuzzy and soft on my big TV",
+    "expected": [
+     "tv:picture-quality"
+    ],
+    "got": [
+     "tv:picture-quality",
+     "tv:screen-dims",
+     "tv:voice-guide"
+    ],
+    "score": 0.825,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the remote can't control the blu-ray player connected over HDMI",
+    "expected": [
+     "tv:hdmi-control"
+    ],
+    "got": [
+     "row_8",
+     "row_20",
+     "row_10"
+    ],
+    "score": 0.659,
+    "device_ok": null,
+    "top1": false,
+    "top3": false,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "water won't pump out of my washing machine",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:wont-start"
+    ],
+    "score": 0.898,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washer stops at the start with a 4E error and stays dry",
+    "expected": [
+     "washer:not-filling"
+    ],
+    "got": [
+     "washer:not-filling",
+     "washer:unbalanced",
+     "washer:not-draining"
+    ],
+    "score": 1.061,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "loud banging during the spin and it stops halfway",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "row_10",
+     "row_20",
+     "row_14"
+    ],
+    "score": 0.632,
+    "device_ok": null,
+    "top1": false,
+    "top3": false,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washing machine door is stuck closed after the cycle",
+    "expected": [
+     "washer:door-locked"
+    ],
+    "got": [
+     "washer:door-locked",
+     "washer:unbalanced",
+     "washer:wont-start"
+    ],
+    "score": 0.935,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's a bad smell coming from my washing machine",
+    "expected": [
+     "washer:bad-smell"
+    ],
+    "got": [
+     "washer:bad-smell",
+     "washer:leaking",
+     "washer:not-filling"
+    ],
+    "score": 0.994,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I found water on the laundry room floor after a wash",
+    "expected": [
+     "washer:leaking"
+    ],
+    "got": [
+     "washer:leaking",
+     "washer:not-draining",
+     "washer:not-filling"
+    ],
+    "score": 0.864,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washing machine control panel is completely dead",
+    "expected": [
+     "washer:wont-start"
+    ],
+    "got": [
+     "washer:wont-start",
+     "washer:not-filling",
+     "washer:door-locked"
+    ],
+    "score": 0.91,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my phone gets warm while charging",
+    "expected": [],
+    "got": [
+     "row_2",
+     "row_21",
+     "row_3"
+    ],
+    "score": 0.682,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washing machine is too slow, a cycle takes three hours",
+    "expected": [],
+    "got": [
+     "washer:not-filling",
+     "washer:unbalanced",
+     "washer:leaking"
+    ],
+    "score": 0.727,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D4 dev+heldout": {
+  "n": 33,
+  "summary_pct": {
+   "top1": 100.0,
+   "top3": 100.0,
+   "auto_ok": 93.9,
+   "wrong_auto": 0.0,
+   "device_ok": 0.0
+  },
+  "rows": [
+   {
+    "query": "my TV has no sound but the picture is fine",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:picture-quality",
+     "tv:no-signal"
+    ],
+    "score": 0.943,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the TV screen keeps getting darker by itself",
+    "expected": [
+     "tv:screen-dims"
+    ],
+    "got": [
+     "tv:screen-dims",
+     "tv:voice-guide",
+     "tv:picture-quality"
+    ],
+    "score": 0.993,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "TV says no signal when I turn on my PS5",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:wont-turn-on",
+     "tv:no-sound"
+    ],
+    "score": 0.921,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "can't control my soundbar with the TV remote",
+    "expected": [
+     "tv:hdmi-control"
+    ],
+    "got": [
+     "tv:hdmi-control",
+     "tv:no-sound",
+     "tv:wont-turn-on"
+    ],
+    "score": 1.03,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my smart TV won't connect to wifi",
+    "expected": [
+     "tv:wifi"
+    ],
+    "got": [
+     "tv:wifi",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.987,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "TV keeps talking and describing everything on screen",
+    "expected": [
+     "tv:voice-guide"
+    ],
+    "got": [
+     "tv:voice-guide",
+     "tv:no-sound",
+     "tv:screen-dims"
+    ],
+    "score": 0.945,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my tv won't turn on, the red light is off",
+    "expected": [
+     "tv:wont-turn-on"
+    ],
+    "got": [
+     "tv:wont-turn-on",
+     "tv:hdmi-control",
+     "tv:no-signal"
+    ],
+    "score": 0.964,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the picture on my TV looks washed out",
+    "expected": [
+     "tv:picture-quality"
+    ],
+    "got": [
+     "tv:picture-quality",
+     "tv:screen-dims",
+     "tv:no-sound"
+    ],
+    "score": 1.006,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my washing machine won't drain, water stays in the drum",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:leaking"
+    ],
+    "score": 0.954,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washer shows 4C and won't fill",
+    "expected": [
+     "washer:not-filling"
+    ],
+    "got": [
+     "washer:not-filling",
+     "washer:not-draining",
+     "washer:door-locked"
+    ],
+    "score": 1.095,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washer showing error code UE",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "washer:unbalanced",
+     "washer:not-draining",
+     "washer:not-filling"
+    ],
+    "score": 1.089,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my washer says dC",
+    "expected": [
+     "washer:door-locked"
+    ],
+    "got": [
+     "washer:door-locked",
+     "washer:bad-smell",
+     "washer:not-filling"
+    ],
+    "score": 0.93,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my washing machine is shaking violently during spin",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "washer:unbalanced",
+     "washer:wont-start",
+     "washer:bad-smell"
+    ],
+    "score": 1.002,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washer door is locked and won't open after the wash",
+    "expected": [
+     "washer:door-locked"
+    ],
+    "got": [
+     "washer:door-locked",
+     "washer:leaking",
+     "washer:wont-start"
+    ],
+    "score": 0.983,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my washer smells musty",
+    "expected": [
+     "washer:bad-smell"
+    ],
+    "got": [
+     "washer:bad-smell",
+     "washer:leaking",
+     "washer:unbalanced"
+    ],
+    "score": 0.951,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "water leaking under my washing machine",
+    "expected": [
+     "washer:leaking"
+    ],
+    "got": [
+     "washer:leaking",
+     "washer:not-filling",
+     "washer:not-draining"
+    ],
+    "score": 0.988,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washing machine won't start when I press the button",
+    "expected": [
+     "washer:wont-start"
+    ],
+    "got": [
+     "washer:wont-start",
+     "washer:door-locked",
+     "washer:not-filling"
+    ],
+    "score": 1.016,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "sound stopped working on my Samsung QLED",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:hdmi-control",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.778,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "why does my television go dim during dark movie scenes",
+    "expected": [
+     "tv:screen-dims"
+    ],
+    "got": [
+     "tv:screen-dims",
+     "tv:picture-quality",
+     "tv:no-sound"
+    ],
+    "score": 0.944,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my xbox is plugged in but the tv shows nothing from HDMI 2",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:no-sound",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.911,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the TV remote won't turn my sound bar on or off anymore",
+    "expected": [
+     "tv:hdmi-control"
+    ],
+    "got": [
+     "tv:hdmi-control",
+     "tv:wont-turn-on",
+     "tv:no-sound"
+    ],
+    "score": 0.953,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "netflix says no internet connection on the TV but my phone works fine",
+    "expected": [
+     "tv:wifi"
+    ],
+    "got": [
+     "tv:wifi",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.916,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "a voice on my television announces every button I press",
+    "expected": [
+     "tv:voice-guide"
+    ],
+    "got": [
+     "tv:voice-guide",
+     "tv:wont-turn-on",
+     "tv:no-sound"
+    ],
+    "score": 0.839,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "pressing power on the remote does nothing, the TV stays black",
+    "expected": [
+     "tv:wont-turn-on"
+    ],
+    "got": [
+     "tv:wont-turn-on",
+     "tv:hdmi-control",
+     "tv:no-sound"
+    ],
+    "score": 0.877,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "colours on my TV look weird and too green",
+    "expected": [
+     "tv:picture-quality"
+    ],
+    "got": [
+     "tv:picture-quality",
+     "tv:screen-dims",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.985,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "clothes come out soaking wet and there is water left in the washer",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:leaking",
+     "washer:unbalanced"
+    ],
+    "score": 0.95,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my front loader displays 5E",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:unbalanced"
+    ],
+    "score": 0.904,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "no water is coming into my washing machine",
+    "expected": [
+     "washer:not-filling"
+    ],
+    "got": [
+     "washer:not-filling",
+     "washer:leaking",
+     "washer:not-draining"
+    ],
+    "score": 0.916,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washer walks across the floor and bangs when spinning",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "washer:unbalanced",
+     "washer:door-locked",
+     "washer:leaking"
+    ],
+    "score": 0.919,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "can't open the washing machine door, it's stuck shut",
+    "expected": [
+     "washer:door-locked"
+    ],
+    "got": [
+     "washer:door-locked",
+     "washer:wont-start",
+     "washer:leaking"
+    ],
+    "score": 0.994,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my laundry smells bad after washing and there's black mould on the rubber",
+    "expected": [
+     "washer:bad-smell"
+    ],
+    "got": [
+     "washer:bad-smell",
+     "washer:leaking",
+     "washer:not-draining"
+    ],
+    "score": 0.953,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there is a puddle in front of the washer after every load",
+    "expected": [
+     "washer:leaking"
+    ],
+    "got": [
+     "washer:leaking",
+     "washer:not-draining",
+     "washer:not-filling"
+    ],
+    "score": 0.931,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washing machine is completely dead, no lights on the panel",
+    "expected": [
+     "washer:wont-start"
+    ],
+    "got": [
+     "washer:wont-start",
+     "washer:not-filling",
+     "washer:not-draining"
+    ],
+    "score": 0.929,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D4c heldout": {
+  "n": 6,
+  "summary_pct": {
+   "top1": 83.3,
+   "top3": 100.0,
+   "auto_ok": 66.7,
+   "wrong_auto": 0.0,
+   "device_ok": 0.0
+  },
+  "rows": [
+   {
+    "query": "the spin cycle makes a horrible grinding noise",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "washer:unbalanced",
+     "washer:wont-start",
+     "washer:not-draining"
+    ],
+    "score": 0.906,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my clothes are still full of water when the program ends",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:unbalanced",
+     "washer:leaking"
+    ],
+    "score": 0.699,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the drum won't turn at all",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "washer:unbalanced",
+     "washer:not-filling",
+     "washer:not-draining"
+    ],
+    "score": 0.918,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "channels keep disappearing and the antenna scan finds nothing",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:wifi",
+     "tv:no-sound"
+    ],
+    "score": 0.838,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my PS5 picture is fine on the monitor but the television shows no signal",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:picture-quality",
+     "tv:no-sound"
+    ],
+    "score": 0.887,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "youtube won't load on the TV even though my laptop works fine",
+    "expected": [
+     "tv:wifi"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:wifi",
+     "tv:no-sound"
+    ],
+    "score": 0.757,
+    "device_ok": null,
+    "top1": false,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D5 dev": {
+  "n": 22,
+  "summary_pct": {
+   "top1": 100.0,
+   "top3": 100.0,
+   "auto_ok": 95.2,
+   "wrong_auto": 0.0,
+   "device_ok": 0.0
+  },
+  "rows": [
+   {
+    "query": "TV mein awaaz nahi aa rahi",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 1.0,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "टीवी में आवाज़ नहीं आ रही",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 1.0,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "TV ki screen apne aap dim ho jaati hai",
+    "expected": [
+     "tv:screen-dims"
+    ],
+    "got": [
+     "tv:screen-dims",
+     "tv:wont-turn-on",
+     "tv:picture-quality"
+    ],
+    "score": 0.993,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "टीवी पर नो सिग्नल लिखा आ रहा है",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:no-sound",
+     "tv:wifi"
+    ],
+    "score": 1.021,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "TV wifi se connect nahi ho raha",
+    "expected": [
+     "tv:wifi"
+    ],
+    "got": [
+     "tv:wifi",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 1.03,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "टीवी चालू नहीं हो रहा",
+    "expected": [
+     "tv:wont-turn-on"
+    ],
+    "got": [
+     "tv:wont-turn-on",
+     "tv:wifi",
+     "tv:hdmi-control"
+    ],
+    "score": 1.055,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "TV har cheez bol bol ke padhta hai",
+    "expected": [
+     "tv:voice-guide"
+    ],
+    "got": [
+     "tv:voice-guide",
+     "tv:no-sound",
+     "tv:screen-dims"
+    ],
+    "score": 0.915,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washing machine se paani nahi nikal raha, 5E error aa raha hai",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:unbalanced"
+    ],
+    "score": 1.135,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "वॉशिंग मशीन से पानी नहीं निकल रहा",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:leaking"
+    ],
+    "score": 1.032,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washing machine ka darwaza nahi khul raha",
+    "expected": [
+     "washer:door-locked"
+    ],
+    "got": [
+     "washer:door-locked",
+     "washer:wont-start",
+     "washer:not-filling"
+    ],
+    "score": 1.04,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "वाशिंग मशीन में पानी नहीं भर रहा",
+    "expected": [
+     "washer:not-filling"
+    ],
+    "got": [
+     "washer:not-filling",
+     "washer:not-draining",
+     "washer:leaking"
+    ],
+    "score": 1.048,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "kapde dhone ke baad machine se badbu aati hai",
+    "expected": [
+     "washer:bad-smell"
+    ],
+    "got": [
+     "washer:bad-smell",
+     "washer:leaking",
+     "washer:unbalanced"
+    ],
+    "score": 0.989,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washing machine bahut hilti hai aur awaaz karti hai",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "washer:unbalanced",
+     "washer:leaking",
+     "washer:wont-start"
+    ],
+    "score": 0.96,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "वॉशिंग मशीन के नीचे से पानी लीक हो रहा है",
+    "expected": [
+     "washer:leaking"
+    ],
+    "got": [
+     "washer:leaking",
+     "washer:not-draining",
+     "washer:not-filling"
+    ],
+    "score": 0.978,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "phone ka screen ekdum black ho gaya hai, kuch dikh nahi raha",
+    "expected": [
+     "row_2"
+    ],
+    "got": [
+     "row_2",
+     "row_14",
+     "row_9"
+    ],
+    "score": 0.942,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "फोन की स्क्रीन काली हो गई है",
+    "expected": [
+     "row_2"
+    ],
+    "got": [
+     "row_2",
+     "row_14",
+     "row_3"
+    ],
+    "score": 0.969,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "screen pe touch kaam nahi kar raha",
+    "expected": [
+     "row_21"
+    ],
+    "got": [
+     "row_21",
+     "row_9",
+     "row_3"
+    ],
+    "score": 0.933,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "फोन घुमाने पर स्क्रीन नहीं घूमती",
+    "expected": [
+     "row_20"
+    ],
+    "got": [
+     "row_20",
+     "row_2",
+     "row_21"
+    ],
+    "score": 0.955,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "camera kholte hi screen flicker karti hai",
+    "expected": [
+     "row_10"
+    ],
+    "got": [
+     "row_10",
+     "row_21",
+     "row_14"
+    ],
+    "score": 0.995,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "mera phone ka screen toot gaya hai",
+    "expected": [
+     "row_14"
+    ],
+    "got": [
+     "row_14",
+     "row_9",
+     "row_2"
+    ],
+    "score": 0.969,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "mere phone ki battery bahut jaldi khatam ho jaati hai",
+    "expected": [],
+    "got": [
+     "row_21",
+     "row_10",
+     "row_2"
+    ],
+    "score": 0.633,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "my TV has no sound",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 1.001,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D5 heldout": {
+  "n": 20,
+  "summary_pct": {
+   "top1": 88.9,
+   "top3": 88.9,
+   "auto_ok": 88.9,
+   "wrong_auto": 5.0,
+   "device_ok": 0.0
+  },
+  "rows": [
+   {
+    "query": "TV ka sound bahut dheema hai",
+    "expected": [
+     "tv:no-sound"
+    ],
+    "got": [
+     "tv:no-sound",
+     "tv:picture-quality",
+     "tv:no-signal"
+    ],
+    "score": 0.914,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "टीवी की रोशनी अपने आप कम ज़्यादा होती रहती है",
+    "expected": [
+     "tv:screen-dims"
+    ],
+    "got": [
+     "tv:screen-dims",
+     "tv:wont-turn-on",
+     "tv:picture-quality"
+    ],
+    "score": 0.98,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "HDMI lagane par bhi TV kuch nahi dikhata",
+    "expected": [
+     "tv:no-signal"
+    ],
+    "got": [
+     "tv:no-signal",
+     "tv:no-sound",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.943,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "टीवी इंटरनेट से नहीं जुड़ रहा",
+    "expected": [
+     "tv:wifi"
+    ],
+    "got": [
+     "tv:wifi",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.923,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "TV ki picture dhundhli dikh rahi hai",
+    "expected": [
+     "tv:picture-quality"
+    ],
+    "got": [
+     "tv:picture-quality",
+     "tv:screen-dims",
+     "tv:no-sound"
+    ],
+    "score": 1.038,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "TV ka remote set top box ko control nahi karta",
+    "expected": [
+     "tv:hdmi-control"
+    ],
+    "got": [
+     "tv:hdmi-control",
+     "tv:no-signal",
+     "tv:wont-turn-on"
+    ],
+    "score": 0.951,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "मशीन में कपड़े धोने के बाद भी पानी भरा रहता है",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:unbalanced"
+    ],
+    "score": 0.96,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "washing machine start hi nahi ho rahi, button dabane par kuch nahi hota",
+    "expected": [
+     "washer:wont-start"
+    ],
+    "got": [
+     "washer:wont-start",
+     "washer:door-locked",
+     "washer:not-filling"
+    ],
+    "score": 1.047,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "वॉशिंग मशीन का ढक्कन लॉक हो गया है, खुल नहीं रहा",
+    "expected": [
+     "washer:door-locked"
+    ],
+    "got": [
+     "washer:door-locked",
+     "washer:wont-start",
+     "washer:leaking"
+    ],
+    "score": 1.026,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "machine mein 4C error aa raha hai",
+    "expected": [
+     "washer:not-filling"
+    ],
+    "got": [
+     "row_1",
+     "row_2",
+     "row_7"
+    ],
+    "score": 0.546,
+    "device_ok": null,
+    "top1": false,
+    "top3": false,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "washing machine ke rubber pe kaali fungus lag gayi hai",
+    "expected": [
+     "washer:bad-smell"
+    ],
+    "got": [
+     "washer:bad-smell",
+     "washer:leaking",
+     "washer:not-draining"
+    ],
+    "score": 0.884,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "spin ke time machine kaafi jor se hilti hai",
+    "expected": [
+     "washer:unbalanced"
+    ],
+    "got": [
+     "row_10",
+     "row_20",
+     "row_3"
+    ],
+    "score": 0.609,
+    "device_ok": null,
+    "top1": false,
+    "top3": false,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "मेरे फोन की स्क्रीन पूरी तरह काली है",
+    "expected": [
+     "row_2"
+    ],
+    "got": [
+     "row_2",
+     "row_14",
+     "row_3"
+    ],
+    "score": 0.93,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "phone ki screen touch karne par respond nahi karti",
+    "expected": [
+     "row_21"
+    ],
+    "got": [
+     "row_21",
+     "row_9",
+     "row_3"
+    ],
+    "score": 0.935,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "phone tedha karne par bhi screen rotate nahi hoti",
+    "expected": [
+     "row_20"
+    ],
+    "got": [
+     "row_20",
+     "row_2",
+     "row_21"
+    ],
+    "score": 0.955,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "फोन की स्क्रीन टूट गई है",
+    "expected": [
+     "row_14"
+    ],
+    "got": [
+     "row_14",
+     "row_9",
+     "row_2"
+    ],
+    "score": 0.969,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "फ्रिज ठंडा नहीं कर रहा",
+    "expected": [],
+    "got": [
+     "refrigerator:not-cooling",
+     "refrigerator:too-cold",
+     "refrigerator:ice-maker"
+    ],
+    "score": 0.984,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": true
+   },
+   {
+    "query": "phone bahut garam ho jaata hai",
+    "expected": [],
+    "got": [
+     "row_21",
+     "row_2",
+     "row_3"
+    ],
+    "score": 0.681,
+    "device_ok": null,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "the washing machine won't drain",
+    "expected": [
+     "washer:not-draining"
+    ],
+    "got": [
+     "washer:not-draining",
+     "washer:not-filling",
+     "washer:wont-start"
+    ],
+    "score": 1.018,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my phone screen is cracked",
+    "expected": [
+     "row_14"
+    ],
+    "got": [
+     "row_14",
+     "row_9",
+     "row_20"
+    ],
+    "score": 0.961,
+    "device_ok": null,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D7 dev": {
+  "n": 29,
+  "summary_pct": {
+   "top1": 100.0,
+   "top3": 100.0,
+   "auto_ok": 92.3,
+   "wrong_auto": 0.0,
+   "device_ok": 100.0
+  },
+  "rows": [
+   {
+    "query": "my fridge isn't keeping things cold",
+    "expected": [
+     "refrigerator:not-cooling"
+    ],
+    "got": [
+     "refrigerator:not-cooling",
+     "refrigerator:too-cold",
+     "refrigerator:ice-maker"
+    ],
+    "score": 0.88,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the freezer is running but the ice cream is melting",
+    "expected": [
+     "refrigerator:not-cooling"
+    ],
+    "got": [
+     "refrigerator:not-cooling",
+     "refrigerator:frost",
+     "refrigerator:leaking"
+    ],
+    "score": 0.836,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the fridge display shows OF and nothing is cold",
+    "expected": [
+     "refrigerator:not-cooling"
+    ],
+    "got": [
+     "refrigerator:not-cooling",
+     "refrigerator:too-cold",
+     "refrigerator:frost"
+    ],
+    "score": 0.824,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "vegetables are freezing solid in the fridge section",
+    "expected": [
+     "refrigerator:too-cold"
+    ],
+    "got": [
+     "refrigerator:too-cold",
+     "refrigerator:not-cooling",
+     "refrigerator:frost"
+    ],
+    "score": 0.965,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my refrigerator makes a loud clicking and buzzing noise",
+    "expected": [
+     "refrigerator:noise"
+    ],
+    "got": [
+     "refrigerator:noise",
+     "refrigerator:door",
+     "refrigerator:smell"
+    ],
+    "score": 0.991,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's water pooling under the crisper drawers in my fridge",
+    "expected": [
+     "refrigerator:leaking"
+    ],
+    "got": [
+     "refrigerator:leaking",
+     "refrigerator:not-cooling",
+     "refrigerator:too-cold"
+    ],
+    "score": 0.808,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the ice maker in my fridge stopped making ice",
+    "expected": [
+     "refrigerator:ice-maker"
+    ],
+    "got": [
+     "refrigerator:ice-maker",
+     "refrigerator:not-cooling",
+     "refrigerator:frost"
+    ],
+    "score": 0.974,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "thick ice is building up on the back wall of the freezer",
+    "expected": [
+     "refrigerator:frost"
+    ],
+    "got": [
+     "refrigerator:frost",
+     "refrigerator:not-cooling",
+     "refrigerator:noise"
+    ],
+    "score": 0.968,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the fridge door alarm keeps beeping",
+    "expected": [
+     "refrigerator:door"
+    ],
+    "got": [
+     "refrigerator:door",
+     "refrigerator:noise",
+     "refrigerator:too-cold"
+    ],
+    "score": 0.911,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my fridge smells awful even after throwing out old food",
+    "expected": [
+     "refrigerator:smell"
+    ],
+    "got": [
+     "refrigerator:smell",
+     "refrigerator:not-cooling",
+     "refrigerator:noise"
+    ],
+    "score": 0.961,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "dishwasher leaves food stuck on the plates",
+    "expected": [
+     "dishwasher:not-cleaning"
+    ],
+    "got": [
+     "dishwasher:not-cleaning",
+     "dishwasher:not-drying",
+     "dishwasher:not-draining"
+    ],
+    "score": 0.898,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "glasses come out of the dishwasher cloudy with white spots",
+    "expected": [
+     "dishwasher:not-cleaning"
+    ],
+    "got": [
+     "dishwasher:not-cleaning",
+     "dishwasher:leaking",
+     "dishwasher:not-draining"
+    ],
+    "score": 0.906,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "plastic containers are still wet when the dishwasher finishes",
+    "expected": [
+     "dishwasher:not-drying"
+    ],
+    "got": [
+     "dishwasher:not-drying",
+     "dishwasher:not-draining",
+     "dishwasher:not-filling"
+    ],
+    "score": 0.963,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's dirty water sitting at the bottom of my dishwasher",
+    "expected": [
+     "dishwasher:not-draining"
+    ],
+    "got": [
+     "dishwasher:not-draining",
+     "dishwasher:not-cleaning",
+     "dishwasher:leaking"
+    ],
+    "score": 0.937,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "dishwasher shows 4C and doesn't fill",
+    "expected": [
+     "dishwasher:not-filling"
+    ],
+    "got": [
+     "dishwasher:not-filling",
+     "dishwasher:not-draining",
+     "dishwasher:leaking"
+    ],
+    "score": 1.12,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "water is leaking from the front of the dishwasher onto the floor",
+    "expected": [
+     "dishwasher:leaking"
+    ],
+    "got": [
+     "dishwasher:leaking",
+     "dishwasher:not-draining",
+     "dishwasher:not-drying"
+    ],
+    "score": 0.944,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the dishwasher won't start when I press start",
+    "expected": [
+     "dishwasher:wont-start"
+    ],
+    "got": [
+     "dishwasher:wont-start",
+     "dishwasher:not-filling",
+     "dishwasher:not-draining"
+    ],
+    "score": 1.019,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my dishwasher stinks",
+    "expected": [
+     "dishwasher:smell"
+    ],
+    "got": [
+     "dishwasher:smell",
+     "dishwasher:leaking",
+     "dishwasher:wont-start"
+    ],
+    "score": 0.986,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the microwave runs but the food stays cold",
+    "expected": [
+     "microwave:not-heating"
+    ],
+    "got": [
+     "microwave:not-heating",
+     "microwave:uneven-heating",
+     "microwave:wont-start"
+    ],
+    "score": 0.98,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "frozen food comes out of the microwave hot on the edges and icy in the middle",
+    "expected": [
+     "microwave:uneven-heating"
+    ],
+    "got": [
+     "microwave:uneven-heating",
+     "microwave:not-heating",
+     "microwave:sparks"
+    ],
+    "score": 0.903,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the glass plate in my microwave doesn't rotate",
+    "expected": [
+     "microwave:turntable"
+    ],
+    "got": [
+     "microwave:turntable",
+     "microwave:not-heating",
+     "microwave:wont-start"
+    ],
+    "score": 0.844,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I saw sparks inside the microwave",
+    "expected": [
+     "microwave:sparks"
+    ],
+    "got": [
+     "microwave:sparks",
+     "microwave:not-heating",
+     "microwave:wont-start"
+    ],
+    "score": 0.964,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the microwave buttons beep but it won't start",
+    "expected": [
+     "microwave:wont-start"
+    ],
+    "got": [
+     "microwave:wont-start",
+     "microwave:not-heating",
+     "microwave:turntable"
+    ],
+    "score": 0.984,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "fridge mein se paani tapak raha hai",
+    "expected": [
+     "refrigerator:leaking"
+    ],
+    "got": [
+     "refrigerator:leaking",
+     "refrigerator:smell",
+     "refrigerator:noise"
+    ],
+    "score": 1.026,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "डिशवॉशर में बर्तन साफ़ नहीं होते",
+    "expected": [
+     "dishwasher:not-cleaning"
+    ],
+    "got": [
+     "dishwasher:not-cleaning",
+     "dishwasher:not-drying",
+     "dishwasher:not-filling"
+    ],
+    "score": 0.949,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "microwave khana garam nahi kar raha",
+    "expected": [
+     "microwave:not-heating"
+    ],
+    "got": [
+     "microwave:not-heating",
+     "microwave:uneven-heating",
+     "microwave:wont-start"
+    ],
+    "score": 1.008,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "how do I change the water filter in my fridge",
+    "expected": [],
+    "got": [
+     "refrigerator:leaking",
+     "refrigerator:not-cooling",
+     "refrigerator:smell"
+    ],
+    "score": 0.767,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "my microwave's clock shows the wrong time",
+    "expected": [],
+    "got": [
+     "microwave:wont-start",
+     "microwave:not-heating",
+     "microwave:uneven-heating"
+    ],
+    "score": 0.731,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "the dishwasher's cutlery basket is broken",
+    "expected": [],
+    "got": [
+     "dishwasher:wont-start",
+     "dishwasher:not-cleaning",
+     "dishwasher:leaking"
+    ],
+    "score": 0.743,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D7 heldout": {
+  "n": 27,
+  "summary_pct": {
+   "top1": 83.3,
+   "top3": 95.8,
+   "auto_ok": 70.8,
+   "wrong_auto": 3.7,
+   "device_ok": 96.3
+  },
+  "rows": [
+   {
+    "query": "nothing in my refrigerator is cold anymore but the light works",
+    "expected": [
+     "refrigerator:not-cooling"
+    ],
+    "got": [
+     "refrigerator:not-cooling",
+     "refrigerator:ice-maker",
+     "refrigerator:too-cold"
+    ],
+    "score": 0.817,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "frozen peas have gone soft in the freezer",
+    "expected": [
+     "refrigerator:not-cooling"
+    ],
+    "got": [
+     "refrigerator:not-cooling",
+     "refrigerator:too-cold",
+     "refrigerator:frost"
+    ],
+    "score": 0.831,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "milk and eggs in the fridge keep turning to ice",
+    "expected": [
+     "refrigerator:too-cold"
+    ],
+    "got": [
+     "refrigerator:too-cold",
+     "refrigerator:frost",
+     "refrigerator:ice-maker"
+    ],
+    "score": 0.904,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's a gurgling and rattling sound from my fridge at night",
+    "expected": [
+     "refrigerator:noise"
+    ],
+    "got": [
+     "refrigerator:noise",
+     "refrigerator:door",
+     "refrigerator:not-cooling"
+    ],
+    "score": 0.951,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "a puddle forms in front of my refrigerator every morning",
+    "expected": [
+     "refrigerator:leaking"
+    ],
+    "got": [
+     "refrigerator:leaking",
+     "refrigerator:too-cold",
+     "refrigerator:smell"
+    ],
+    "score": 0.937,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "no ice is coming out of the dispenser",
+    "expected": [
+     "refrigerator:ice-maker"
+    ],
+    "got": [
+     "row_2",
+     "row_21",
+     "row_14"
+    ],
+    "score": 0.614,
+    "device_ok": false,
+    "top1": false,
+    "top3": false,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "frost is covering everything in my freezer",
+    "expected": [
+     "refrigerator:frost"
+    ],
+    "got": [
+     "refrigerator:frost",
+     "refrigerator:not-cooling",
+     "refrigerator:too-cold"
+    ],
+    "score": 0.948,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the refrigerator door won't close properly",
+    "expected": [
+     "refrigerator:door"
+    ],
+    "got": [
+     "refrigerator:door",
+     "refrigerator:noise",
+     "refrigerator:too-cold"
+    ],
+    "score": 0.981,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "a bad odour comes out when I open the fridge",
+    "expected": [
+     "refrigerator:smell"
+    ],
+    "got": [
+     "refrigerator:smell",
+     "refrigerator:noise",
+     "refrigerator:leaking"
+    ],
+    "score": 0.985,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's grease and bits of food left on the dishes after the wash",
+    "expected": [
+     "dishwasher:not-cleaning"
+    ],
+    "got": [
+     "dishwasher:not-cleaning",
+     "dishwasher:not-drying",
+     "dishwasher:not-draining"
+    ],
+    "score": 0.854,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the dishes are dripping wet at the end of the dishwasher cycle",
+    "expected": [
+     "dishwasher:not-drying"
+    ],
+    "got": [
+     "dishwasher:leaking",
+     "dishwasher:not-drying",
+     "dishwasher:not-draining"
+    ],
+    "score": 0.894,
+    "device_ok": true,
+    "top1": false,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": true
+   },
+   {
+    "query": "my dishwasher won't drain the water out",
+    "expected": [
+     "dishwasher:not-draining"
+    ],
+    "got": [
+     "dishwasher:not-draining",
+     "dishwasher:not-filling",
+     "dishwasher:not-drying"
+    ],
+    "score": 1.009,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "no water goes into the dishwasher when it starts",
+    "expected": [
+     "dishwasher:not-filling"
+    ],
+    "got": [
+     "dishwasher:not-filling",
+     "dishwasher:wont-start",
+     "dishwasher:not-draining"
+    ],
+    "score": 0.997,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there is a puddle under my dishwasher after every load",
+    "expected": [
+     "dishwasher:leaking"
+    ],
+    "got": [
+     "dishwasher:leaking",
+     "dishwasher:not-drying",
+     "dishwasher:not-draining"
+    ],
+    "score": 0.937,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the dishwasher has no power and the lights are off",
+    "expected": [
+     "dishwasher:wont-start"
+    ],
+    "got": [
+     "dishwasher:wont-start",
+     "dishwasher:not-filling",
+     "dishwasher:not-draining"
+    ],
+    "score": 0.956,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "a nasty smell comes from inside the dishwasher",
+    "expected": [
+     "dishwasher:smell"
+    ],
+    "got": [
+     "dishwasher:smell",
+     "dishwasher:not-cleaning",
+     "dishwasher:leaking"
+    ],
+    "score": 0.975,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the microwave turns on and the light comes on but it doesn't heat",
+    "expected": [
+     "microwave:not-heating"
+    ],
+    "got": [
+     "microwave:not-heating",
+     "microwave:uneven-heating",
+     "microwave:wont-start"
+    ],
+    "score": 0.98,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "leftovers are boiling at one end and cold at the other in my microwave",
+    "expected": [
+     "microwave:uneven-heating"
+    ],
+    "got": [
+     "microwave:not-heating",
+     "microwave:uneven-heating",
+     "microwave:sparks"
+    ],
+    "score": 0.812,
+    "device_ok": true,
+    "top1": false,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the microwave turntable is stuck",
+    "expected": [
+     "microwave:turntable"
+    ],
+    "got": [
+     "microwave:turntable",
+     "microwave:not-heating",
+     "microwave:wont-start"
+    ],
+    "score": 1.005,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "there's a crackling and flashing inside the microwave when it runs",
+    "expected": [
+     "microwave:sparks"
+    ],
+    "got": [
+     "microwave:sparks",
+     "microwave:not-heating",
+     "microwave:wont-start"
+    ],
+    "score": 0.926,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my microwave won't start, the display just shows L",
+    "expected": [
+     "microwave:wont-start"
+    ],
+    "got": [
+     "microwave:wont-start",
+     "microwave:not-heating",
+     "microwave:turntable"
+    ],
+    "score": 0.956,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "फ्रिज में बर्फ़ बहुत जम जाती है",
+    "expected": [
+     "refrigerator:frost"
+    ],
+    "got": [
+     "refrigerator:too-cold",
+     "refrigerator:not-cooling",
+     "refrigerator:frost"
+    ],
+    "score": 0.79,
+    "device_ok": true,
+    "top1": false,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "dishwasher se paani bahar nahi nikal raha",
+    "expected": [
+     "dishwasher:not-draining"
+    ],
+    "got": [
+     "dishwasher:not-draining",
+     "dishwasher:not-filling",
+     "dishwasher:not-cleaning"
+    ],
+    "score": 0.797,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "माइक्रोवेव में चिंगारी निकल रही है",
+    "expected": [
+     "microwave:sparks"
+    ],
+    "got": [
+     "microwave:sparks",
+     "microwave:wont-start",
+     "microwave:not-heating"
+    ],
+    "score": 0.754,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "can my fridge be connected to wifi",
+    "expected": [],
+    "got": [
+     "refrigerator:not-cooling",
+     "refrigerator:too-cold",
+     "refrigerator:leaking"
+    ],
+    "score": 0.694,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "which detergent is best for my dishwasher",
+    "expected": [],
+    "got": [
+     "dishwasher:smell",
+     "dishwasher:not-draining",
+     "dishwasher:leaking"
+    ],
+    "score": 0.704,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "the microwave door handle came off",
+    "expected": [],
+    "got": [
+     "microwave:not-heating",
+     "microwave:wont-start",
+     "microwave:turntable"
+    ],
+    "score": 0.771,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D8 dev": {
+  "n": 23,
+  "summary_pct": {
+   "top1": 100.0,
+   "top3": 100.0,
+   "auto_ok": 90.0,
+   "wrong_auto": 0.0,
+   "device_ok": 100.0
+  },
+  "rows": [
+   {
+    "query": "my oven won't heat up at all",
+    "expected": [
+     "oven:not-heating"
+    ],
+    "got": [
+     "oven:not-heating",
+     "oven:cooktop",
+     "oven:uneven-cooking"
+    ],
+    "score": 0.973,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the oven light and fan come on but it stays cold inside",
+    "expected": [
+     "oven:not-heating"
+    ],
+    "got": [
+     "oven:not-heating",
+     "oven:uneven-cooking",
+     "oven:door-locked"
+    ],
+    "score": 0.923,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "cakes burn on the bottom and stay raw on top in my oven",
+    "expected": [
+     "oven:uneven-cooking"
+    ],
+    "got": [
+     "oven:uneven-cooking",
+     "oven:smoke-smell",
+     "oven:not-heating"
+    ],
+    "score": 0.794,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the oven takes forever and food is undercooked at the set temperature",
+    "expected": [
+     "oven:uneven-cooking"
+    ],
+    "got": [
+     "oven:uneven-cooking",
+     "oven:not-heating",
+     "oven:wont-start"
+    ],
+    "score": 0.788,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the oven buttons don't respond and a lock symbol is showing",
+    "expected": [
+     "oven:wont-start"
+    ],
+    "got": [
+     "oven:wont-start",
+     "oven:door-locked",
+     "oven:not-heating"
+    ],
+    "score": 0.965,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my oven display is completely blank",
+    "expected": [
+     "oven:wont-start"
+    ],
+    "got": [
+     "oven:wont-start",
+     "oven:not-heating",
+     "oven:door-locked"
+    ],
+    "score": 0.915,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the oven door won't unlock after the self clean finished",
+    "expected": [
+     "oven:door-locked"
+    ],
+    "got": [
+     "oven:door-locked",
+     "oven:wont-start",
+     "oven:not-heating"
+    ],
+    "score": 0.97,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "thick smoke comes out of the oven every time I bake",
+    "expected": [
+     "oven:smoke-smell"
+    ],
+    "got": [
+     "oven:smoke-smell",
+     "oven:uneven-cooking",
+     "oven:not-heating"
+    ],
+    "score": 0.887,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my new oven gives off a burning plastic smell",
+    "expected": [
+     "oven:smoke-smell"
+    ],
+    "got": [
+     "oven:smoke-smell",
+     "oven:not-heating",
+     "oven:uneven-cooking"
+    ],
+    "score": 1.0,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the induction cooktop beeps and doesn't heat my pan",
+    "expected": [
+     "oven:cooktop"
+    ],
+    "got": [
+     "oven:cooktop",
+     "oven:not-heating",
+     "oven:uneven-cooking"
+    ],
+    "score": 0.956,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my AC is running but the room isn't getting cool",
+    "expected": [
+     "air_conditioner:not-cooling"
+    ],
+    "got": [
+     "air_conditioner:not-cooling",
+     "air_conditioner:noise",
+     "air_conditioner:wont-start"
+    ],
+    "score": 0.893,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the air conditioner blows warm air",
+    "expected": [
+     "air_conditioner:not-cooling"
+    ],
+    "got": [
+     "air_conditioner:not-cooling",
+     "air_conditioner:noise",
+     "air_conditioner:smell"
+    ],
+    "score": 0.99,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "water is dripping from the indoor unit of my AC",
+    "expected": [
+     "air_conditioner:leaking"
+    ],
+    "got": [
+     "air_conditioner:leaking",
+     "air_conditioner:smell",
+     "air_conditioner:not-cooling"
+    ],
+    "score": 0.994,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my air conditioner won't turn on",
+    "expected": [
+     "air_conditioner:wont-start"
+    ],
+    "got": [
+     "air_conditioner:wont-start",
+     "air_conditioner:not-cooling",
+     "air_conditioner:remote"
+    ],
+    "score": 1.026,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the AC remote stopped working",
+    "expected": [
+     "air_conditioner:remote"
+    ],
+    "got": [
+     "air_conditioner:remote",
+     "air_conditioner:wont-start",
+     "air_conditioner:not-cooling"
+    ],
+    "score": 0.991,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my AC smells musty when I switch it on",
+    "expected": [
+     "air_conditioner:smell"
+    ],
+    "got": [
+     "air_conditioner:smell",
+     "air_conditioner:wont-start",
+     "air_conditioner:noise"
+    ],
+    "score": 0.937,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the air conditioner is making a loud rattling noise",
+    "expected": [
+     "air_conditioner:noise"
+    ],
+    "got": [
+     "air_conditioner:noise",
+     "air_conditioner:not-cooling",
+     "air_conditioner:leaking"
+    ],
+    "score": 0.971,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "oven garam nahi ho raha",
+    "expected": [
+     "oven:not-heating"
+    ],
+    "got": [
+     "oven:not-heating",
+     "oven:uneven-cooking",
+     "oven:wont-start"
+    ],
+    "score": 1.022,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "एसी ठंडी हवा नहीं दे रहा",
+    "expected": [
+     "air_conditioner:not-cooling"
+    ],
+    "got": [
+     "air_conditioner:not-cooling",
+     "air_conditioner:wont-start",
+     "air_conditioner:noise"
+    ],
+    "score": 1.003,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "AC se paani tapak raha hai",
+    "expected": [
+     "air_conditioner:leaking"
+    ],
+    "got": [
+     "air_conditioner:leaking",
+     "air_conditioner:smell",
+     "air_conditioner:not-cooling"
+    ],
+    "score": 1.042,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "how do I set the clock on my oven",
+    "expected": [],
+    "got": [
+     "oven:wont-start",
+     "oven:uneven-cooking",
+     "oven:not-heating"
+    ],
+    "score": 0.794,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "which temperature should I keep my AC at to save power",
+    "expected": [],
+    "got": [
+     "air_conditioner:not-cooling",
+     "air_conditioner:wont-start",
+     "air_conditioner:smell"
+    ],
+    "score": 0.756,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "the oven light bulb has blown",
+    "expected": [],
+    "got": [
+     "oven:smoke-smell",
+     "oven:wont-start",
+     "oven:not-heating"
+    ],
+    "score": 0.765,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   }
+  ]
+ },
+ "D8 heldout": {
+  "n": 20,
+  "summary_pct": {
+   "top1": 94.4,
+   "top3": 94.4,
+   "auto_ok": 88.9,
+   "wrong_auto": 0.0,
+   "device_ok": 95.0
+  },
+  "rows": [
+   {
+    "query": "the oven never reaches the temperature I set",
+    "expected": [
+     "oven:not-heating",
+     "oven:uneven-cooking"
+    ],
+    "got": [
+     "oven:not-heating",
+     "oven:uneven-cooking",
+     "oven:wont-start"
+    ],
+    "score": 0.878,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my gas oven doesn't get hot",
+    "expected": [
+     "oven:not-heating"
+    ],
+    "got": [
+     "oven:not-heating",
+     "oven:wont-start",
+     "oven:smoke-smell"
+    ],
+    "score": 0.885,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "cookies on one side of the tray are burnt and the others are pale",
+    "expected": [
+     "oven:uneven-cooking"
+    ],
+    "got": [
+     "row_2",
+     "row_10",
+     "row_14"
+    ],
+    "score": 0.553,
+    "device_ok": false,
+    "top1": false,
+    "top3": false,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "the oven control panel won't let me press anything",
+    "expected": [
+     "oven:wont-start"
+    ],
+    "got": [
+     "oven:wont-start",
+     "oven:not-heating",
+     "oven:door-locked"
+    ],
+    "score": 0.886,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "I can't open the oven, the door is stuck locked",
+    "expected": [
+     "oven:door-locked"
+    ],
+    "got": [
+     "oven:door-locked",
+     "oven:wont-start",
+     "oven:not-heating"
+    ],
+    "score": 0.971,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "burning smell and smoke coming from the oven",
+    "expected": [
+     "oven:smoke-smell"
+    ],
+    "got": [
+     "oven:smoke-smell",
+     "oven:uneven-cooking",
+     "oven:not-heating"
+    ],
+    "score": 1.015,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the hob shows a flashing U and won't heat",
+    "expected": [
+     "oven:cooktop"
+    ],
+    "got": [
+     "oven:cooktop",
+     "oven:not-heating",
+     "oven:wont-start"
+    ],
+    "score": 0.873,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my oven has no power, nothing lights up",
+    "expected": [
+     "oven:wont-start"
+    ],
+    "got": [
+     "oven:wont-start",
+     "oven:not-heating",
+     "oven:door-locked"
+    ],
+    "score": 0.934,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the air conditioner runs all day but the bedroom stays hot",
+    "expected": [
+     "air_conditioner:not-cooling"
+    ],
+    "got": [
+     "air_conditioner:not-cooling",
+     "air_conditioner:leaking",
+     "air_conditioner:noise"
+    ],
+    "score": 0.812,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": false,
+    "wrong_auto": false
+   },
+   {
+    "query": "water leaks from the wall unit of my air con",
+    "expected": [
+     "air_conditioner:leaking"
+    ],
+    "got": [
+     "air_conditioner:leaking",
+     "air_conditioner:not-cooling",
+     "air_conditioner:smell"
+    ],
+    "score": 0.945,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "my AC doesn't respond when I press the power button",
+    "expected": [
+     "air_conditioner:wont-start",
+     "air_conditioner:remote"
+    ],
+    "got": [
+     "air_conditioner:wont-start",
+     "air_conditioner:remote",
+     "air_conditioner:not-cooling"
+    ],
+    "score": 0.865,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "pressing buttons on the air conditioner remote does nothing",
+    "expected": [
+     "air_conditioner:remote"
+    ],
+    "got": [
+     "air_conditioner:remote",
+     "air_conditioner:wont-start",
+     "air_conditioner:not-cooling"
+    ],
+    "score": 0.976,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "a damp, mouldy smell comes from my air conditioner",
+    "expected": [
+     "air_conditioner:smell"
+    ],
+    "got": [
+     "air_conditioner:smell",
+     "air_conditioner:noise",
+     "air_conditioner:leaking"
+    ],
+    "score": 0.946,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the outdoor unit of my AC is making a grinding sound",
+    "expected": [
+     "air_conditioner:noise"
+    ],
+    "got": [
+     "air_conditioner:noise",
+     "air_conditioner:not-cooling",
+     "air_conditioner:leaking"
+    ],
+    "score": 0.921,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "the AC is blowing air but it isn't cold",
+    "expected": [
+     "air_conditioner:not-cooling"
+    ],
+    "got": [
+     "air_conditioner:not-cooling",
+     "air_conditioner:noise",
+     "air_conditioner:smell"
+    ],
+    "score": 0.926,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "ओवन गरम नहीं हो रहा",
+    "expected": [
+     "oven:not-heating"
+    ],
+    "got": [
+     "oven:not-heating",
+     "oven:uneven-cooking",
+     "oven:wont-start"
+    ],
+    "score": 1.022,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "AC se badbu aa rahi hai",
+    "expected": [
+     "air_conditioner:smell"
+    ],
+    "got": [
+     "air_conditioner:smell",
+     "air_conditioner:not-cooling",
+     "air_conditioner:noise"
+    ],
+    "score": 1.028,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "एसी चालू नहीं हो रहा",
+    "expected": [
+     "air_conditioner:wont-start"
+    ],
+    "got": [
+     "air_conditioner:wont-start",
+     "air_conditioner:not-cooling",
+     "air_conditioner:remote"
+    ],
+    "score": 1.034,
+    "device_ok": true,
+    "top1": true,
+    "top3": true,
+    "auto_ok": true,
+    "wrong_auto": false
+   },
+   {
+    "query": "can I install my AC myself",
+    "expected": [],
+    "got": [
+     "air_conditioner:wont-start",
+     "air_conditioner:not-cooling",
+     "air_conditioner:leaking"
+    ],
+    "score": 0.716,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   },
+   {
+    "query": "what is the best way to roast a chicken in my oven",
+    "expected": [],
+    "got": [
+     "oven:smoke-smell",
+     "oven:uneven-cooking",
+     "oven:not-heating"
+    ],
+    "score": 0.761,
+    "device_ok": true,
+    "top1": null,
+    "top3": null,
+    "auto_ok": null,
+    "wrong_auto": false
+   }
+  ]
+ }
+}

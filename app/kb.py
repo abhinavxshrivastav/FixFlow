@@ -30,6 +30,10 @@ PHRASE_WEIGHT = float(os.getenv("KB_PHRASE_WEIGHT", "0.8"))
 # the demo uses the best article without asking only above this score AND this lead over the next article
 AUTO_SCORE = float(os.getenv("KB_AUTO_SCORE", "0.72"))
 AUTO_MARGIN = float(os.getenv("KB_AUTO_MARGIN", "0.01"))
+# appliances and TVs: an article whose problem (symptom) the complaint does not name is used without asking only above
+# this score. Packs have a handful of articles that all talk about the same device, so a question no article covers
+# ("how do I set the clock on my oven") still scores high against all of them.
+AUTO_NO_SYMPTOM = float(os.getenv("KB_AUTO_NO_SYMPTOM", "0.82"))
 KIT_PHRASINGS = KB_DIR / "extra" / "kit_phrasings.json"
 
 
@@ -115,7 +119,8 @@ def search(query: str, k: int = 3, group: str | None = None) -> list[dict]:
     out.sort(key=lambda r: -r["score"])
     if out:   # confident enough for the demo to use the article without asking
         lead = out[0]["score"] - (out[1]["score"] if len(out) > 1 else 0.0)
-        out[0]["confident"] = out[0]["score"] >= AUTO_SCORE and lead >= AUTO_MARGIN
+        named = out[0]["symptom_match"] or group == devices.MOBILE or out[0]["score"] >= AUTO_NO_SYMPTOM
+        out[0]["confident"] = out[0]["score"] >= AUTO_SCORE and lead >= AUTO_MARGIN and named
         for r in out[1:]:
             r["confident"] = False
     return out[:k]
