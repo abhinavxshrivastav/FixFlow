@@ -197,9 +197,12 @@ def understand(query: str, lang: str) -> tuple[str, float, str]:
     """English pivot of a Hindi / Hinglish complaint: (pivot, share understood, how). The stored lexicon first;
     if it understood too little and a local LLM is configured, the local LLM's translation is used instead."""
     from . import local_llm
+    from . import devices
     pivot, understood = to_english(query, lang)
     if understood < local_llm.MIN_UNDERSTOOD and local_llm.enabled():
         got = local_llm.to_english(query)
-        if got:
+        # the model may not change which device the complaint is about (small models invent one: "machine" -> "air
+        # conditioner"); the word list's reading of the device wins, the model only fills in the problem
+        if got and devices.detect_with_source(got)[0].id == devices.detect_with_source(pivot)[0].id:
             return got, understood, "local_llm"
     return pivot, understood, "lexicon"

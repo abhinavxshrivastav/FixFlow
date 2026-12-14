@@ -21,6 +21,8 @@ shutil.copy(ROOT / "data" / "derived" / "cache.sqlite", ROOT / ".tmp" / "lang_ev
 os.environ["CACHE_DB"] = str(ROOT / ".tmp" / "lang_eval_cache.sqlite")
 os.environ["CACHE_WRITE"] = "0"
 os.environ["LLM_API_KEY"] = ""          # offline: the point of this evaluation
+if "--no-local-llm" in sys.argv:          # word lists and stored Hindi only
+    os.environ["LOCAL_LLM_GGUF"] = os.environ["LOCAL_LLM_URL"] = ""
 
 from app import devices, kb, pipeline, validators  # noqa: E402
 
@@ -60,6 +62,7 @@ def run_case(c: dict) -> dict:
         "no_plan_ok": None if scored else not ctx or env["meta"].get("device_group") == expected_group,
         "wrong_group": bool(art) and art["group"] != expected_group,
         "lang": env["meta"].get("lang", "en"),
+        "translated_by": env["meta"].get("translated_by"),
         "lang_ok": env["meta"].get("lang", "en") == c["lang"],
         "gate_ok": validators.check_envelope(english_part(env)) == [],
         "title": ctx[0]["title"] if ctx else None,
@@ -70,9 +73,12 @@ def run_case(c: dict) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "eval" / "runs" / "lang_eval.json"))
+    ap.add_argument("--no-local-llm", action="store_true", help="word lists and stored Hindi only")
     args = ap.parse_args()
     data = json.loads((ROOT / "eval" / "datasets" / "d5_hindi.json").read_text(encoding="utf-8"))
-    out = {}
+    from app import local_llm
+    print("local LLM:", local_llm.name() if local_llm.enabled() else "off")
+    out = {"local_llm": local_llm.name() if local_llm.enabled() else None}
     for name in ("dev", "heldout"):
         rows = [run_case(c) for c in data[name]]
         def pct(k):
